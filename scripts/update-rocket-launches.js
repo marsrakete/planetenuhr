@@ -4,6 +4,7 @@ const endpoint = 'https://ll.thespacedevs.com/2.3.0/launches/upcoming/';
 const day = 86_400_000;
 const finished = new Set(['Success', 'Failure', 'Partial Failure', 'In Flight']);
 const precise = new Set(['Second', 'Minute']);
+const rocketLaunchFeed = require('../js/services/rocket-launch-feed');
 
 /** Resolves a valid source UTC timestamp to milliseconds, or NaN if absent.
  * @param {unknown} value Source timestamp. @returns {number} Parsed milliseconds.
@@ -11,6 +12,53 @@ const precise = new Set(['Second', 'Minute']);
 function instant(value) {
   if (typeof value !== 'string' || !value.endsWith('Z')) return NaN;
   return Date.parse(value);
+}
+
+/** Reads a pair of published coordinates from a pad or fixed landing location.
+ * @param {object|null} place Source location. @returns {object|null} Valid map position.
+ */
+function readPosition(place) {
+  const latitude = place?.latitude;
+  const longitude = place?.longitude;
+  if (latitude != null && longitude != null && String(latitude).trim() && String(longitude).trim() &&
+      Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180) {
+    return {latitude:Number(latitude),longitude:Number(longitude)};
+  }
+  return null;
+}
+
+/** Extracts mission-specific flight numbers and planned recovery data for each first stage.
+ * @param {object[]|undefined} stages Launch Library launcher stages. @returns {object[]} Normalized stages.
+ */
+function readFirstStages(stages) {
+  if (!Array.isArray(stages)) return [];
+  const entries = [];
+  for (const stage of stages) {
+    if (!stage) continue;
+    let flightNumber = null;
+    if (Number.isInteger(stage.launcher_flight_number) && stage.launcher_flight_number > 0) {
+      flightNumber = stage.launcher_flight_number;
+    }
+    const landing = stage.landing;
+    let attempt = null;
+    let method = null;
+    let site = null;
+    let position = null;
+    if (typeof landing?.attempt === 'boolean') attempt = landing.attempt;
+    if (attempt === true) {
+      method = landing.type?.abbrev || null;
+      const location = landing.landing_location;
+      if (location?.name && location.name !== 'Unknown' && location.abbrev !== 'N/A') site = location.name;
+      // Coordinates on a mobile recovery asset are not a mission's offshore landing position.
+      if (site && method === 'RTLS') position = readPosition(location);
+    }
+    let serial = null;
+    const reportedSerial = stage.launcher?.serial_number;
+    if (reportedSerial && !/^unknown\b/i.test(reportedSerial)) serial = reportedSerial;
+    entries.push({flightNumber,serial,attempt,method,site,position});
+  }
+  if (entries.every(entry => !entry.flightNumber && !entry.serial && entry.attempt === null)) return [];
+  return entries;
 }
 
 /** Normalizes launches to the proposed seven-day JSON contract.
@@ -37,13 +85,7 @@ function buildSnapshot(records, now) {
       continue;
     }
     const pad = launch.pad;
-    const latitude = pad?.latitude;
-    const longitude = pad?.longitude;
-    let position = null;
-    if (latitude != null && longitude != null && String(latitude).trim() && String(longitude).trim() &&
-        Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180) {
-      position = {latitude:Number(latitude), longitude:Number(longitude)};
-    }
+    const firstStages = readFirstStages(launch.rocket?.launcher_stage);
     let window = null;
     if (validWindow) window = {start:new Date(windowStart).toISOString(), end:new Date(windowEnd).toISOString()};
     let countdownAt = null;
@@ -52,7 +94,8 @@ function buildSnapshot(records, now) {
       id:launch.id, name:launch.mission?.name || launch.name,
       vehicle:launch.rocket?.configuration?.full_name || null,
       status, precision, net:new Date(planned).toISOString(), countdownAt, window,
-      site:{id:pad?.location?.id || null, name:pad?.location?.name || null, pad:pad?.name || null, position}
+      site:{id:pad?.location?.id || null, name:pad?.location?.name || null, pad:pad?.name || null, position:readPosition(pad)},
+      firstStages
     });
   }
   return {
@@ -104,7 +147,7 @@ async function refresh(output,{now = new Date(),fetchPage = fetch,fixture} = {})
   } else {
     records = await loadLaunches(now,fetchPage);
   }
-  const snapshot = buildSnapshot(records,now);
+  const snapshot = rocketLaunchFeed.validate(buildSnapshot(records,now));
   const pending = output + '.tmp-' + process.pid;
   await writeFile(pending,JSON.stringify(snapshot,null,2) + '\n','utf8');
   await rename(pending,output);

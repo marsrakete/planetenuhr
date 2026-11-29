@@ -45,6 +45,26 @@ test('a newer time for the same launch replaces the old time and empty weeks are
   assert.deepEqual(buildSnapshot([],now).launches,[]);
 });
 
+test('first-stage numbers, fixed landing sites and named drone ships are normalized independently', () => {
+  const launcher_stage = [
+    {launcher_flight_number:6,launcher:{serial_number:'B1111'},landing:{attempt:true,type:{abbrev:'RTLS'},
+      landing_location:{name:'Landing Zone',latitude:'28.56',longitude:'-80.58'}}},
+    {launcher_flight_number:null,launcher:{serial_number:'Unknown F9'},landing:{attempt:true,type:{abbrev:'ASDS'},
+      landing_location:{name:'Drone Ship',latitude:'28',longitude:'-75'}}},
+    {launcher_flight_number:0,landing:{attempt:false,landing_location:{name:'Unscheduled'}}},
+    {landing:{attempt:true,type:{abbrev:'RTLS'},landing_location:{name:'Unknown',abbrev:'N/A',latitude:0,longitude:0}}}
+  ];
+  const snapshot = buildSnapshot([record({rocket:{launcher_stage}})],now);
+  assert.deepEqual(snapshot.launches[0].firstStages,[
+    {flightNumber:6,serial:'B1111',attempt:true,method:'RTLS',site:'Landing Zone',position:{latitude:28.56,longitude:-80.58}},
+    {flightNumber:null,serial:null,attempt:true,method:'ASDS',site:'Drone Ship',position:null},
+    {flightNumber:null,serial:null,attempt:false,method:null,site:null,position:null},
+    {flightNumber:null,serial:null,attempt:true,method:'RTLS',site:null,position:null}
+  ]);
+  assert.deepEqual(buildSnapshot([record({rocket:{launcher_stage:[{launcher:{serial_number:'Unknown F9'}}]}})],now)
+    .launches[0].firstStages,[]);
+});
+
 test('HTTP 429, malformed or incomplete data leave the last successful file intact', async t => {
   const folder = await mkdtemp(join(tmpdir(),'planetenuhr-launch-test-'));
   const output = join(folder,'launches.json');

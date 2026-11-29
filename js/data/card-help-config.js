@@ -2280,19 +2280,22 @@ const rocketLaunchSources = [
 window.PLANETENUHR_CARD_HELP.de.cards.rocket_launches = {
   intro:["Die Karte zeigt die gemeldeten Raketenstarts für die kommenden sieben Tage. Wähle einen Startplatz oder eine Mission in der Startleiste."],
   details:["Die Wochenvorschau richtet sich nach der aktuellen Zeit. Planetenuhr ruft die Daten täglich um 06:00 Uhr Berliner Zeit ab und zeigt den Zeitpunkt des letzten erfolgreichen Abrufs an.",
-    "Nur für einen bestätigten und ausreichend genauen Starttermin zählt die Uhr herunter. Bei Startfenstern oder ungenauen Terminen zeigt die Kachel die verfügbare Zeitangabe. Startzeiten können sich nach dem Morgenabruf ändern."],
+    "Nur für einen bestätigten und ausreichend genauen Starttermin zählt die Uhr herunter. Bei Startfenstern oder ungenauen Terminen zeigt die Kachel die verfügbare Zeitangabe. Startzeiten können sich nach dem Morgenabruf ändern.",
+    "Wenn Launch Library 2 Angaben zur Erststufe meldet, zeigt die Kachel deren Flugnummer und geplantes Landeziel. Nur feste Landeorte mit veröffentlichten Koordinaten erscheinen auf der Detailkarte. Die gestrichelte Verbindung dient der Orientierung."],
   links:rocketLaunchSources
 };
 window.PLANETENUHR_CARD_HELP.en.cards.rocket_launches = {
   intro:["The map shows reported rocket launches for the next seven days. Select a launch site or a mission in the launch sequence."],
   details:["The weekly preview uses the current time. Planetenuhr fetches the data every day at 06:00 Berlin time and shows when the last fetch succeeded.",
-    "The countdown is available for a confirmed, sufficiently precise launch time. For launch windows or uncertain times, the card shows the available timing information. Launch times may change after the morning update."],
+    "The countdown is available for a confirmed, sufficiently precise launch time. For launch windows or uncertain times, the card shows the available timing information. Launch times may change after the morning update.",
+    "When Launch Library 2 reports first-stage details, the card shows its flight number and planned landing site. Only fixed sites with published coordinates appear on the detail map. The dashed connector shows the relative positions of the sites."],
   links:rocketLaunchSources
 };
 window.PLANETENUHR_CARD_HELP.fr.cards.rocket_launches = {
   intro:["La carte affiche les lancements annoncés pour les sept prochains jours. Choisissez un site ou une mission dans la liste des lancements."],
   details:["L’aperçu utilise l’heure actuelle. Planetenuhr relève les données chaque jour à 6 h, heure de Berlin, et affiche la date de la dernière mise à jour réussie.",
-    "Le compte à rebours est réservé aux heures de lancement confirmées et suffisamment précises. Pour les fenêtres de lancement et les horaires incertains, la carte affiche les informations disponibles. Les heures peuvent changer après la mise à jour du matin."],
+    "Le compte à rebours est réservé aux heures de lancement confirmées et suffisamment précises. Pour les fenêtres de lancement et les horaires incertains, la carte affiche les informations disponibles. Les heures peuvent changer après la mise à jour du matin.",
+    "Lorsque Launch Library 2 fournit des données sur le premier étage, la carte indique son numéro de vol et le site d’atterrissage prévu. Seuls les sites fixes aux coordonnées publiées figurent sur la carte détaillée. Le trait en pointillé indique la position relative des sites."],
   links:rocketLaunchSources
 };
 

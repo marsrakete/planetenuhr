@@ -3,6 +3,43 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
 
   const refreshIntervalMs = 15 * 60_000;
   const staleAfterMs = 26 * 3600_000;
+  const recoveryMapMinArtworkWidth = 46;
+  const unannounced = new Set(['unknown','tbd','tba','to be determined','to be announced']);
+  const unnamedSites = new Set(['unknown site','unknown launch site','unknown launch pad','unknown landing site']);
+  const artworkByVehiclePrefix = new Map([
+    ['falcon 9','falcon-9'],
+    ['kinetica 1','kinetica-1'],
+    ['lijian 1','kinetica-1'],
+    ['kuaizhou 11','kuaizhou-11'],
+    ['kz 11','kuaizhou-11'],
+    ['starship','starship'],
+    ['rfa one','rfa-one'],
+    ['electron','electron'],
+    ['neutron','neutron'],
+    ['ariane 62','ariane-62'],
+    ['ariane 64','ariane-64'],
+    ['falcon heavy','falcon-heavy'],
+    ['new glenn','new-glenn']
+  ]);
+
+  /** Resolves a feed vehicle name to a locally drawn launch illustration.
+   * @param {string|null} vehicle Launch Library vehicle name. @returns {string} Template artwork key.
+   */
+  function artworkKey(vehicle) {
+    const name = (vehicle || '').trim().toLowerCase().replace(/[-\s]+/g,' ');
+    for (const [prefix,key] of artworkByVehiclePrefix) {
+      if (name === prefix || name.startsWith(prefix + ' ')) return key;
+    }
+    return 'generic';
+  }
+
+  /** Identifies complete generic location labels from the feed.
+   * @param {string|null} value Feed location name. @returns {boolean} Whether a proper name is available.
+   */
+  function hasNamedSite(value) {
+    const name = (value || '').trim().toLowerCase();
+    return Boolean(name) && !unannounced.has(name) && !unnamedSites.has(name);
+  }
 
   /** Projects longitude and latitude onto the equirectangular map artwork.
    * @param {{latitude:number,longitude:number}} position Launch coordinates.
@@ -64,9 +101,21 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
     const pins = card.querySelector('[data-launch-pins]');
     const sequence = card.querySelector('[data-launch-sequence]');
     const atSite = card.querySelector('[data-launch-at-site]');
+    const siteDetails = card.querySelector('[data-launch-location]');
+    const siteTitle = siteDetails.querySelector('[data-launch-site]');
+    const recovery = card.querySelector('[data-launch-recovery]');
+    const recoveryMap = recovery.querySelector('[data-recovery-map]');
+    const recoveryLand = recoveryMap.querySelector('[data-recovery-land]');
+    const worldMapUrl = card.querySelector('.rocket-launch-map img').getAttribute('src');
+    const recoverySymbols = templates.content.querySelector('#rocketLaunchRecoverySymbolsTemplate').content;
+    const recoveryMarkers = recoveryMap.querySelector('[data-recovery-markers]');
+    const recoveryLines = recoveryMap.querySelector('[data-recovery-connections]');
+    const stageList = recovery.querySelector('[data-launch-stages]');
+    const stageTemplate = templates.content.querySelector('#rocketLaunchStageTemplate');
     const templatesByType = {
       pin:templates.content.querySelector('#rocketLaunchPinTemplate'),
       tile:templates.content.querySelector('#rocketLaunchTileTemplate'),
+      artwork:templates.content.querySelector('#rocketLaunchArtworkTemplate').content,
       atSite:templates.content.querySelector('#rocketLaunchAtSiteTemplate')
     };
     const date = new Intl.DateTimeFormat(language,{weekday:'short',day:'numeric',month:'short'});
@@ -85,13 +134,42 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
     let failed = false;
     let mapButtons = [];
     let launchesBySite = new Map();
+    let worldOutlinePending = false;
     const tileButtons = new Map();
+
+    /** Localizes a generic mission label while preserving provider-supplied names verbatim.
+     * @param {object} launch Feed entry. @returns {string} Mission title.
+     */
+    function launchName(launch) {
+      const prefix = launch.vehicle + ' | ';
+      let label = launch.name;
+      let vehiclePrefix = '';
+      if (launch.vehicle && label.startsWith(prefix)) {
+        vehiclePrefix = prefix;
+        label = label.slice(prefix.length);
+      }
+      const key = label.trim().toLowerCase();
+      if (key === 'unknown payload') return vehiclePrefix + copy.unknownPayload;
+      if (key === 'unknown mission' || unannounced.has(key)) return vehiclePrefix + copy.unknownMission;
+      return launch.name;
+    }
+
+    /** Localizes generic vehicle placeholders and keeps the original designation otherwise.
+     * @param {string|null} vehicle Feed designation. @returns {string|null} Display name.
+     */
+    function vehicleName(vehicle) {
+      const name = (vehicle || '').trim().toLowerCase();
+      if (name === 'unknown vehicle' || name === 'unknown rocket' || unannounced.has(name)) return copy.unknownVehicle;
+      return vehicle;
+    }
 
     /** Returns the visible name for a launch site.
      * @param {object} launch Feed entry. @returns {string} Site name or localized fallback.
      */
     function siteName(launch) {
-      return launch.site.name || launch.site.pad || copy.unknownSite;
+      if (hasNamedSite(launch.site.name)) return launch.site.name;
+      if (hasNamedSite(launch.site.pad)) return launch.site.pad;
+      return copy.unknownSite;
     }
 
     /** Groups distinct launch pads by their common spaceport.
@@ -139,6 +217,8 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
         if (!launchesBySite.has(key)) launchesBySite.set(key,[]);
         launchesBySite.get(key).push(launch);
         const tile = templatesByType.tile.content.firstElementChild.cloneNode(true);
+        const artwork = templatesByType.artwork.querySelector('[data-launch-art="' + artworkKey(launch.vehicle) + '"]');
+        tile.querySelector('[data-launch-tile-art]').append(artwork.cloneNode(true));
         let when = copy.timeUnknown;
         if (launch.countdownAt) {
           when = time.format(new Date(launch.countdownAt));
@@ -148,7 +228,7 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
           when = copy.provisional.replace('{time}',time.format(new Date(launch.net)));
         }
         tile.querySelector('[data-launch-tile-time]').textContent = date.format(new Date(launch.net)) + ' · ' + when;
-        tile.querySelector('[data-launch-tile-name]').textContent = launch.name;
+        tile.querySelector('[data-launch-tile-name]').textContent = launchName(launch);
         const fullSite = siteName(launch);
         const tileSite = tile.querySelector('[data-launch-tile-site]');
         tileSite.textContent = fullSite.split(',')[0];
@@ -164,13 +244,22 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
         button.setAttribute('aria-label',siteName(mapped) + ' · ' + siteCount(launches.length));
         button.title = siteName(mapped);
         if (launches.length > 1) button.firstElementChild.textContent = launches.length;
-        button.addEventListener('click',() => {
-          if (siteKey(selected) !== key) select(launches[0],true);
-        });
+        button.addEventListener('click',() => selectFromMap(key,launches[0]));
         pins.append(button);
         mapButtons.push({key,button,point:mapPoint(mapped.site.position)});
       }
       positionMap();
+    }
+
+    /** Selects a spaceport and brings its details into view, including on repeat clicks.
+     * @param {string} key Selected spaceport key. @param {object} firstLaunch First visible launch at the site. @returns {void}
+     */
+    function selectFromMap(key,firstLaunch) {
+      let launch = firstLaunch;
+      if (selected && siteKey(selected) === key) launch = selected;
+      select(launch,true);
+      siteDetails.scrollIntoView({block:'nearest',inline:'nearest'});
+      siteTitle.focus({preventScroll:true});
     }
 
     /** Formats how many upcoming starts share a site.
@@ -202,6 +291,126 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
       if (clock.textContent !== label) clock.textContent = label;
     }
 
+    /** Returns a point in the coordinate system of the shared map artwork.
+     * @param {object} position Geographic coordinates. @returns {{x:number,y:number}} Artwork coordinates.
+     */
+    function artworkPoint(position) {
+      const point = mapPoint(position);
+      return {x:point.x * 7.2,y:point.y * 3.6};
+    }
+
+    /** Places a symbol in the inset using its fixed drawing size.
+     * @param {string} type Template symbol name. @param {{x:number,y:number}} point Inset position. @returns {void}
+     */
+    function placeRecoveryMarker(type,point) {
+      const marker = recoverySymbols.querySelector('[data-recovery-symbol="' + type + '"]').cloneNode(true);
+      marker.setAttribute('transform','translate(' + point.x + ' ' + point.y + ')');
+      recoveryMarkers.append(marker);
+    }
+
+    /** Reuses the local overview coastline while keeping the inset stroke thin at any zoom.
+     * @returns {Promise<void>} Resolves when the outline is available or the fetch fails.
+     */
+    async function loadWorldOutline() {
+      if (worldOutlinePending || recoveryLand.hasAttribute('d')) return;
+      worldOutlinePending = true;
+      try {
+        const response = await view.fetch(worldMapUrl,{mode:'same-origin'});
+        if (!response.ok) return;
+        const artwork = new view.DOMParser().parseFromString(await response.text(),'image/svg+xml');
+        const outline = artwork.querySelector('path[fill]:not([fill="none"])')?.getAttribute('d');
+        if (outline) recoveryLand.setAttribute('d',outline);
+      } catch (error) {
+        // The site markers remain usable if the local coastline is unavailable.
+      } finally {
+        worldOutlinePending = false;
+      }
+    }
+
+    /** Fits the local map to the published sites and joins distinct markers.
+     * @param {object|null} position Launch location. @param {object[]} stages First-stage records. @returns {void}
+     */
+    function renderRecoveryMap(position,stages) {
+      const landings = stages.filter(stage => stage.position).map(stage => artworkPoint(stage.position));
+      recoveryMap.hidden = !position || !landings.length;
+      recoveryMarkers.replaceChildren();
+      recoveryLines.replaceChildren();
+      if (recoveryMap.hidden) return;
+
+      const start = artworkPoint(position);
+      const xs = [start.x,...landings.map(point => point.x)];
+      const ys = [start.y,...landings.map(point => point.y)];
+      const scale = Math.min(360 / recoveryMapMinArtworkWidth,300 / (Math.max(...xs) - Math.min(...xs)),
+        108 / (Math.max(...ys) - Math.min(...ys)));
+      const left = 180 - (Math.max(...xs) + Math.min(...xs)) * scale / 2;
+      const top = 78 - (Math.max(...ys) + Math.min(...ys)) * scale / 2;
+      recoveryLand.setAttribute('transform','translate(' + left + ' ' + top + ') scale(' + scale + ')');
+      loadWorldOutline();
+      const startPin = {x:left + start.x * scale,y:top + start.y * scale};
+      const endPins = [];
+      let combined = false;
+      for (const landing of landings) {
+        const point = {x:left + landing.x * scale,y:top + landing.y * scale};
+        if (Math.hypot(point.x - startPin.x,point.y - startPin.y) < 14) {
+          combined = true;
+        } else if (!endPins.some(pin => Math.hypot(point.x - pin.x,point.y - pin.y) < 10)) {
+          endPins.push(point);
+          const line = recoverySymbols.querySelector('[data-recovery-symbol="line"]').cloneNode(true);
+          line.setAttribute('x1',startPin.x);
+          line.setAttribute('y1',startPin.y);
+          line.setAttribute('x2',point.x);
+          line.setAttribute('y2',point.y);
+          recoveryLines.append(line);
+          placeRecoveryMarker('end',point);
+        }
+      }
+      if (combined) placeRecoveryMarker('combined',startPin);
+      else placeRecoveryMarker('start',startPin);
+      recoveryMap.querySelector('[data-recovery-start-key]').hidden = combined;
+      recoveryMap.querySelector('[data-recovery-combined-key]').hidden = !combined;
+      recoveryMap.querySelector('[data-recovery-end-key]').hidden = !endPins.length;
+      recoveryMap.querySelector('[data-recovery-line-key]').hidden = !endPins.length;
+    }
+
+    /** Formats the planned location and distinguishes a missing offshore position.
+     * @param {object} stage First-stage record. @returns {string} Localized landing status.
+     */
+    function stageLanding(stage) {
+      if (stage.attempt === false) return copy.noLanding;
+      let message = copy.unknownLanding;
+      if (hasNamedSite(stage.site)) message = copy.landingAt.replace('{site}',stage.site);
+      else if (stage.method === 'RTLS') message = copy.landReturn;
+      else if (stage.method === 'ASDS') message = copy.shipLanding;
+      if (stage.method === 'ASDS' && !stage.position) message += ' · ' + copy.unmappedLanding;
+      return message;
+    }
+
+    /** Shows available first-stage details for the selected mission.
+     * @param {object} launch Feed entry. @returns {void}
+     */
+    function renderRecovery(launch) {
+      const stages = launch.firstStages || [];
+      recovery.hidden = !stages.length;
+      stageList.replaceChildren();
+      if (recovery.hidden) return;
+      const pad = recovery.querySelector('[data-launch-pad]');
+      pad.hidden = !hasNamedSite(launch.site.pad);
+      if (!pad.hidden) pad.textContent = copy.launchPad.replace('{pad}',launch.site.pad);
+      stages.forEach((stage,index) => {
+        const row = stageTemplate.content.firstElementChild.cloneNode(true);
+        let name = copy.stage;
+        if (stages.length > 1) name = copy.stageNumber.replace('{number}',index + 1);
+        if (stage.serial) name += ' ' + stage.serial;
+        let flight = copy.unknownFlight;
+        if (stage.flightNumber) flight = copy.stageFlight.replace('{number}',stage.flightNumber);
+        row.querySelector('[data-stage-name]').textContent = name;
+        row.querySelector('[data-stage-flight]').textContent = flight;
+        row.querySelector('[data-stage-landing]').textContent = stageLanding(stage);
+        stageList.append(row);
+      });
+      renderRecoveryMap(launch.site.position,stages);
+    }
+
     /** Highlights a mission and links its site, clock and sequence button.
      * @param {object} launch Visible feed entry. @param {boolean} reveal Whether to reveal the sequence button.
      * @returns {void}
@@ -213,10 +422,11 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
       let selection = copy.selected;
       if (launch === visible[0]) selection = copy.next;
       card.querySelector('[data-launch-selection]').textContent = selection;
-      card.querySelector('[data-launch-name]').textContent = launch.name;
-      card.querySelector('[data-launch-vehicle]').textContent = [launch.vehicle,siteName(launch)].filter(Boolean).join(' · ');
-      card.querySelector('[data-launch-site]').textContent = siteName(launch);
+      card.querySelector('[data-launch-name]').textContent = launchName(launch);
+      card.querySelector('[data-launch-vehicle]').textContent = [vehicleName(launch.vehicle),siteName(launch)].filter(Boolean).join(' · ');
+      siteTitle.textContent = siteName(launch);
       card.querySelector('[data-launch-site-count]').textContent = siteCount(siteLaunches.length);
+      renderRecovery(launch);
       selectedDate.dateTime = launch.net;
       selectedDate.textContent = date.format(new Date(launch.net));
       if (launch.countdownAt) selectedDate.textContent = dateTime.format(new Date(launch.countdownAt));
@@ -227,7 +437,7 @@ window.PLANETENUHR_ROCKET_LAUNCHES = (() => {
           for (const item of siteLaunches) {
             const button = templatesByType.atSite.content.firstElementChild.cloneNode(true);
             button.dataset.launchId = item.id;
-            button.textContent = item.name;
+            button.textContent = launchName(item);
             button.addEventListener('click',() => select(item,true));
             atSite.append(button);
           }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "source": "Launch Library 2 · The Space Devs",
   "sourceUrl": "https://thespacedevs.com/llapi",
-  "fetchedAt": "2026-11-29T12:42:09.078Z",
-  "until": "2026-12-06T12:42:09.078Z",
+  "fetchedAt": "2026-11-29T14:41:24.796Z",
+  "until": "2026-12-06T14:41:24.796Z",
   "launches": [
     {
       "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
@@ -22,7 +22,20 @@
           "latitude": 28.56194122,
           "longitude": -80.57735736
         }
-      }
+      },
+      "firstStages": [
+        {
+          "flightNumber": 9,
+          "serial": "B1096",
+          "attempt": true,
+          "method": "RTLS",
+          "site": "Landing Zone 40",
+          "position": {
+            "latitude": 28.5634384,
+            "longitude": -80.5752619
+          }
+        }
+      ]
     },
     {
       "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
@@ -44,7 +57,17 @@
           "latitude": 34.632,
           "longitude": -120.611
         }
-      }
+      },
+      "firstStages": [
+        {
+          "flightNumber": 27,
+          "serial": "B1082",
+          "attempt": true,
+          "method": "ASDS",
+          "site": "Of Course I Still Love You",
+          "position": null
+        }
+      ]
     },
     {
       "id": "8b46d360-6b3b-423f-9036-d5568e485624",
@@ -66,7 +89,8 @@
           "latitude": 21.133333,
           "longitude": 112.683333
         }
-      }
+      },
+      "firstStages": []
     },
     {
       "id": "e2523821-9760-4cb4-ad1f-7ce2e30419bd",
@@ -88,7 +112,8 @@
           "latitude": 40.969117,
           "longitude": 100.343333
         }
-      }
+      },
+      "firstStages": []
     },
     {
       "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
@@ -110,7 +135,17 @@
           "latitude": 34.632,
           "longitude": -120.611
         }
-      }
+      },
+      "firstStages": [
+        {
+          "flightNumber": null,
+          "serial": null,
+          "attempt": true,
+          "method": "ASDS",
+          "site": "Of Course I Still Love You",
+          "position": null
+        }
+      ]
     },
     {
       "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
@@ -132,7 +167,20 @@
           "latitude": 28.56194122,
           "longitude": -80.57735736
         }
-      }
+      },
+      "firstStages": [
+        {
+          "flightNumber": 15,
+          "serial": "B1090",
+          "attempt": true,
+          "method": "RTLS",
+          "site": "Landing Zone 40",
+          "position": {
+            "latitude": 28.5634384,
+            "longitude": -80.5752619
+          }
+        }
+      ]
     }
   ]
 }

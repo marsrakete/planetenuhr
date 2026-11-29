@@ -11,6 +11,14 @@
     return typeof value === 'string' && value.endsWith('Z') && Number.isFinite(Date.parse(value));
   }
 
+  /** Checks numeric map coordinates within geographic bounds.
+   * @param {unknown} position Site position. @returns {boolean} Whether it is valid or absent.
+   */
+  function validPosition(position) {
+    return position === null || (Number.isFinite(position?.latitude) && Math.abs(position.latitude) <= 90 &&
+      Number.isFinite(position?.longitude) && Math.abs(position.longitude) <= 180);
+  }
+
   /** Validates a complete, previously normalized snapshot.
    * @param {object} value Feed data. @returns {object} Validated feed.
    */
@@ -26,10 +34,19 @@
           (launch.window !== null && (!validTime(launch.window?.start) || !validTime(launch.window?.end)))) {
         throw new Error('Invalid launch in snapshot.');
       }
-      const position = launch.site.position;
-      if (position !== null && (!Number.isFinite(position?.latitude) || Math.abs(position.latitude) > 90 ||
-          !Number.isFinite(position?.longitude) || Math.abs(position.longitude) > 180)) {
+      if (!validPosition(launch.site.position)) {
         throw new Error('Invalid launch site position.');
+      }
+      if (launch.firstStages !== undefined) {
+        if (!Array.isArray(launch.firstStages)) throw new Error('Invalid first stages in snapshot.');
+        for (const stage of launch.firstStages) {
+          if (!stage || (stage.flightNumber !== null && (!Number.isInteger(stage.flightNumber) || stage.flightNumber < 1)) ||
+              (stage.attempt !== null && typeof stage.attempt !== 'boolean') ||
+              [stage.serial,stage.method,stage.site].some(value => value !== null && typeof value !== 'string') ||
+              !validPosition(stage.position) || (stage.position !== null && (stage.attempt !== true || !stage.site))) {
+            throw new Error('Invalid first stage in snapshot.');
+          }
+        }
       }
     }
     return value;

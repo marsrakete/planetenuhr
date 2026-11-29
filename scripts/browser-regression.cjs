@@ -2351,16 +2351,34 @@ async function checkRocketLaunches(browser,url){
   page.on('pageerror', error => errors.push(error.message));
   const cape = {id:1,name:'Cape Canaveral',position:{latitude:28.56,longitude:-80.58}};
   const kourou = {id:2,name:'Kourou',position:{latitude:5.26,longitude:-52.79}};
+  const addedVehicles = [
+    ['Starship Block 2','starship'],['RFA One','rfa-one'],['Electron','electron'],['Neutron','neutron'],
+    ['Ariane 62 Block 2','ariane-62'],['Ariane 64 Block 2','ariane-64'],
+    ['Falcon Heavy','falcon-heavy'],['New Glenn','new-glenn']
+  ];
   const snapshot = {
     schemaVersion:1, source:'Launch Library 2 · The Space Devs', fetchedAt:'2026-11-29T05:00:00Z',
     until:'2026-12-06T05:00:00Z',
     launches:[
       {id:'one',name:'Alpha',vehicle:'Falcon 9',precision:'Minute',net:'2026-11-29T11:00:00Z',
-        countdownAt:'2026-11-29T11:00:00Z',window:null,site:cape},
+        countdownAt:'2026-11-29T11:00:00Z',window:null,site:cape,firstStages:[
+          {flightNumber:6,serial:'B1111',attempt:true,method:'RTLS',site:'Landing Zone 40',
+            position:{latitude:28.5634,longitude:-80.5753}},
+          {flightNumber:3,serial:'B1112',attempt:true,method:'RTLS',site:'Landing Zone 2',
+            position:{latitude:26.9,longitude:-80.545}}
+        ]},
       {id:'two',name:'Beta',vehicle:'Ariane 6',precision:'Hour',net:'2026-11-30T10:00:00Z',
         countdownAt:null,window:{start:'2026-11-30T10:00:00Z',end:'2026-11-30T12:00:00Z'},site:kourou},
       {id:'three',name:'Gamma',vehicle:'Falcon 9',precision:'Day',net:'2026-12-02T00:00:00Z',
-        countdownAt:null,window:null,site:cape}
+        countdownAt:null,window:null,site:cape,firstStages:[
+          {flightNumber:null,serial:null,attempt:true,method:'ASDS',site:'Of Course I Still Love You',position:null}
+        ]},
+      {id:'four',name:'Unknown Payload',vehicle:'Kinetica 1',precision:'Day',net:'2026-12-03T00:00:00Z',
+        countdownAt:null,window:null,site:{name:'Unknown Launch Site',position:null}},
+      ...addedVehicles.map(([vehicle,key]) => ({
+        id:key,name:vehicle,vehicle,precision:'Day',net:'2026-12-04T00:00:00Z',
+        countdownAt:null,window:null,site:{name:null,position:null}
+      }))
     ]
   };
   await page.route('**/*', route => {
@@ -2383,10 +2401,39 @@ async function checkRocketLaunches(browser,url){
     assert.equal(await card.locator('.rocket-launch-pin').count(),2);
     assert.ok(await card.locator('.rocket-launch-map img').evaluate(image => image.complete && image.naturalWidth > 0));
     assert.equal(await card.locator('[data-launch-at-site] button').count(),2);
+    const tiles = card.locator('[data-launch-sequence] button');
+    assert.deepEqual(await tiles.locator('svg').evaluateAll(icons => icons.map(icon => icon.dataset.launchArt)),
+      ['falcon-9','generic','falcon-9','kinetica-1',...addedVehicles.map(([,key]) => key)]);
+    assert.ok(await tiles.locator('svg').evaluateAll(icons => icons.every(icon => {
+      const bounds = icon.getBoundingClientRect();
+      return icon.querySelector('path[d]') && bounds.width >= 24 && bounds.height >= 44;
+    })));
+    const unknownPayload = tiles.filter({hasText:'Unbekannte Nutzlast'});
+    await unknownPayload.tap();
+    assert.equal(await card.locator('[data-launch-name]').textContent(),'Unbekannte Nutzlast');
+    assert.equal(await card.locator('[data-launch-vehicle]').textContent(),'Kinetica 1 · Startplatz offen');
+    await tiles.first().tap();
+    const inset = card.locator('[data-recovery-map]');
+    assert.ok(await inset.isVisible());
+    assert.equal(await card.locator('[data-stage-flight]').first().textContent(),'6. Flug');
+    assert.match(await card.locator('[data-stage-landing]').first().textContent(),/Landing Zone 40/);
+    assert.equal(await inset.locator('[data-recovery-symbol="combined"]').count(),1);
+    assert.equal(await inset.locator('[data-recovery-symbol="line"]').count(),1);
+    await inset.locator('[data-recovery-land][d]').waitFor({state:'attached'});
+    assert.ok(await inset.locator('[data-recovery-land]').evaluate(path => path.transform.baseVal.getItem(1).matrix.a < 8));
+    assert.ok(await inset.evaluate(figure => figure.getBoundingClientRect().right <= figure.closest('section').getBoundingClientRect().right));
     await card.getByRole('button',{name:'Gamma',exact:true}).click();
     assert.equal(await card.locator('[data-launch-clock]').textContent(),'Uhrzeit offen');
+    assert.equal(await card.locator('[data-stage-flight]').textContent(),'Flugnummer offen');
+    assert.match(await card.locator('[data-stage-landing]').textContent(),/Of Course I Still Love You · Position auf See offen/);
+    assert.ok(await inset.isHidden());
+    await card.getByRole('button',{name:/Cape Canaveral · 2/}).tap();
+    assert.equal(await card.locator('[data-launch-name]').textContent(),'Gamma');
+    assert.ok(await card.locator('[data-launch-site]').evaluate(title => title === title.ownerDocument.activeElement));
     await card.getByRole('button',{name:/Kourou · 1/}).click();
     assert.equal(await card.locator('[data-launch-name]').textContent(),'Beta');
+    assert.ok(await card.locator('[data-launch-site]').evaluate(title => title === title.ownerDocument.activeElement));
+    assert.ok(await card.locator('[data-launch-recovery]').isHidden());
     assert.match(await card.locator('[data-launch-clock]').textContent(),/11:00.*13:00/);
     await card.locator('[data-launch-sequence] button').first().click();
     await page.clock.setFixedTime(new Date('2026-11-29T10:00:01Z'));
@@ -2400,6 +2447,11 @@ async function checkRocketLaunches(browser,url){
     await status.waitFor({state:'visible'});
     assert.match(await status.textContent(),/Älterer Datenstand/);
     assert.equal(await card.locator('[data-launch-name]').textContent(),'Alpha');
+    outdated = false;
+    await page.goto(url + '/?lang=fr&date=20260201&card=rocket_launches',{waitUntil:'domcontentloaded'});
+    await tiles.filter({hasText:'Charge utile inconnue'}).tap();
+    assert.equal(await card.locator('[data-launch-name]').textContent(),'Charge utile inconnue');
+    assert.equal(await card.locator('[data-launch-vehicle]').textContent(),'Kinetica 1 · Site à confirmer');
     assert.ok(!externalRequests.includes('ll.thespacedevs.com'));
     assert.deepEqual(errors,[]);
   } finally {

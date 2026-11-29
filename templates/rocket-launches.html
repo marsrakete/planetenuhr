@@ -17,13 +17,31 @@
         <img src="assets/rocket-launches/world-map.svg" alt="" width="720" height="360">
         <div class="rocket-launch-pins" data-launch-pins role="group" data-launch-aria="sites"></div>
       </div>
-      <div class="rocket-launch-location">
+      <div class="rocket-launch-location" data-launch-location>
         <div aria-live="polite">
-          <strong data-launch-site></strong>
+          <strong data-launch-site tabindex="-1"></strong>
           <p data-launch-site-count></p>
         </div>
         <div data-launch-at-site class="rocket-launch-at-site" role="group" data-launch-aria="atSite"></div>
       </div>
+      <section class="rocket-launch-recovery" data-launch-recovery hidden>
+        <h3 data-launch-copy="recovery"></h3>
+        <p class="rocket-launch-pad" data-launch-pad></p>
+        <figure class="rocket-launch-recovery-map" data-recovery-map hidden>
+          <svg viewBox="0 0 360 156" aria-hidden="true">
+            <path class="rocket-launch-recovery-land" data-recovery-land vector-effect="non-scaling-stroke"></path>
+            <g data-recovery-connections></g>
+            <g data-recovery-markers></g>
+          </svg>
+          <figcaption>
+            <span data-recovery-start-key data-launch-copy="startPoint"></span>
+            <span data-recovery-end-key data-launch-copy="landingPoint"></span>
+            <span data-recovery-combined-key data-launch-copy="combinedPoint"></span>
+            <span data-recovery-line-key data-launch-copy="siteConnection"></span>
+          </figcaption>
+        </figure>
+        <ul data-launch-stages class="rocket-launch-stages"></ul>
+      </section>
       <h3 class="rocket-launch-sequence-heading" data-launch-copy="sequence"></h3>
       <div class="rocket-launch-sequence" data-launch-sequence role="group" data-launch-aria="sequence"></div>
     </div>
@@ -41,12 +59,99 @@
 
 <template id="rocketLaunchTileTemplate">
   <button type="button" class="rocket-launch-tile" aria-pressed="false">
-    <span data-launch-tile-time></span>
-    <strong data-launch-tile-name></strong>
-    <span data-launch-tile-site></span>
+    <span class="rocket-launch-tile-art" data-launch-tile-art aria-hidden="true"></span>
+    <span class="rocket-launch-tile-copy">
+      <span data-launch-tile-time></span>
+      <strong data-launch-tile-name></strong>
+      <span data-launch-tile-site></span>
+    </span>
   </button>
+</template>
+
+<template id="rocketLaunchArtworkTemplate">
+  <svg data-launch-art="falcon-9" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-hull" d="M14 2 Q19 5 19 12 V17 L17 21 V47 H11 V21 L9 17 V12 Q9 5 14 2Z"/>
+    <path class="rocket-launch-art-dark" d="M11 20 H17 V23 H11 Z M11 28 H13 V33 H11 Z M15 28 H17 V33 H15 Z M11 41 L7 48 H11 L13 43 Z M17 41 L21 48 H17 L15 43 Z M11 47 H17 L18 51 H10Z"/>
+  </svg>
+  <svg data-launch-art="kinetica-1" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-hull" d="M14 3 Q21 8 21 17 V21 L19 24 V47 H9 V24 L7 21 V17 Q7 8 14 3Z"/>
+    <path class="rocket-launch-art-blue" d="M8 19 H20 V22 L19 24 H9 L8 22Z M9 42 H19 V45 H9Z"/>
+    <path class="rocket-launch-art-dark" d="M9 32 H19 V34 H9Z M11 47 H17 L18 51 H10Z"/>
+  </svg>
+  <svg data-launch-art="kuaizhou-11" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-hull" d="M14 2 Q18 6 19 14 L17 21 V26 L19 30 V47 H9 V30 L11 26 V21 L9 14 Q10 6 14 2Z"/>
+    <path class="rocket-launch-art-red" d="M9 14 H19 L18 17 H10Z M9 39 H19 V42 H9Z"/>
+    <path class="rocket-launch-art-dark" d="M9 45 H19 V47 H9Z M11 47 H17 L18 51 H10Z"/>
+  </svg>
+  <svg data-launch-art="starship" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-silver" d="M14 2 Q19 6 19 12 V48 L20 52 H8 L9 48 V12 Q9 6 14 2Z"/>
+    <path class="rocket-launch-art-metal" d="M13 4 Q11 9 11 16 V50 H14 V4Z"/>
+    <path class="rocket-launch-art-dark" d="M9 22 H19 V25 H9Z M8 49 H20 V51 H8Z M8 26 H11 V29 H8Z M17 26 H20 V29 H17Z"/>
+    <path class="rocket-launch-art-silver" d="M9 8 L6 12 L9 13Z M19 11 L21 14 L19 15Z M9 17 L5 22 H9Z M19 17 L23 22 H19Z"/>
+  </svg>
+  <svg data-launch-art="rfa-one" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-silver" d="M14 3 Q18 6 18 12 V17 L17 20 V49 H11 V20 L10 17 V12 Q10 6 14 3Z"/>
+    <path class="rocket-launch-art-metal" d="M14 4 Q11 8 11 14 V17 L12 20 V48 H14Z"/>
+    <path class="rocket-launch-art-dark" d="M10 16 H18 V19 H10Z M11 30 H17 V32 H11Z M11 47 H17 L18 52 H10Z"/>
+  </svg>
+  <svg data-launch-art="electron" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-carbon" d="M14 3 Q18 7 18 13 V17 L17 20 V48 H11 V20 L10 17 V13 Q10 7 14 3Z"/>
+    <path class="rocket-launch-art-red" d="M10 14 H18 V17 L17 19 H11 L10 17Z M11 34 H17 V38 H11Z"/>
+    <path class="rocket-launch-art-dark" d="M11 48 H17 L18 52 H10Z"/>
+  </svg>
+  <svg data-launch-art="neutron" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-carbon" d="M14 3 Q20 9 20 18 Q20 27 21 34 L24 49 H4 L7 34 Q8 26 8 18 Q8 9 14 3Z"/>
+    <path class="rocket-launch-art-green" d="M8 20 Q14 22 20 20 L20 23 Q14 25 8 23Z M6 39 H8 L6 48 H4Z M20 39 H22 L24 48 H22Z"/>
+    <path class="rocket-launch-art-dark" d="M8 48 H20 L21 52 H7Z"/>
+  </svg>
+  <svg data-launch-art="ariane-62" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-hull" d="M7 27 Q10 29 10 33 V49 H4 V33 Q4 29 7 27Z M21 27 Q24 29 24 33 V49 H18 V33 Q18 29 21 27Z"/>
+    <path class="rocket-launch-art-hull" d="M14 2 Q19 6 19 13 V48 H9 V13 Q9 6 14 2Z"/>
+    <path class="rocket-launch-art-blue" d="M9 16 H19 V19 H9Z M9 25 H19 V28 H9Z M4 43 H9 V46 H4Z M19 43 H24 V46 H19Z"/>
+    <path class="rocket-launch-art-dark" d="M5 49 H9 V52 H5Z M19 49 H23 V52 H19Z M11 48 H17 L18 53 H10Z"/>
+  </svg>
+  <svg data-launch-art="ariane-64" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-silver" d="M4 30 Q7 32 7 35 V49 H1 V35 Q1 32 4 30Z M24 30 Q27 32 27 35 V49 H21 V35 Q21 32 24 30Z"/>
+    <path class="rocket-launch-art-hull" d="M8 26 Q11 28 11 32 V49 H5 V32 Q5 28 8 26Z M20 26 Q23 28 23 32 V49 H17 V32 Q17 28 20 26Z"/>
+    <path class="rocket-launch-art-hull" d="M14 2 Q19 6 19 13 V48 H9 V13 Q9 6 14 2Z"/>
+    <path class="rocket-launch-art-blue" d="M9 16 H19 V19 H9Z M9 25 H19 V28 H9Z M2 43 H9 V46 H2Z M19 43 H26 V46 H19Z"/>
+    <path class="rocket-launch-art-dark" d="M2 49 H10 V52 H2Z M18 49 H26 V52 H18Z M11 48 H17 L18 53 H10Z"/>
+  </svg>
+  <svg data-launch-art="falcon-heavy" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-hull" d="M6 19 Q10 22 10 27 V48 H2 V27 Q2 22 6 19Z M22 19 Q26 22 26 27 V48 H18 V27 Q18 22 22 19Z"/>
+    <path class="rocket-launch-art-hull" d="M14 2 Q19 6 19 12 V17 L18 21 V49 H10 V21 L9 17 V12 Q9 6 14 2Z"/>
+    <path class="rocket-launch-art-dark" d="M10 20 H18 V23 H10Z M2 44 H10 V48 H2Z M18 44 H26 V48 H18Z M3 48 H8 L9 52 H2Z M20 48 H25 L26 52 H19Z M11 49 H17 L18 53 H10Z"/>
+  </svg>
+  <svg data-launch-art="new-glenn" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-hull" d="M14 2 Q21 6 21 15 V21 L19 24 V48 H9 V24 L7 21 V15 Q7 6 14 2Z"/>
+    <path class="rocket-launch-art-blue" d="M7 18 H21 V22 L19 24 H9 L7 22Z M9 36 L5 43 V48 H9Z M19 36 L23 43 V48 H19Z"/>
+    <path class="rocket-launch-art-dark" d="M9 28 H19 V30 H9Z M9 46 H19 V49 L20 52 H8 L9 49Z"/>
+  </svg>
+  <svg data-launch-art="generic" viewBox="0 0 28 56" focusable="false">
+    <path class="rocket-launch-art-generic" d="M14 7 Q19 11 19 20 V39 L23 45 H18 L16 42 H12 L10 45 H5 L9 39 V20 Q9 11 14 7Z"/>
+    <path class="rocket-launch-art-dark" d="M11 42 H17 L18 49 H10Z"/>
+  </svg>
 </template>
 
 <template id="rocketLaunchAtSiteTemplate">
   <button type="button" aria-pressed="false"></button>
+</template>
+
+<template id="rocketLaunchStageTemplate">
+  <li>
+    <div><strong data-stage-name></strong><span class="rocket-launch-flight" data-stage-flight></span></div>
+    <p data-stage-landing></p>
+  </li>
+</template>
+
+<template id="rocketLaunchRecoverySymbolsTemplate">
+  <svg>
+    <line class="rocket-launch-recovery-line" data-recovery-symbol="line"></line>
+    <circle class="rocket-launch-recovery-start" data-recovery-symbol="start" r="4.5"></circle>
+    <path class="rocket-launch-recovery-end" data-recovery-symbol="end" d="M 0 -5 L 5 0 L 0 5 L -5 0 Z"></path>
+    <g data-recovery-symbol="combined">
+      <circle class="rocket-launch-recovery-start" r="7"></circle>
+      <path class="rocket-launch-recovery-end" d="M 0 -4 L 4 0 L 0 4 L -4 0 Z"></path>
+    </g>
+  </svg>
 </template>
