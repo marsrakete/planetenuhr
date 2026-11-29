@@ -34,6 +34,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Validate the static site
         run: npm run build
+        env:
+          TZ: Europe/Berlin
       - name: Stage the committed static site
         run: |
           mkdir "$RUNNER_TEMP/site"
