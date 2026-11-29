@@ -668,7 +668,7 @@ Aus Rektaszension `α` und Deklination `δ` folgen für den Ort und Zeitpunkt de
 
 Hier sind `λ` die östliche geografische Länge und `φ` die geografische Breite. Die Höhe und der Azimut werden mit `js/models/astronomy-coordinates.js` berechnet; das Modell entspricht der üblichen [USNO-Horizonttransformation](https://aa.usno.navy.mil/faq/alt_az). Die Grafik bildet den Himmel als runde Kuppel ab: der Außenkreis ist der Horizont (`h = 0°`), die Mitte der Zenit (`h = 90°`), und die Himmelsrichtungen liegen am Rand. Gezeichnet werden nur Punkte mit `h ≥ 0°`. Für die Polardarstellung mit Azimut `A` gilt `r = R · (90° − h) / 90°`, `x = cx + r · sin A` und `y = cy − r · cos A`. Im SVG sind `R = 128`, `cx = 260` und `cy = 180`.
 
-Die Sonnenhöhe wird mit derselben Horizonttransformation aus der vorhandenen Sonnenkoordinate der App bestimmt. Oberhalb von `−0,8333°` wird Tageslicht angenommen, zwischen `−0,8333°` und `−18°` Dämmerung, darunter astronomische Nacht. Das steuert Hintergrund und Helligkeit des Bands, nicht seine geometrische Position. Mondlicht, Wolken, Gelände, atmosphärische Refraktion und die ungleichmäßige Helligkeit der Milchstraße werden nicht simuliert. Daher ist die Grafik eine zeit- und ortsabhängige Orientierungshilfe, keine fotografische Vorhersage der Sichtbarkeit.
+Die Sonnenhöhe wird mit derselben Horizonttransformation aus der vorhandenen Sonnenkoordinate der App bestimmt. Oberhalb von `−0,8333°` wird Tageslicht angenommen, zwischen `−0,8333°` und `−18°` Dämmerung, darunter astronomische Nacht. Das steuert die Tönung des festen Himmelshintergrunds und die Helligkeit der berechneten Linie. Der kupferfarbene Verlauf aus „Pale Blue Dot“ richtet sich nach der Hauptrichtung der sichtbaren Kurve. Seine hellste Zone liegt auf einem Punkt der Kurve nahe ihrer sichtbaren Mitte. Mondlicht, Wolken, Gelände, atmosphärische Refraktion und die ungleichmäßige Helligkeit der Milchstraße werden nicht simuliert. Daher ist die Grafik eine zeit- und ortsabhängige Orientierungshilfe, keine fotografische Vorhersage der Sichtbarkeit.
 
 ### Lichtlaufzeit und Fortschritt
 
@@ -694,14 +694,14 @@ Der globale Zeitregler und der globale Button **Heute** setzen die datierten Mis
 
 ### Bahndaten und Zeitabdeckung
 
-Für die Reiseansichten werden geometrische J2000-Ekliptikvektoren von [NASA/JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html) relativ zur Sonne in AE gespeichert. Nahansichten verwenden geometrische Vektoren relativ zum jeweiligen Ziel in Kilometern. Alle Zeitstempel der Anzeige beziehen sich auf UTC. Die Datenquelle und ihre Revision stehen an der jeweiligen Grafik.
+Für die Reiseansichten werden geometrische J2000-Ekliptikvektoren relativ zur Sonne in AE gespeichert. Nahansichten verwenden geometrische Vektoren relativ zum jeweiligen Ziel in Kilometern. Die MPO-Bahn stammt von ESA SPICE, die übrigen Reihen der folgenden Tabelle von [NASA/JPL Horizons](https://ssd-api.jpl.nasa.gov/doc/horizons.html). Alle Zeitstempel der Anzeige beziehen sich auf UTC. Die Datenquelle und ihre Revision stehen an der jeweiligen Grafik.
 
 Die folgenden Grenzen stammen aus dem mitgelieferten Datensatz und sind als UTC-Tage angegeben. Die Zeitleiste kann geplante Ereignisse außerhalb dieser Abdeckung enthalten.
 
-| Ansicht | Horizons-Objekt | Zentrum | Abdeckung | Stützpunktabstand |
+| Ansicht | Objekt-ID | Zentrum | Abdeckung | Stützpunktabstand |
 | --- | ---: | --- | --- | --- |
 | BepiColombo-Reise | −121 | Sonne | 21.10.2018 bis 05.04.2027 | 2 Tage |
-| MPO am Merkur | −121 | Merkur | 22.11.2026 bis 17.12.2026 | 10 Minuten |
+| MPO am Merkur | −121 | Merkur | 21.11.2026, 18:24 bis 16.12.2026, 23:54 | 10 Minuten |
 | Hera-Reise | −91 | Sonne | 08.10.2024 bis 23.11.2026 | 1 Tag |
 | Didymos-Sonnenbahn | 65803 | Sonne | 08.10.2024 bis 23.11.2026 | 1 Tag |
 | Hera bei Didymos | −91 | Didymos | 05.11. bis 12.11.2026 | 10 Minuten |
@@ -763,7 +763,9 @@ Die Tagesgrenzen der Zeitleistenabschnitte und Sprungdaten sind illustrative Ein
 
 ### BepiColombo · Merkur
 
-Die Reiseansicht verwendet MPO als Referenz für den gemeinsamen Flug und zeichnet Merkur, Venus und Erde zur Orientierung. Die Positionslösung vom 11. November 2026 basiert bis einschließlich 10. November auf Trackingdaten. Die Merkur-Nahansicht beginnt am 22. November. Ihr kompletter MPO-Ausschnitt stammt daher aus dem Prognoseabschnitt dieser Lösung. Die Zeitleiste führt den bestätigten Orbit-Einschuss am 21. November separat. [ESA-Mission](https://www.esa.int/bepicolombo)
+Reiseübersicht und Merkur-Nahansicht verwenden die operative ESA-MPO-Bahnlösung vom 25. November 2026. Die Nahansicht beginnt am 21. November um 18:24 UTC, als die Triebwerke für den Orbit-Einschuss zündeten. Ein Softwarefehler verkürzte das Manöver. Der erste Umlauf dauerte rund 75 Stunden, geplant waren 58 Stunden. [ESA-Bericht](https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge) · [ESA-SPICE-Metakernel](https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/mk/bc_ops_v434_20261128_002.tm)
+
+Der ESA-Kernel nennt keine genaue Trackinggrenze. Die App kennzeichnet die Bahn bis einschließlich 24. November als Rekonstruktion und ab dem Ausgabetag der Bahnlösung als Vorausberechnung. Der Stichtag ist eine Anzeigekonvention. Für den Import benötigt `python scripts/update-bepicolombo-trajectories.py` SpiceyPy und die drei lokalen Kerne aus dem Metakernel als Argumente in der Reihenfolge MPO-SPK `bc_mpo_fcp_00245_20181020_20270411_v01.bsp`, Planeten-SPK `de432s.bsp` und Schaltsekundenkernel `naif0012.tls`. SPICE liefert die Positionen im Rahmen ECLIPJ2000. Der Import rechnet die heliozentrischen Kilometerwerte in AE um.
 
 Für die Draufsicht bestimmt die App die Normale `n` der mittleren MPO-Bahnebene aus den Merkur-zentrierten Stützpunkten:
 

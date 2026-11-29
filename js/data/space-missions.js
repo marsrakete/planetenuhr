@@ -14,10 +14,12 @@ window.PLANETENUHR_SPACE_MISSION_DATA = [
       ['2021-08-11', 'venusFlyby', true],
       ['2021-10-01', 'mercuryFlyby', true],
       ['2025-01-08', 'mercuryFlyby', true],
-      ['2026-11-21', 'mercuryOrbit', true],
+      ['2026-11-21', 'mercuryOrbit', true, null, '2026-11-21T18:24:00Z'],
       ['2026-12-09', 'mioSeparation', false, '2026-12-10'],
       ['2027-04', 'science', false]
-    ]
+    ],
+    eventDetails: {mercuryOrbit:'mercuryOrbitDetail'},
+    references: [['mercuryOrbitSource','https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge']]
   },
   {
     id: 'hera', name: 'Hera', agency: 'ESA',

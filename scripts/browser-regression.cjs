@@ -264,7 +264,7 @@ async function checkDashboard(browser, url, language, browserZone){
   }
 }
 
-/** Checks that the enlarged Milky Way chart keeps its sky background and aligned glow on a phone viewport.
+/** Checks that the broad copper gradient follows the chart orientation and survives mobile enlargement.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} url Dashboard origin.
  * @returns {Promise<void>} Resolves when the modal preserves the three sky backgrounds and the band geometry.
@@ -276,7 +276,7 @@ async function checkMobileMilkyWay(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.clock.setFixedTime(new Date('2026-11-05T12:00:00Z'));
-    await page.goto(url + '/?lang=de&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?lang=de&date=20261105&time=0100&place=berlin', {waitUntil:'domcontentloaded'});
     const card = page.locator('[data-help-key="milky_way"]');
     await card.locator('[data-milky-view="sky"]').evaluate(button => button.click());
     const sky = card.locator('.milky-way-sky-visual');
@@ -286,17 +286,23 @@ async function checkMobileMilkyWay(browser, url){
     const track = sky.locator('[data-milky-sky-track]');
     const trackPath = await track.getAttribute('d');
     assert.ok(trackPath.startsWith('M'), 'Computed Milky Way path');
-    for (const layer of ['halo', 'glow']) {
-      assert.equal(await sky.locator('[data-milky-sky-track-' + layer + ']').getAttribute('d'), trackPath);
-    }
+    const initialAngle = await sky.evaluate(visual => parseFloat(visual.style.getPropertyValue('--galactic-band-angle')));
+    assert.ok(Number.isFinite(initialAngle));
+    assert.equal(await sky.locator('[data-milky-sky-track-glow]').getAttribute('d'), trackPath);
+    const photo = page.locator('#space-mission-voyager1 .mission-photo-field');
+    const photoBackground = await photo.evaluate(field => getComputedStyle(field).backgroundImage);
+    assert.match(photoBackground, /linear-gradient\(103deg/);
     const backgrounds = new Set();
+    let nightBackground;
     for (const light of ['night', 'twilight', 'day']) {
       const background = await sky.evaluate((visual, light) => {
         visual.dataset.milkySkyLight = light;
         return getComputedStyle(visual).backgroundImage;
       }, light);
-      assert.notEqual(background, 'none');
-      assert.equal(background.match(/gradient\(/g)?.length, 1, 'The sky background contains a single gradient');
+      assert.match(background, /linear-gradient\(160deg/, 'The dark sky backdrop stays fixed');
+      if (light === 'night') nightBackground = background;
+      assert.ok(background.endsWith(nightBackground), 'Every light state retains the rotated gradient');
+      assert.equal((background.match(/linear-gradient\(/g) || []).length,2);
       backgrounds.add(background);
       await openButton.evaluate(button => button.click());
       const enlarged = dialog.locator('.milky-way-sky-chart');
@@ -304,14 +310,19 @@ async function checkMobileMilkyWay(browser, url){
       assert.equal(await enlarged.evaluate(svg => getComputedStyle(svg).backgroundImage), background, light);
       const clipId = await enlarged.locator('clipPath').getAttribute('id');
       assert.notEqual(clipId, 'milkyWaySkyHorizonClip');
-      for (const layer of ['halo', 'glow']) {
-        const path = enlarged.locator('[data-milky-sky-track-' + layer + ']');
-        assert.equal(await path.getAttribute('d'), trackPath);
-        assert.equal(await path.getAttribute('clip-path'), 'url(#' + clipId + ')');
-      }
+      const glow = enlarged.locator('[data-milky-sky-track-glow]');
+      assert.equal(await glow.getAttribute('d'), trackPath);
+      assert.equal(await glow.getAttribute('clip-path'), 'url(#' + clipId + ')');
       await dialog.locator('#diagramDetailClose').evaluate(button => button.click());
     }
     assert.equal(backgrounds.size, 3);
+    await page.locator('#timeOfDaySlider').evaluate(slider => {
+      slider.value = '720';
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    await page.waitForFunction(previous => document.querySelector('[data-milky-sky-track]').getAttribute('d') !== previous, trackPath);
+    const laterAngle = await sky.evaluate(visual => parseFloat(visual.style.getPropertyValue('--galactic-band-angle')));
+    assert.ok(Math.abs(laterAngle - initialAngle) > 10, 'The gradient updates with the sky chart');
     assert.deepEqual(errors, [], 'Browser initialization/runtime errors');
   } finally {
     await page.close();
@@ -1263,7 +1274,13 @@ async function checkSpaceMissions(browser, url){
     assert.match(await hera.locator('.space-mission-timeline').textContent(), /Juventas landet auf Dimorphos.*Mögliche Landung von Hera.*Wird erwogen/s);
     const bepi = page.locator('#space-mission-bepicolombo');
     await buttons.nth(1).click();
-    await bepi.getByRole('button', {name:'Um Merkur'}).click();
+    const arrival = bepi.getByRole('button', {name:'Einschuss in die Merkurumlaufbahn',exact:true});
+    assert.match(await arrival.locator('xpath=../..').textContent(), /Softwarefehler.*75 Stunden.*58 Stunden/s);
+    await arrival.click();
+    assert.equal(await bepi.getByRole('button', {name:'Um Merkur'}).getAttribute('aria-pressed'),'true');
+    assert.equal(await bepi.locator('.mission-time').inputValue(),'0');
+    assert.match(await bepi.locator('.mission-time-readout').textContent(), /18:24.*rekonstruierte Bahn/);
+    assert.ok(await bepi.getByRole('link',{name:'ESA SPICE · MPO',exact:true}).isVisible());
     assert.match(await bepi.locator('.mission-animation-source').textContent(), /Draufsicht/);
     const orbitBounds = await bepi.locator('.mission-route-overview').evaluate(path => {
       const {width, height} = path.getBBox();
@@ -1274,6 +1291,12 @@ async function checkSpaceMissions(browser, url){
     assert.ok(proportion > .4, 'Mercury orbit projection aspect ratio: ' + proportion);
     await bepi.locator('.mission-time').press('Home');
     assert.equal(await bepi.locator('.mission-mio').evaluate(node => node.style.display), 'none');
+    await bepi.locator('.mission-journey-main .mission-3d-launch').press('Enter');
+    const mercuryDialog = page.locator('#spaceMission3DDialog');
+    await mercuryDialog.locator('.mission-3d-plot svg[data-body="mercury"]').waitFor();
+    assert.ok(await mercuryDialog.locator('.mission-route-overview').evaluate(path => path.getTotalLength()) > 0);
+    assert.equal(await mercuryDialog.locator('.mission-time').inputValue(),'0');
+    await mercuryDialog.locator('.mission-3d-close').click();
     await bepi.locator('.mission-time').press('End');
     assert.equal(await bepi.locator('.mission-mio').evaluate(node => node.style.display), '');
     await bepi.locator('.mission-play').click();

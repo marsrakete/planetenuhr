@@ -484,7 +484,7 @@ Prüfung: `npm run test:knowledge` kontrolliert den Inhaltsvertrag, Quellen, Spr
 
 ## Raumfahrtmissionen und Bahndaten
 
-Die Kachel behält für bestehende Direktlinks den Schlüssel `idefix` bei. `js/cards/space-missions.js` bindet die Reiter und Zeitleisten an das Dashboard an. `js/cards/space-mission-animation.js` verwaltet lokale Regler, Wiedergabe, SVG-Projektionen und Quellenhinweise. `js/data/space-missions.js` enthält die Missionsansichten und Meilensteine. `js/data/space-mission-trajectories.js` enthält die gespeicherten Horizons-Vektoren und Mios ESA-SPICE-Planbahn. Der Import erfolgt über `node scripts/update-space-mission-trajectories.js`. Die Referenzrahmen und Datenabdeckung stehen in [BERECHNUNGEN.md](BERECHNUNGEN.md#raumfahrtmissionen).
+Die Kachel behält für bestehende Direktlinks den Schlüssel `idefix` bei. `js/cards/space-missions.js` bindet die Reiter und Zeitleisten an das Dashboard an. `js/cards/space-mission-animation.js` verwaltet lokale Regler, Wiedergabe, SVG-Projektionen und Quellenhinweise. `js/data/space-missions.js` enthält die Missionsansichten und Meilensteine. `js/data/space-mission-trajectories.js` enthält die gespeicherten Horizons-Vektoren, die operative MPO-Bahn und Mios ESA-SPICE-Planbahn. Der Horizons- und Mio-Import erfolgt über `node scripts/update-space-mission-trajectories.js`. Für MPO gibt es `scripts/update-bepicolombo-trajectories.py`. Die Referenzrahmen und Datenabdeckung stehen in [BERECHNUNGEN.md](BERECHNUNGEN.md#raumfahrtmissionen).
 
 ### Voyager, Pioneer und New Horizons im äußeren Sonnensystem
 

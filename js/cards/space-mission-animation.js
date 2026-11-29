@@ -490,7 +490,11 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
 
     function describeSource() {
       sourceLink.href = view.source || view.data.url;
-      sourceLink.textContent = view.stages ? text('nasaAnimation') : 'NASA/JPL Horizons';
+      if (view.stages) {
+        sourceLink.textContent = text('nasaAnimation');
+      } else {
+        sourceLink.textContent = view.data.sourceName || 'NASA/JPL Horizons';
+      }
       secondaryLink.hidden = !(view.secondaryData || view.targetData);
       if (view.secondaryData) {
         secondaryLink.href = view.secondaryData.url;

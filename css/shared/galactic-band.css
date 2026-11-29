@@ -1,15 +1,19 @@
 .mission-photo-field,
 .milky-way-sky-visual {
-  --galactic-band-copper: 166 111 79;
+  --galactic-band-angle: 103deg;
+  --galactic-band-center: 63%;
+  --galactic-band-strip: linear-gradient(
+    var(--galactic-band-angle),
+    transparent calc(var(--galactic-band-center) - 25%),
+    #a8735630 calc(var(--galactic-band-center) - 11%),
+    #a66f4f88 var(--galactic-band-center),
+    var(--galactic-band-far-edge, #875f4b45) calc(var(--galactic-band-center) + 11%),
+    transparent calc(var(--galactic-band-center) + var(--galactic-band-far-width, 23%))
+  );
+  --galactic-band-background: var(--galactic-band-strip), linear-gradient(160deg, #050911, #171426 73%, #0a0912);
 }
 
-.mission-photo-field {
-  --galactic-band: linear-gradient(
-    103deg,
-    transparent 38%,
-    #a8735630 52%,
-    rgb(var(--galactic-band-copper) / 53.3333%) 63%,
-    #875f4b45 74%,
-    transparent 86%
-  );
+.milky-way-sky-visual {
+  --galactic-band-far-edge: #a8735630;
+  --galactic-band-far-width: 25%;
 }

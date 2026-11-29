@@ -78,6 +78,12 @@ window.PLANETENUHR_SPACE_MISSIONS = (() => {
           localizedNodes.push({node: title, key});
         }
         localizedNodes.push({node: event.querySelector('small'), key: confirmed ? 'confirmed' : 'planned'});
+        const detailKey = mission.eventDetails?.[key];
+        if (detailKey) {
+          const detail = event.querySelector('[data-mission-event-detail]');
+          detail.hidden = false;
+          localizedNodes.push({node: detail, key: detailKey});
+        }
         panel.querySelector('ol').append(event);
       }
       if (mission.notes) {

@@ -119,6 +119,25 @@ test('the sourced tracking cutoff includes the whole published UTC day', () => {
   assert.equal(dataStatus(Date.parse('1981-01-01'), '1992-04-24','1981-01-01'), 'trackingBased');
 });
 
+test('BepiColombo arrival uses the revised ESA orbit in both reference frames', () => {
+  const trajectories = context.window.PLANETENUHR_SPACE_MISSION_TRAJECTORIES;
+  const overview = trajectories.bepicolombo;
+  const nearby = trajectories.mercury;
+  const arrival = Date.parse('2026-11-21T18:24:00Z');
+  const {dataStatus} = context.window.PLANETENUHR_SPACE_MISSION_ANIMATION;
+  assert.equal(nearby.rows[0][0], arrival);
+  assert.equal(overview.solution, nearby.solution);
+  assert.equal(nearby.revised, '2026-11-25');
+  assert.ok(overview.rows.every(([,x,y,z]) => Math.hypot(x,y,z) < 2), 'Heliocentric positions use AU');
+  const firstOrbit = nearby.rows.filter(([time]) => time <= arrival + 75 * 3600000);
+  const apocenter = Math.max(...firstOrbit.map(([,x,y,z]) => Math.hypot(x,y,z)));
+  assert.ok(apocenter > 65000 && apocenter < 70000, 'First apoapsis reflects the longer insertion orbit');
+  for (const view of [overview, nearby]) {
+    assert.equal(dataStatus(arrival,view.trackingThrough,view.reconstructedBefore,view.forecastAfter),'reconstructed');
+    assert.equal(dataStatus(Date.parse('2026-11-25'),view.trackingThrough,view.reconstructedBefore,view.forecastAfter),'predicted');
+  }
+});
+
 test('outer-system milestones are covered and the oblique view preserves opposite Voyager departures', () => {
   const {PLANETENUHR_OUTER_MISSION_DATA: missions, PLANETENUHR_SPACE_MISSION_TRAJECTORIES: trajectories,
     PLANETENUHR_SPACE_MISSION_ANIMATION: animation} = context.window;

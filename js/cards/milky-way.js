@@ -23,7 +23,6 @@ window.PLANETENUHR_MILKY_WAY = (() => {
     const skyVisual = card.querySelector('.milky-way-sky-visual');
     const skyPath = card.querySelector('[data-milky-sky-track]');
     const skyGlowPath = card.querySelector('[data-milky-sky-track-glow]');
-    const skyHaloPath = card.querySelector('[data-milky-sky-track-halo]');
     const skyStarField = card.querySelector('[data-milky-sky-star-field]');
     const skyGalacticCenter = card.querySelector('[data-milky-sky-galactic-center]');
     const skyCenterCluster = card.querySelector('[data-milky-sky-center-cluster]');
@@ -186,6 +185,56 @@ window.PLANETENUHR_MILKY_WAY = (() => {
       return pathParts.join(' ');
     }
 
+    /** Richtet den Kupferstreifen an der SVG-Kurve aus und setzt seinen hellsten Punkt auf die Linie.
+     * @param {number} pathLength Länge der sichtbaren Milchstraßenspur in SVG-Einheiten.
+     * @returns {void} Kein Rückgabewert.
+     */
+    function updateCopperBand(pathLength){
+      if (pathLength <= 0) {
+        skyVisual.style.setProperty('--galactic-band-strip', 'none');
+        return;
+      }
+      skyVisual.style.removeProperty('--galactic-band-strip');
+      const samples = [];
+      const intervals = 32;
+      let sumX = 0;
+      let sumY = 0;
+      for (let index = 0; index <= intervals; index += 1) {
+        const point = skyPath.getPointAtLength(pathLength * index / intervals);
+        samples.push(point);
+        sumX += point.x;
+        sumY += point.y;
+      }
+      const averageX = sumX / samples.length;
+      const averageY = sumY / samples.length;
+      let varianceX = 0;
+      let varianceY = 0;
+      let covariance = 0;
+      let anchor = samples[0];
+      let nearest = Infinity;
+      for (const point of samples) {
+        const dx = point.x - averageX;
+        const dy = point.y - averageY;
+        varianceX += dx * dx;
+        varianceY += dy * dy;
+        covariance += dx * dy;
+        const distance = dx * dx + dy * dy;
+        if (distance < nearest) {
+          nearest = distance;
+          anchor = point;
+        }
+      }
+      const angle = Math.atan2(2 * covariance, varianceX - varianceY) / 2;
+      const normalX = Math.sin(angle);
+      const normalY = -Math.cos(angle);
+      const {width, height} = skyPath.ownerSVGElement.viewBox.baseVal;
+      // CSS positions color stops along the gradient's normal through the center of the box.
+      const gradientLength = Math.abs(width * normalX) + Math.abs(height * normalY);
+      const offset = (anchor.x - width / 2) * normalX + (anchor.y - height / 2) * normalY;
+      skyVisual.style.setProperty('--galactic-band-angle', (angle * 180 / Math.PI).toFixed(2) + 'deg');
+      skyVisual.style.setProperty('--galactic-band-center', (50 + offset / gradientLength * 100).toFixed(2) + '%');
+    }
+
     /** Fügt einen kleinen Stern an seiner berechneten Position in eine SVG-Gruppe ein.
      * @param {SVGGElement} target SVG-Gruppe für den Stern.
      * @param {object} starPosition Skalierung und Helligkeit des Sterns.
@@ -202,10 +251,10 @@ window.PLANETENUHR_MILKY_WAY = (() => {
     }
 
     /** Setzt 140 kleine Sterne entlang der diffusen, dynamischen Milchstraßenspur.
+     * @param {number} pathLength Länge der sichtbaren Milchstraßenspur in SVG-Einheiten.
      * @returns {void} Kein Rückgabewert.
      */
-    function updateDiffuseStars(){
-      const pathLength = skyPath.getTotalLength();
+    function updateDiffuseStars(pathLength){
       skyStarField.replaceChildren();
       if (pathLength <= 0) {
         return;
@@ -265,8 +314,9 @@ window.PLANETENUHR_MILKY_WAY = (() => {
       const trackPath = createSkyTrackPath(result.segments);
       skyPath.setAttribute('d', trackPath);
       skyGlowPath.setAttribute('d', trackPath);
-      skyHaloPath.setAttribute('d', trackPath);
-      updateDiffuseStars();
+      const pathLength = skyPath.getTotalLength();
+      updateCopperBand(pathLength);
+      updateDiffuseStars(pathLength);
       updateGalacticCenter(result.galacticCenter);
       skyVisual.dataset.milkySkyLight = result.lightState;
       const language = context.language || document.documentElement.lang;
