@@ -2338,6 +2338,75 @@ async function checkSharedGeometryArtwork(browser, origin){
   }
 }
 
+/** Verifies the launch card's map, grouped sites, countdown, and same-origin feed on a phone.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} url Dashboard origin. @returns {Promise<void>}
+ */
+async function checkRocketLaunches(browser,url){
+  const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,timezoneId:'Europe/Berlin'});
+  const errors = [];
+  const externalRequests = [];
+  let requests = 0;
+  let outdated = false;
+  page.on('pageerror', error => errors.push(error.message));
+  const cape = {id:1,name:'Cape Canaveral',position:{latitude:28.56,longitude:-80.58}};
+  const kourou = {id:2,name:'Kourou',position:{latitude:5.26,longitude:-52.79}};
+  const snapshot = {
+    schemaVersion:1, source:'Launch Library 2 · The Space Devs', fetchedAt:'2026-11-29T05:00:00Z',
+    until:'2026-12-06T05:00:00Z',
+    launches:[
+      {id:'one',name:'Alpha',vehicle:'Falcon 9',precision:'Minute',net:'2026-11-29T11:00:00Z',
+        countdownAt:'2026-11-29T11:00:00Z',window:null,site:cape},
+      {id:'two',name:'Beta',vehicle:'Ariane 6',precision:'Hour',net:'2026-11-30T10:00:00Z',
+        countdownAt:null,window:{start:'2026-11-30T10:00:00Z',end:'2026-11-30T12:00:00Z'},site:kourou},
+      {id:'three',name:'Gamma',vehicle:'Falcon 9',precision:'Day',net:'2026-12-02T00:00:00Z',
+        countdownAt:null,window:null,site:cape}
+    ]
+  };
+  await page.route('**/*', route => {
+    const address = new URL(route.request().url());
+    if (address.origin !== url) externalRequests.push(address.hostname);
+    if (address.origin === url && address.pathname === '/assets/rocket-launches/week.json') {
+      requests++;
+      if (outdated) return route.fulfill({status:503,body:''});
+      return route.fulfill({json:snapshot});
+    }
+    return serveDashboard(route,url);
+  });
+  try {
+    await page.clock.setFixedTime(new Date('2026-11-29T10:00:00Z'));
+    await page.goto(url + '/?lang=de&date=20260201&card=rocket_launches',{waitUntil:'domcontentloaded'});
+    const card = page.locator('#card-rocket_launches');
+    await card.locator('[data-launch-content]').waitFor();
+    assert.equal(await card.locator('[data-launch-name]').textContent(),'Alpha');
+    assert.equal(await card.locator('[data-launch-clock]').textContent(),'01:00:00');
+    assert.equal(await card.locator('.rocket-launch-pin').count(),2);
+    assert.ok(await card.locator('.rocket-launch-map img').evaluate(image => image.complete && image.naturalWidth > 0));
+    assert.equal(await card.locator('[data-launch-at-site] button').count(),2);
+    await card.getByRole('button',{name:'Gamma',exact:true}).click();
+    assert.equal(await card.locator('[data-launch-clock]').textContent(),'Uhrzeit offen');
+    await card.getByRole('button',{name:/Kourou · 1/}).click();
+    assert.equal(await card.locator('[data-launch-name]').textContent(),'Beta');
+    assert.match(await card.locator('[data-launch-clock]').textContent(),/11:00.*13:00/);
+    await card.locator('[data-launch-sequence] button').first().click();
+    await page.clock.setFixedTime(new Date('2026-11-29T10:00:01Z'));
+    await page.waitForFunction(() => document.querySelector('[data-launch-clock]')?.textContent === '00:59:59');
+    assert.ok(await card.getByRole('link',{name:'Launch Library 2 · The Space Devs'}).isVisible());
+    assert.ok(await page.locator('.about-card').getByRole('link',{name:'Launch Library 2 · The Space Devs'}).isVisible());
+    assert.equal(requests,1);
+    outdated = true;
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    const status = card.locator('[data-launch-status]');
+    await status.waitFor({state:'visible'});
+    assert.match(await status.textContent(),/Älterer Datenstand/);
+    assert.equal(await card.locator('[data-launch-name]').textContent(),'Alpha');
+    assert.ok(!externalRequests.includes('ll.thespacedevs.com'));
+    assert.deepEqual(errors,[]);
+  } finally {
+    await page.close();
+  }
+}
+
 async function main(){
   const url = 'http://planetenuhr.test';
   const engines = (process.env.PLANETENUHR_TEST_BROWSERS || 'chromium').split(',');
@@ -2348,6 +2417,8 @@ async function main(){
     }
     const browser = await playwright[engine].launch(options);
     try {
+      await checkRocketLaunches(browser,url);
+      console.log(engine + ': rocket launch feed, countdown and mobile map passed');
       await checkFictionalMissions(browser,url);
       console.log(engine + ': fictional missions passed');
       await checkFictionalMissionAssetFailure(browser,url);

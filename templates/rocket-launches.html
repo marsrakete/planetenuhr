@@ -1,0 +1,52 @@
+<template id="rocketLaunchCardTemplate">
+  <section class="display-container rocket-launches-card wide-card" data-help-key="rocket_launches">
+    <h2 class="group-title" data-launch-copy="title"></h2>
+    <div class="rocket-launches-content" data-launch-content hidden>
+      <div class="rocket-launch-hero">
+        <div class="rocket-launch-summary" aria-live="polite">
+          <span class="rocket-launch-kicker" data-launch-selection></span>
+          <h3 data-launch-name></h3>
+          <p data-launch-vehicle></p>
+        </div>
+        <div class="rocket-launch-clock">
+          <strong data-launch-clock></strong>
+          <time data-launch-date></time>
+        </div>
+      </div>
+      <div class="rocket-launch-map">
+        <img src="assets/rocket-launches/world-map.svg" alt="" width="720" height="360">
+        <div class="rocket-launch-pins" data-launch-pins role="group" data-launch-aria="sites"></div>
+      </div>
+      <div class="rocket-launch-location">
+        <div aria-live="polite">
+          <strong data-launch-site></strong>
+          <p data-launch-site-count></p>
+        </div>
+        <div data-launch-at-site class="rocket-launch-at-site" role="group" data-launch-aria="atSite"></div>
+      </div>
+      <h3 class="rocket-launch-sequence-heading" data-launch-copy="sequence"></h3>
+      <div class="rocket-launch-sequence" data-launch-sequence role="group" data-launch-aria="sequence"></div>
+    </div>
+    <p class="rocket-launch-status" data-launch-status role="status"></p>
+    <footer class="rocket-launch-footer">
+      <time data-launch-fetched hidden></time>
+      <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener noreferrer">Launch Library 2 · The Space Devs</a>
+    </footer>
+  </section>
+</template>
+
+<template id="rocketLaunchPinTemplate">
+  <button type="button" class="rocket-launch-pin" aria-pressed="false"><span aria-hidden="true"></span></button>
+</template>
+
+<template id="rocketLaunchTileTemplate">
+  <button type="button" class="rocket-launch-tile" aria-pressed="false">
+    <span data-launch-tile-time></span>
+    <strong data-launch-tile-name></strong>
+    <span data-launch-tile-site></span>
+  </button>
+</template>
+
+<template id="rocketLaunchAtSiteTemplate">
+  <button type="button" aria-pressed="false"></button>
+</template>

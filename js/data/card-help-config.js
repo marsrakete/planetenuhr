@@ -2272,6 +2272,30 @@ const aboutKaTeXLicenses = [
   { label: "KaTeX Fonts · SIL Open Font License 1.1", url: "assets/vendor/katex-0.18.0/fonts/OFL-1.1.txt" }
 ];
 
+const rocketLaunchSources = [
+  { label:"Launch Library 2 · The Space Devs", url:"https://thespacedevs.com/llapi" },
+  { label:"Natural Earth", url:"https://www.naturalearthdata.com/" }
+];
+
+window.PLANETENUHR_CARD_HELP.de.cards.rocket_launches = {
+  intro:["Die Karte zeigt die gemeldeten Raketenstarts für die kommenden sieben Tage. Wähle einen Startplatz oder eine Mission in der Startleiste."],
+  details:["Die Wochenvorschau richtet sich nach der aktuellen Zeit. Planetenuhr ruft die Daten täglich um 06:00 Uhr Berliner Zeit ab und zeigt den Zeitpunkt des letzten erfolgreichen Abrufs an.",
+    "Nur für einen bestätigten und ausreichend genauen Starttermin zählt die Uhr herunter. Bei Startfenstern oder ungenauen Terminen zeigt die Kachel die verfügbare Zeitangabe. Startzeiten können sich nach dem Morgenabruf ändern."],
+  links:rocketLaunchSources
+};
+window.PLANETENUHR_CARD_HELP.en.cards.rocket_launches = {
+  intro:["The map shows reported rocket launches for the next seven days. Select a launch site or a mission in the launch sequence."],
+  details:["The weekly preview uses the current time. Planetenuhr fetches the data every day at 06:00 Berlin time and shows when the last fetch succeeded.",
+    "The countdown is available for a confirmed, sufficiently precise launch time. For launch windows or uncertain times, the card shows the available timing information. Launch times may change after the morning update."],
+  links:rocketLaunchSources
+};
+window.PLANETENUHR_CARD_HELP.fr.cards.rocket_launches = {
+  intro:["La carte affiche les lancements annoncés pour les sept prochains jours. Choisissez un site ou une mission dans la liste des lancements."],
+  details:["L’aperçu utilise l’heure actuelle. Planetenuhr relève les données chaque jour à 6 h, heure de Berlin, et affiche la date de la dernière mise à jour réussie.",
+    "Le compte à rebours est réservé aux heures de lancement confirmées et suffisamment précises. Pour les fenêtres de lancement et les horaires incertains, la carte affiche les informations disponibles. Les heures peuvent changer après la mise à jour du matin."],
+  links:rocketLaunchSources
+};
+
 window.PLANETENUHR_CARD_HELP.de.cards.about = {
   intro: ["Hier findest du die Projektseite, offene Fehler und Vorschläge sowie das Formular für eine neue Rückmeldung. Zum Melden eines Fehlers oder Einreichen eines Vorschlags musst du bei GitHub angemeldet sein."],
   details: [
@@ -2285,6 +2309,7 @@ window.PLANETENUHR_CARD_HELP.de.cards.about = {
     { label: "Offene Issues ansehen", url: "https://github.com/marsrakete/planetenuhr/issues" },
     { label: "Fehler melden oder Vorschlag machen", url: "https://github.com/marsrakete/planetenuhr/issues/new" },
     ...aboutKaTeXLicenses,
+    ...rocketLaunchSources,
     ...aboutConstellationSources
   ]
 };
@@ -2301,6 +2326,7 @@ window.PLANETENUHR_CARD_HELP.en.cards.about = {
     { label: "Browse open issues", url: "https://github.com/marsrakete/planetenuhr/issues" },
     { label: "Report a bug or suggest an improvement", url: "https://github.com/marsrakete/planetenuhr/issues/new" },
     ...aboutKaTeXLicenses,
+    ...rocketLaunchSources,
     ...aboutConstellationSources
   ]
 };
@@ -2317,6 +2343,7 @@ window.PLANETENUHR_CARD_HELP.fr.cards.about = {
     { label: "Voir les problèmes ouverts", url: "https://github.com/marsrakete/planetenuhr/issues" },
     { label: "Signaler un problème ou proposer une amélioration", url: "https://github.com/marsrakete/planetenuhr/issues/new" },
     ...aboutKaTeXLicenses,
+    ...rocketLaunchSources,
     ...aboutConstellationSources
   ]
 };

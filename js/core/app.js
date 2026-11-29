@@ -1095,10 +1095,10 @@
     }
 
 
-    /** Registers the dynamically loaded mission card with the dashboard.
+    /** Registers a dynamically loaded card with the dashboard.
      * @param {HTMLElement|null} card Newly mounted grid card, if present. @returns {void}
      */
-    function registerFictionalMissionCard(card){
+    function registerLoadedCard(card){
       if (!card) return;
       cardNavigation.applyCardAnchorIds();
       helpController.initCardHelp();
@@ -1117,7 +1117,13 @@
       createPlayback:window.PLANETENUHR_SPACE_MISSION_ANIMATION.createPlayback,
       fitLabels:window.PLANETENUHR_SPACE_MISSION_ANIMATION.fitPlotLabels,
       updateLayout:dashboardLayout.updateSingleCardMasonryLayout
-    }).then(registerFictionalMissionCard).catch(error => console.warn('Fictional missions unavailable:',error));
+    }).then(registerLoadedCard).catch(error => console.warn('Fictional missions unavailable:',error));
+    const rocketLaunchCardReady = window.PLANETENUHR_ROCKET_LAUNCHES.mount({
+      slot:document.getElementById('rocketLaunchSlot'),
+      feed:window.PLANETENUHR_ROCKET_LAUNCH_FEED,
+      language:lang, copy:window.PLANETENUHR_ROCKET_LAUNCH_COPY[lang],
+      updateLayout:dashboardLayout.updateSingleCardMasonryLayout
+    }).then(registerLoadedCard).catch(error => console.warn('Rocket launches unavailable:',error));
     cardNavigation.applyCardAnchorIds();
     applyInitialUrlState();
     dateLocationControls.populateLocationSelector();
@@ -1210,8 +1216,8 @@
     });
     const initialCardDestination = cardNavigation.getRequestedCardKey() || window.location.hash.slice(1);
     if (initialCardDestination) {
-      // A late card above the destination can shift it while the browser is scrolling.
-      fictionalMissionCardReady.then(() => {
+      // Late cards above the destination can shift it while the browser is scrolling.
+      Promise.all([fictionalMissionCardReady,rocketLaunchCardReady]).then(() => {
         dashboardLayout.scheduleMasonryLayout(() => cardNavigation.scrollToRequestedCard(initialCardDestination));
       });
     }

@@ -1,0 +1,85 @@
+name: Publish Planetenuhr
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+      timezone: "Europe/Berlin"
+
+concurrency:
+  group: planetenuhr-pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Validate the static site
+        run: npm run build
+      - name: Stage the committed static site
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+      - name: Fetch the next seven days
+        if: github.event_name != 'push'
+        run: node scripts/update-rocket-launches.js "$RUNNER_TEMP/site/assets/rocket-launches/week.json"
+      - name: Retain the published launch data on code pushes
+        if: github.event_name == 'push'
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          previous="$RUNNER_TEMP/published-launches.json"
+          destination="$RUNNER_TEMP/site/assets/rocket-launches/week.json"
+          status=$(curl --silent --show-error --location --max-time 30 --output "$previous" --write-out '%{http_code}' "${PAGES_URL%/}/assets/rocket-launches/week.json")
+          if [ "$status" = 200 ]; then
+            node - "$previous" "$destination" <<'NODE'
+          const fs = require('node:fs');
+          const {validate} = require('./js/services/rocket-launch-feed');
+          const [previous,destination] = process.argv.slice(2);
+          const deployed = validate(JSON.parse(fs.readFileSync(previous,'utf8')));
+          const initial = validate(JSON.parse(fs.readFileSync(destination,'utf8')));
+          if (Date.parse(deployed.fetchedAt) > Date.parse(initial.fetchedAt)) {
+            fs.copyFileSync(previous,destination);
+          }
+          NODE
+          elif [ "$status" != 404 ]; then
+            echo "Could not preserve the published launch snapshot (HTTP $status)"
+            exit 1
+          fi
+      - name: Package the site for Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
