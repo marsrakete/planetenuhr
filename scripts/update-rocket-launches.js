@@ -112,6 +112,8 @@ function buildSnapshot(records, now) {
  */
 async function loadLaunches(now, fetchPage) {
   const url = new URL(endpoint);
+  // The default response omits launcher stages and their landing details.
+  url.searchParams.set('mode','detailed');
   url.searchParams.set('net__gte',new Date(now.getTime() - day).toISOString());
   url.searchParams.set('net__lt',new Date(now.getTime() + 7 * day).toISOString());
   url.searchParams.set('ordering','net');

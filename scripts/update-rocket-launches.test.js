@@ -74,6 +74,11 @@ test('HTTP 429, malformed or incomplete data leave the last successful file inta
   await assert.rejects(refresh(output,{now,fetchPage:async()=>Response.json({error:'invalid'})}),/Invalid/);
   await assert.rejects(refresh(output,{now,fetchPage:async()=>Response.json({count:1,next:null,results:[]})}),/Incomplete/);
   assert.equal(await readFile(output,'utf8'),'previous snapshot');
-  await refresh(output,{now,fetchPage:async()=>Response.json({count:0,next:null,results:[]})});
-  assert.deepEqual(JSON.parse(await readFile(output,'utf8')).launches,[]);
+  const launch = record({rocket:{launcher_stage:[{launcher_flight_number:6}]}});
+  await refresh(output,{now,fetchPage:async url => {
+    assert.equal(new URL(url).searchParams.get('mode'),'detailed');
+    return Response.json({count:1,next:null,results:[launch]});
+  }});
+  const saved = JSON.parse(await readFile(output,'utf8'));
+  assert.equal(saved.launches[0].firstStages[0].flightNumber,6);
 });
