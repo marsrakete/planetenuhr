@@ -27,6 +27,24 @@ test('node and season geometry preserve the pre-extraction values and center dat
   assert.equal(geometry.moonNodeDistance(new Date(Date.UTC(2000, 0, 9))).distanceDays, 0);
 });
 
+test('cast shadows are limited to global contacts, including intervals crossing midnight', () => {
+  const contacts = context.window.PLANETENUHR_ECLIPSE_CONTACTS;
+  for (const [kind,start,end] of contacts) {
+    assert.ok(['solar','lunar'].includes(kind));
+    const first = Date.parse(start);
+    const last = Date.parse(end);
+    assert.ok(Number.isFinite(first) && last > first && last - first < 8 * 3600000);
+    assert.equal(geometry.eclipseKindAt(new Date(first - 1),contacts),null);
+    assert.equal(geometry.eclipseKindAt(new Date(first),contacts),kind);
+    assert.equal(geometry.eclipseKindAt(new Date(last),contacts),kind);
+    assert.equal(geometry.eclipseKindAt(new Date(last + 1),contacts),null);
+  }
+  assert.equal(geometry.eclipseKindAt(new Date('2026-08-12T17:45Z'),contacts),'solar');
+  assert.equal(geometry.eclipseKindAt(new Date('2027-02-21T00:10Z'),contacts),'lunar');
+  assert.equal(geometry.eclipseKindAt(new Date('2041-01-01T12:00Z'),contacts),null);
+  assert.equal(geometry.eclipseKindAt(new Date(NaN),contacts),null);
+});
+
 test('all 260 curated city and fallback classifications preserve their original priority', () => {
   const visibility = context.window.PLANETENUHR_ECLIPSE_VISIBILITY;
   const calendar = context.window.PLANETENUHR_ECLIPSE_CALENDAR_DATA;

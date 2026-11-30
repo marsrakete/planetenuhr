@@ -2459,6 +2459,52 @@ async function checkRocketLaunches(browser,url){
   }
 }
 
+/** Verifies the shared Moon-node globes and selects times inside and outside real eclipses.
+ * @param {import('playwright').Browser} browser Browser engine. @param {string} url Dashboard origin.
+ * @returns {Promise<void>} Resolves when artwork and cast-shadow timing agree with the selected instant.
+ */
+async function checkMoonNodesArtwork(browser,url){
+  const page = await browser.newPage({viewport:{width:390,height:844},timezoneId:'Europe/Berlin'});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => serveDashboard(route,url));
+  try {
+    const diagram = page.locator('#moonNodesMap');
+    const earths = diagram.locator('.body-visual-scaled[data-body="earth"]');
+    const moons = diagram.locator('.body-visual-scaled[data-body="moon"]');
+    const shadows = diagram.locator('[data-moon-nodes-cast-shadow]');
+    await page.goto(url + '/?lang=de&date=20260812&time=1600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
+    await moons.first().waitFor();
+    assert.equal(await earths.count(),2);
+    assert.equal(await moons.count(),2);
+    assert.equal(await shadows.count(),0);
+    assert.ok(await diagram.locator('[data-earth-shadow]').evaluateAll(nodes => nodes.every(node => node.getAttribute('transform') === 'rotate(0 64 64)')));
+    assert.ok(await diagram.locator('[data-moon-shadow]').evaluateAll(nodes => nodes.every(node => {
+      const matrix = node.getScreenCTM();
+      return node.isPointInFill(new DOMPoint(90,64)) && !node.isPointInFill(new DOMPoint(38,64)) && matrix.a > 0;
+    })));
+    const ids = await diagram.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
+    assert.equal(new Set(ids).size,ids.length);
+    await page.locator('#timeOfDaySlider').evaluate(slider => {
+      slider.value = '1200';
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    await shadows.first().waitFor();
+    assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.moonNodesCastShadow)),['solar','solar']);
+    await page.locator('#timeOfDaySlider').evaluate(slider => {
+      slider.value = '1380';
+      slider.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    assert.equal(await shadows.count(),0);
+    await page.goto(url + '/?lang=de&date=20260828&time=0600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
+    await shadows.first().waitFor();
+    assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.moonNodesCastShadow)),['lunar','lunar']);
+    assert.deepEqual(errors,[]);
+  } finally {
+    await page.close();
+  }
+}
+
 async function main(){
   const url = 'http://planetenuhr.test';
   const engines = (process.env.PLANETENUHR_TEST_BROWSERS || 'chromium').split(',');
@@ -2470,6 +2516,7 @@ async function main(){
     const browser = await playwright[engine].launch(options);
     try {
       await checkRocketLaunches(browser,url);
+      await checkMoonNodesArtwork(browser,url);
       console.log(engine + ': rocket launch feed, countdown and mobile map passed');
       await checkFictionalMissions(browser,url);
       console.log(engine + ': fictional missions passed');

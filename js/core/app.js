@@ -124,6 +124,8 @@
     const moonNodesController = window.PLANETENUHR_MOON_NODES_CARD.create({
       document, window, getTranslations:() => t, getLanguage:() => lang,
       moonDirection,
+      bodyVisuals:window.PLANETENUHR_BODY_VISUALS,
+      eclipseContacts:window.PLANETENUHR_ECLIPSE_CONTACTS,
       localizedEclipseCalendarTitle,
       getEclipseVisibility:eclipseVisibilityForLocation,
       getVisibilityLabel:eclipseVisibilityStatusLabel,

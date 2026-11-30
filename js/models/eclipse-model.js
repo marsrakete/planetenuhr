@@ -43,5 +43,17 @@ window.PLANETENUHR_ECLIPSE_MODEL = (() => {
     return { phase, distanceToCenter, active, nearestCenter, nextCenter };
   }
 
-  return { moonNodeDistance, eclipseSeasonInfo, eclipseSeasonCycleDays, eclipseSeasonHalfWindowDays };
+  /** Identifies a catalogued global eclipse between its first and last penumbral contacts.
+   * @param {Date} date Observation instant. @param {Array<[string,string,string]>} contacts Kind and UTC bounds.
+   * @returns {string|null} Eclipse kind during the event, otherwise null.
+   */
+  function eclipseKindAt(date, contacts){
+    const instant = date.getTime();
+    for (const [kind, start, end] of contacts) {
+      if (instant >= Date.parse(start) && instant <= Date.parse(end)) return kind;
+    }
+    return null;
+  }
+
+  return { moonNodeDistance, eclipseSeasonInfo, eclipseKindAt, eclipseSeasonCycleDays, eclipseSeasonHalfWindowDays };
 })();

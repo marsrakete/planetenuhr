@@ -290,6 +290,7 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "The inner orbit shows where the Moon sits relative to the node line on the selected date.",
+          "In both views sunlight comes from the left. A schematic cast shadow appears only between the global contact times of a catalogued eclipse.",
           "The two small blue markers are the lunar nodes, not extra bodies: they mark where the Moon's tilted orbit crosses the ecliptic plane.",
           "The outer season ring uses a repeating eclipse-season approximation; it is designed as an educational timing aid.",
           "Direction, horizon height and compass arrow in the preview are observing aids, not a full local eclipse simulator."
@@ -297,6 +298,7 @@ window.PLANETENUHR_CARD_HELP = {
         links: [
           { label: "NASA: Eclipses", url: "https://science.nasa.gov/eclipses/" },
           { label: "NASA: Moon", url: "https://science.nasa.gov/moon/" },
+          { label: "EclipseWise: Global eclipse contacts", url: "https://eclipsewise.com/eclipse.html" },
           { label: "timeanddate: Eclipses", url: "https://www.timeanddate.com/eclipse/" }
         ]
       },
@@ -854,12 +856,14 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "Die innere Bahn zeigt die Stellung des Mondes relativ zur Knotenlinie am gewählten Datum.",
+          "In beiden Ansichten kommt das Sonnenlicht von links. Der schematische Schlagschatten erscheint nur zwischen den globalen Kontaktzeiten einer katalogisierten Finsternis.",
           "Der äußere Ring nutzt eine wiederholte Saison-Näherung und ist als didaktische Zeitansicht gedacht.",
           "Richtung, Höhe über dem Horizont und Kompasspfeil in der Vorschau sind Beobachtungshilfen und kein vollständiger lokaler Finsternisrechner."
         ],
         links: [
           { label: "NASA: Eclipses", url: "https://science.nasa.gov/eclipses/" },
           { label: "NASA: Moon", url: "https://science.nasa.gov/moon/" },
+          { label: "EclipseWise: Globale Kontaktzeiten", url: "https://eclipsewise.com/eclipse.html" },
           { label: "timeanddate: Finsternisse", url: "https://www.timeanddate.com/eclipse/" }
         ]
       },
@@ -1415,12 +1419,14 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "L'orbite interieure montre la position de la Lune par rapport a la ligne des noeuds pour la date choisie.",
+          "Dans les deux vues, la lumière solaire vient de gauche. L’ombre portée est schématique et apparaît uniquement entre les contacts globaux d’une éclipse répertoriée.",
           "L'anneau exterieur utilise une approximation repetitive du cycle des saisons d'eclipses a but pedagogique.",
           "La direction, la hauteur sur l'horizon et la fleche de boussole sont des aides d'observation, pas un simulateur local complet d'eclipse."
         ],
         links: [
           { label: "NASA: Eclipses", url: "https://science.nasa.gov/eclipses/" },
           { label: "NASA: Moon", url: "https://science.nasa.gov/moon/" },
+          { label: "EclipseWise : contacts globaux des éclipses", url: "https://eclipsewise.com/eclipse.html" },
           { label: "timeanddate: Éclipses", url: "https://www.timeanddate.com/eclipse/" }
         ]
       },
