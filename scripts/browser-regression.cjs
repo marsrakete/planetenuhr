@@ -978,6 +978,17 @@ async function checkMobileCardLinks(browser, origin){
           const iconGap = (help.left + help.width / 2 + new DOMMatrix(helpIcon.transform).m41) -
             (copy.left + copy.width / 2 + new DOMMatrix(copyIcon.transform).m41) -
             (parseFloat(copyIcon.width) + parseFloat(helpIcon.width)) / 2;
+          const issues = [];
+
+          /** Records a failed geometry comparison in CSS pixels.
+           * @param {boolean} failed Whether the existing check failed. @param {string} condition Compared measurement.
+           * @param {number} actual Measured value. @param {string} relation Required relationship.
+           * @param {number|string} expected Reference value or permitted range. @returns {void}
+           */
+          function report(failed, condition, actual, relation, expected){
+            if (failed) issues.push(card.dataset.helpKey + ': ' + condition + ' | actual ' + actual + ' px | expected ' + relation + ' ' + expected + ' px');
+          }
+
           let minimumWidth = 44;
           if (settings.width) {
             minimumWidth = 26;
@@ -985,21 +996,28 @@ async function checkMobileCardLinks(browser, origin){
             const gearGap = (copy.left + copy.width / 2 + new DOMMatrix(copyIcon.transform).m41) -
               (settings.left + settings.width / 2 + new DOMMatrix(gearIcon.transform).m41) -
               (parseFloat(copyIcon.width) + parseFloat(gearIcon.width)) / 2;
-            if (settings.width !== copy.width || settings.height !== copy.height || settings.right > copy.left ||
-                settings.left < cardBounds.left || settings.top !== copy.top || title.right > settings.left ||
-                Math.abs(gearGap - 4) > .5) {
-              return [card.dataset.helpKey + ' settings'];
-            }
+            report(settings.width !== copy.width,'settings.width vs copy.width',settings.width,'=',copy.width);
+            report(settings.height !== copy.height,'settings.height vs copy.height',settings.height,'=',copy.height);
+            report(settings.right > copy.left,'settings.right vs copy.left',settings.right,'≤',copy.left);
+            report(settings.left < cardBounds.left,'settings.left vs card.left',settings.left,'≥',cardBounds.left);
+            report(settings.top !== copy.top,'settings.top vs copy.top',settings.top,'=',copy.top);
+            report(title.right > settings.left,'title.right vs settings.left',title.right,'≤',settings.left);
+            report(Math.abs(gearGap - 4) > .5,'visible settings–copy icon gap',gearGap,'within','4 ± 0.5');
           }
-          if (copy.width < minimumWidth || copy.height < 44 || copy.width !== help.width || copy.height !== help.height ||
-              copy.right > help.left || copy.top !== help.top || copy.left < cardBounds.left ||
-              help.right > cardBounds.right || title.right > copy.left || Math.abs(iconGap - 4) > .5) {
-            return [card.dataset.helpKey];
-          }
-          return [];
+          report(copy.width < minimumWidth,'copy.width',copy.width,'≥',minimumWidth);
+          report(copy.height < 44,'copy.height',copy.height,'≥',44);
+          report(copy.width !== help.width,'copy.width vs help.width',copy.width,'=',help.width);
+          report(copy.height !== help.height,'copy.height vs help.height',copy.height,'=',help.height);
+          report(copy.right > help.left,'copy.right vs help.left',copy.right,'≤',help.left);
+          report(copy.top !== help.top,'copy.top vs help.top',copy.top,'=',help.top);
+          report(copy.left < cardBounds.left,'copy.left vs card.left',copy.left,'≥',cardBounds.left);
+          report(help.right > cardBounds.right,'help.right vs card.right',help.right,'≤',cardBounds.right);
+          report(title.right > copy.left,'title.right vs copy.left',title.right,'≤',copy.left);
+          report(Math.abs(iconGap - 4) > .5,'visible copy–help icon gap',iconGap,'within','4 ± 0.5');
+          return issues;
         });
       });
-      assert.deepEqual(layoutIssues, [], 'Card header geometry at ' + width + 'px');
+      assert.equal(layoutIssues.length,0,'Card header geometry at ' + width + 'px:\n' + layoutIssues.join('\n'));
     }
 
     await page.setViewportSize({width:320,height:740});
