@@ -60,6 +60,8 @@ Im Reiter **„Äußeres Sonnensystem“** sind Voyager 1 und 2, Pioneer 10 und 
 
 ## Zentrale Bedienung
 
+Das Dashboard startet mit einer kurzen **Übersicht**. Die Themenleiste gruppiert weitere Kacheln unter Himmel, Sonnensystem, Raumfahrt und Kalender. **Alle Kacheln** zeigt das vollständige Dashboard. Die Themen sind in die oben fixierte Zeit-Leiste integriert. Auf dem Handy öffnet der Button **Themen** ein Menü mit markierter Auswahl.
+
 Der Datumsbereich bleibt bestehen; sein bisheriger „Zeitraffer“ heißt jetzt **„Tag-Zeitraffer“**. Direkt darunter steuert ein kompakter 24-Stunden-Regler die Ortszeit des gewählten Standorts. **„Jetzt“** setzt nur die Uhrzeit auf die aktuelle volle Ortsstunde und behält das Datum bei. Der Stunden-Zeitraffer läuft mit einer Stunde pro Sekunde und schiebt das Datum bei Mitternacht weiter. Tag- und Stunden-Zeitraffer können nicht gleichzeitig laufen: Beim Start des einen stoppt der andere.
 
 Die App startet mit Version **1.0**. Im Einstellungsmenü der Datumsleiste steht die laufende Version mit „Nach Updates suchen“. Die App prüft außerdem beim Start und bei Rückkehr zur Seite auf eine neue Version. Wenn eine andere Serverversion bereitsteht, erscheint im Einstellungsmenü direkt neben „Nach Updates suchen“ der Button „Jetzt aktualisieren“ mit einem Versionshinweis. Auf schmalen Displays darf er darunter umbrechen. Erst dieser Klick lädt die neue Version; Datum, Ort, Sprache und Kachel-Link bleiben erhalten. Eine fehlgeschlagene automatische Prüfung unterbricht die App nicht.
@@ -93,12 +95,15 @@ Die Seite unterstützt Deep-Links für Datum, Ort, Sprache und eine direkte Ziel
 - `date` akzeptiert `YYYYMMDD`, `YYYY-MM-DD` oder `YYYY.MM.DD`
 - `place` akzeptiert den Städtenamen oder den internen Orts-Schlüssel
 - `lang` unterstützt aktuell `de`, `en` und `fr`
+- `topic` öffnet ein Thema (`sky`, `solar_system`, `spaceflight`, `calendar`) oder alle Kacheln (`all`)
 - `card` springt direkt zu einer Kachel über ihren internen Schlüssel, zum Beispiel:
   - `solar_system`
   - `moon_nodes`
   - `sky_calendar`
   - `earth_moon`
   - `small_bodies`
+
+Kachel-Links blenden ihre Zielkachel bei Bedarf über das passende Thema ein.
 
 ## Kacheln im Überblick
 

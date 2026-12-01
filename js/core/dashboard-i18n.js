@@ -34,7 +34,8 @@ window.PLANETENUHR_DASHBOARD_I18N = (() => {
       if (labelGlobalCardSize) labelGlobalCardSize.textContent = t.date_global_card_size || 'All cards';
       const btnSolarTodayMobile = document.getElementById('btnSolarTodayMobile');
       if (btnSolarTodayMobile) {
-        btnSolarTodayMobile.textContent = t.solar_today;
+        btnSolarTodayMobile.textContent = t.solar_today_mobile;
+        btnSolarTodayMobile.setAttribute('aria-label',t.solar_today);
       }
       document.querySelectorAll('[data-date-settings-toggle]').forEach(button => {
         button.setAttribute('aria-label', t.date_settings_toggle || 'Open settings');

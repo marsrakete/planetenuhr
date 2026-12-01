@@ -79,6 +79,28 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       window.history.replaceState(null, '', url);
     }
 
+    /** Stores the chosen topic and clears an earlier card destination.
+     * @param {string} topic Selected dashboard topic. @returns {void}
+     */
+    function selectDashboardTopic(topic){
+      requestedCardKey = '';
+      const url = new URL(window.location.href);
+      url.searchParams.delete('card');
+      if (topic === 'overview') url.searchParams.delete('topic');
+      else url.searchParams.set('topic',topic);
+      const fragment = url.hash.slice(1);
+      if (fragment.startsWith('card-') || cardElementFromParameter(fragment)) url.hash = '';
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+
+    /** Reveals a filtered destination and waits for its grid layout, if needed.
+     * @param {HTMLElement} card Destination card. @param {Function} action Navigation after layout. @returns {void}
+     */
+    function withVisibleCard(card, action){
+      if (options.revealCard) options.revealCard(card, action);
+      else action();
+    }
+
     /** Builds a link retaining the current day, city and language.
      * @param {string} key Destination help key. @returns {string} Absolute URL.
      */
@@ -172,13 +194,16 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       }
       requestedCardKey = key;
       syncUrlState();
-      card.setAttribute('tabindex', '-1');
-      card.focus({preventScroll:true});
-      let behavior = 'smooth';
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        behavior = 'auto';
-      }
-      scrollToDestinationCard(card, behavior);
+      withVisibleCard(card, () => {
+        if (requestedCardKey !== key) return;
+        card.setAttribute('tabindex', '-1');
+        card.focus({preventScroll:true});
+        let behavior = 'smooth';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          behavior = 'auto';
+        }
+        scrollToDestinationCard(card, behavior);
+      });
     }
 
     /** Scrolls to the initial deep-link card after layout has settled.
@@ -193,11 +218,15 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       if (!card) {
         return;
       }
-      card.scrollIntoView({behavior:'smooth',block:'start',inline:'nearest'});
+      withVisibleCard(card, () => {
+        let behavior = 'smooth';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) behavior = 'auto';
+        card.scrollIntoView({behavior,block:'start',inline:'nearest'});
+      });
     }
 
     return {setRequestedCardKey,getRequestedCardKey,cardElementFromParameter,applyCardAnchorIds,
-      syncUrlState,dailyHighlightCardUrl,openDailyHighlightCard,scrollToRequestedCard};
+      syncUrlState,selectDashboardTopic,dailyHighlightCardUrl,openDailyHighlightCard,scrollToRequestedCard};
   }
   return {create,normalizeCardToken};
 })();

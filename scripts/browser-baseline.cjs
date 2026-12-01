@@ -712,7 +712,7 @@ async function runCase(browser,url,language,width){
   });
   try {
     await page.clock.setFixedTime(new Date('2026-10-27T12:00:00Z'));
-    await page.goto(url + '/?lang=' + language + '&date=20261027&place=berlin',{waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=' + language + '&date=20261027&place=berlin',{waitUntil:'domcontentloaded'});
     try {
       await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     } catch (error) {

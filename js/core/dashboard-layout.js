@@ -159,6 +159,14 @@ window.PLANETENUHR_LAYOUT = (() => {
       const grid = document.querySelector('.grid');
       if (!grid) return;
       const cards = visibleGridCards();
+      const overlay = document.querySelector('.overlay-controls');
+      if (overlay) {
+        const stickyTop = parseFloat(getComputedStyle(overlay).top) || 0;
+        const offset = Math.max(140, Math.ceil(stickyTop + overlay.getBoundingClientRect().height + 12)) + 'px';
+        if (grid.style.getPropertyValue('--dashboard-scroll-offset') !== offset) {
+          grid.style.setProperty('--dashboard-scroll-offset',offset);
+        }
+      }
       const finishMasonryLayout = () => {
         if (persistentViewportAnchor && persistentViewportAnchor.anchor) {
           restoreViewportAnchor(persistentViewportAnchor.anchor);

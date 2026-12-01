@@ -73,7 +73,11 @@
     let milkyWayCard = null;
     let idefixMission = null;
     const cardNavigation = window.PLANETENUHR_CARD_NAVIGATION.create({
-      document, window, getContext:() => dashboardContext.snapshot(), formatDateKey:window.PLANETENUHR_DATE_TIME.formatDateKey
+      document, window, getContext:() => dashboardContext.snapshot(), formatDateKey:window.PLANETENUHR_DATE_TIME.formatDateKey,
+      revealCard:(card, navigate) => {
+        if (dashboardTopics.revealCard(card)) dashboardLayout.scheduleMasonryLayout(navigate);
+        else navigate();
+      }
     });
     const helpController = window.PLANETENUHR_HELP.create({
       document, window, config:window.PLANETENUHR_CARD_HELP || {},
@@ -82,6 +86,20 @@
     const dashboardLayout = window.PLANETENUHR_LAYOUT.create({
       document, window, refresh:refreshDateDrivenTiles,
       syncDateMobilePanel:() => dateLocationControls.syncDateMobilePanelForViewport()
+    });
+    const dashboardTopics = window.PLANETENUHR_DASHBOARD_TOPICS.create({
+      document, grid:document.getElementById('dashboardGrid'), toolbar:document.getElementById('dashboardTopics'),
+      toggle:document.getElementById('dashboardTopicToggle'), mobile:window.matchMedia('(max-width:760px)'),
+      buttonTemplate:document.getElementById('dashboardTopicButtonTemplate'),
+      topics:window.PLANETENUHR_DASHBOARD_TOPICS_CONFIG, copy:t,
+      onSelection:topic => {
+        cardNavigation.selectDashboardTopic(topic);
+        window.scrollTo(0,0);
+      },
+      onChange:() => {
+        dashboardLayout.releasePendingViewportRestoration();
+        dashboardLayout.scheduleMasonryLayout();
+      }
     });
     const cardSizes = window.PLANETENUHR_CARD_SIZES.create({
       document, window, config:window.PLANETENUHR_CARD_SIZES_CONFIG,
@@ -505,9 +523,16 @@
      */
     function applyInitialUrlState(){
       dashboardContext.applyUrl(initialUrlParams);
-      const requestedCard = window.PLANETENUHR_CARD_NAVIGATION.normalizeCardToken(initialUrlParams.get('card'));
+      dashboardTopics.select('overview');
+      dashboardTopics.select(initialUrlParams.get('topic'));
+      const fragment = window.location.hash.slice(1);
+      let destination = initialUrlParams.get('card');
+      if (!destination && (fragment.startsWith('card-') || cardNavigation.cardElementFromParameter(fragment))) destination = fragment;
+      const requestedCard = window.PLANETENUHR_CARD_NAVIGATION.normalizeCardToken(destination);
       if (requestedCard) {
         cardNavigation.setRequestedCardKey(requestedCard);
+        const card = cardNavigation.cardElementFromParameter(requestedCard);
+        if (card) dashboardTopics.revealCard(card);
       }
     }
 
@@ -1108,6 +1133,7 @@
      */
     function registerLoadedCard(card){
       if (!card) return;
+      dashboardTopics.applyCard(card);
       cardNavigation.applyCardAnchorIds();
       helpController.initCardHelp();
       cardSizes.registerCard(card);
@@ -1222,11 +1248,13 @@
       beforeOpen:dashboardLayout.releasePendingViewportRestoration,
       constellationYear:constellationYearController
     });
-    const initialCardDestination = cardNavigation.getRequestedCardKey() || window.location.hash.slice(1);
+    const initialCardDestination = cardNavigation.getRequestedCardKey();
     if (initialCardDestination) {
       // Late cards above the destination can shift it while the browser is scrolling.
       Promise.all([fictionalMissionCardReady,rocketLaunchCardReady]).then(() => {
-        dashboardLayout.scheduleMasonryLayout(() => cardNavigation.scrollToRequestedCard(initialCardDestination));
+        dashboardLayout.scheduleMasonryLayout(() => {
+          if (cardNavigation.getRequestedCardKey() === initialCardDestination) cardNavigation.scrollToRequestedCard(initialCardDestination);
+        });
       });
     }
     setInterval(refreshDynamicTiles, 1800000);

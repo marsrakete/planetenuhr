@@ -61,7 +61,7 @@ async function checkDashboard(browser, url, language, browserZone){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.clock.setFixedTime(new Date('2026-11-05T12:00:00Z'));
-    await page.goto(url + '/?lang=' + language + '&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=' + language + '&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
     await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     const moonLabels = await page.evaluate(language => {
       const translations = window.PLANETENUHR_TRANSLATIONS[language];
@@ -276,7 +276,7 @@ async function checkMobileMilkyWay(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.clock.setFixedTime(new Date('2026-11-05T12:00:00Z'));
-    await page.goto(url + '/?lang=de&date=20261105&time=0100&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20261105&time=0100&place=berlin', {waitUntil:'domcontentloaded'});
     const card = page.locator('[data-help-key="milky_way"]');
     await card.locator('[data-milky-view="sky"]').evaluate(button => button.click());
     const sky = card.locator('.milky-way-sky-visual');
@@ -341,7 +341,7 @@ async function checkMarsJupiterDates(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.clock.setFixedTime(new Date('2026-11-16T12:00:00Z'));
-    await page.goto(url + '/?lang=de&date=20261116&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20261116&place=berlin', {waitUntil:'domcontentloaded'});
     const marker = page.locator('#conjunctionTimeline [data-pair="mars-jupiter"]');
     const minimum = await marker.getAttribute('data-date');
     assert.ok(new Date(minimum) < new Date('2026-11-16T12:00:00Z'));
@@ -379,7 +379,7 @@ async function checkMobileConjunctionLabels(browser, url){
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route, url));
   try {
-    await page.goto(url + '/?lang=de&date=20270901&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20270901&place=berlin', {waitUntil:'domcontentloaded'});
     const timeline = page.locator('#conjunctionTimeline > svg');
     for (const width of [390, 320]) {
       await page.setViewportSize({width,height:844});
@@ -424,7 +424,7 @@ async function checkHorizonCalculation(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.clock.setFixedTime(new Date('2026-11-05T12:00:00Z'));
-    await page.goto(url + '/?lang=de&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
     const overview = page.locator('#horizonOverviewTab');
     const panel = page.locator('#horizonCalculationPanel');
     await overview.press('ArrowRight');
@@ -489,7 +489,7 @@ async function checkRetrogradeCalculation(browser, url){
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route, url));
   try {
-    await page.goto(url + '/?lang=de&date=20261117&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20261117&place=berlin', {waitUntil:'domcontentloaded'});
     await page.locator('#retrogradeOverviewTab').press('ArrowRight');
     const panel = page.locator('#retrogradeCalculation');
     assert.ok(await panel.isVisible());
@@ -558,7 +558,7 @@ async function checkRetrogradeCalculation(browser, url){
     await page.locator('#retrogradeCalculationTab').press('Home');
     assert.ok(await page.locator('#retrogradePanel').isVisible());
 
-    await page.goto(url + '/?lang=de&date=20260301&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20260301&place=berlin', {waitUntil:'domcontentloaded'});
     await page.locator('#retrogradeCalculationTab').evaluate(button => button.click());
     const longitudeNote = panel.locator('#retrogradeLongitudeNote');
     for (const [planet, index, turns] of [['mercury',70,1], ['saturn',68,-1]]) {
@@ -598,7 +598,7 @@ async function checkExtremeKnowledge(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     for (const language of ['de', 'en', 'fr']) {
-      await page.goto(url + '/?lang=' + language, {waitUntil:'domcontentloaded'});
+      await page.goto(url + '/?topic=all&lang=' + language, {waitUntil:'domcontentloaded'});
       const card = page.locator('[data-help-key="sky_knowledge"]');
       await card.locator('svg.knowledge-drawing').waitFor({state:'visible'});
       const shown = await card.evaluate(node => {
@@ -664,7 +664,7 @@ async function checkMercuryObservingWindow(browser, url, windowCase){
       if (date === lastDate) {
         await page.setViewportSize({width:390, height:844});
       }
-      await page.goto(url + '/?lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'});
+      await page.goto(url + '/?topic=all&lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'});
       const hint = daily.locator('li').filter({hasText:period});
       assert.match(await hint.locator('[data-daily-when]').textContent(), /Beobachtungszeitraum/);
       assert.ok((await hint.locator('[data-daily-detail]').textContent()).includes(rangeLabel));
@@ -699,7 +699,7 @@ async function checkMercuryObservingWindow(browser, url, windowCase){
         assert.ok(calendarFile.includes('DTEND;VALUE=DATE:' + nextDate));
       }
     }
-    await page.goto(url + '/?lang=de&date=' + nextDate + '&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=' + nextDate + '&place=berlin', {waitUntil:'domcontentloaded'});
     assert.equal(await daily.locator('li').filter({hasText:period}).count(), 0);
     assert.equal(await calendar.locator('#calendarTimeline .calendar-item').filter({hasText:period}).count(), 0);
     assert.deepEqual(errors, [], 'Browser initialization/runtime errors');
@@ -720,7 +720,7 @@ async function checkConstellationFigures(browser, url, language = 'de'){
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route, url));
   try {
-    await page.goto(url + '/?lang=' + language + '&date=20270115&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=' + language + '&date=20270115&place=berlin', {waitUntil:'domcontentloaded'});
     const dialog = page.locator('#constellationYearDetailDialog');
     const figures = [
       ['Orion', 21, 24], ['Gemini', 17, 16], ['Leo', 9, 10], ['Bootes', 9, 9],
@@ -824,7 +824,7 @@ async function checkConstellationVisibilityProfiles(browser, url, language = 'de
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route, url));
   try {
-    await page.goto(url + '/?lang=' + language + '&date=20261118&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=' + language + '&date=20261118&place=berlin', {waitUntil:'domcontentloaded'});
     await page.locator('#constellationVisibilityYearTab').click();
     const entries = await page.evaluate(() => window.PLANETENUHR_CONSTELLATION_VISIBILITY.constellations);
     assert.equal(entries.length, 49);
@@ -902,7 +902,7 @@ async function checkMonthlyConstellationEnlargement(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     for (const language of ['de','en','fr']) {
-      await page.goto(url + '/?lang=' + language + '&date=20271015&place=berlin', {waitUntil:'domcontentloaded'});
+      await page.goto(url + '/?topic=all&lang=' + language + '&date=20271015&place=berlin', {waitUntil:'domcontentloaded'});
       const card = page.locator('[data-help-key="constellation_month"]');
       const originalCompass = await card.locator('#constellationSkyHint').innerText();
       const originalSummary = await card.locator('#constellationSummary').innerText();
@@ -958,7 +958,7 @@ async function checkMobileCardLinks(browser, origin){
         value:{async writeText(value){ window.copiedCardLink = value; }}
       });
     });
-    const entry = origin + '/?lang=de&date=20270310&place=Berlin&time=1234';
+    const entry = origin + '/?topic=all&lang=de&date=20270310&place=Berlin&time=1234';
     await page.goto(entry, {waitUntil:'load'});
     for (const width of [320,390]) {
       await page.setViewportSize({width,height:740});
@@ -1065,7 +1065,7 @@ async function checkExternalContentConsent(browser, origin){
       }
       return route.abort();
     });
-    await page.goto(origin + '/?lang=de', {waitUntil:'networkidle'});
+    await page.goto(origin + '/?topic=all&lang=de', {waitUntil:'networkidle'});
     const aurora = page.locator('[data-help-key="aurora"]');
     const bluesky = page.locator('#bskyCard');
     const auroraCheck = aurora.getByRole('checkbox');
@@ -1130,7 +1130,7 @@ async function checkEnlargedConstellationNavigation(browser, origin){
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route, origin));
   try {
-    await page.goto(origin + '/?lang=de&date=20270115&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.goto(origin + '/?topic=all&lang=de&date=20270115&place=berlin', {waitUntil:'domcontentloaded'});
     const opener = page.locator('[data-help-key="constellation_year"]').getByRole('button', {name:'Grafik vergrößern'});
     const dialog = page.locator('#diagramDetailDialog');
     const chart = dialog.locator('#diagramDetailContent');
@@ -1200,7 +1200,7 @@ async function checkSpaceMissions(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.clock.setFixedTime(new Date('2026-11-23T12:00:00Z'));
-    await page.goto(url + '/?lang=de&date=20261123');
+    await page.goto(url + '/?topic=all&lang=de&date=20261123');
     const missionCard = page.locator('.idefix-card');
     const helpButton = missionCard.locator('.card-help-button');
     await helpButton.click();
@@ -1960,7 +1960,7 @@ async function checkCologneFullMoon(browser, url){
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', route => serveDashboard(route, url));
     try {
-      await page.goto(url + '/?lang=de&date=20261123&place=cologne');
+      await page.goto(url + '/?topic=all&lang=de&date=20261123&place=cologne');
       assert.equal(await page.locator('#moonNextFull').textContent(), 'Nächster Vollmond: 24.11.2026 15:53');
       assert.deepEqual(errors, []);
     } finally {
@@ -2209,7 +2209,7 @@ async function checkFictionalMissionAssetFailure(browser, origin){
   try {
     const missing = page.waitForResponse(response => response.status() === 404
       && new URL(response.url()).pathname === '/assets/fictional-missions/scenes.svg');
-    await page.goto(origin + '/?lang=de',{waitUntil:'domcontentloaded'});
+    await page.goto(origin + '/?topic=all&lang=de',{waitUntil:'domcontentloaded'});
     await missing;
     await page.locator('#jupiterSystem [data-jupiter-moon]').first().waitFor({state:'attached'});
     assert.equal(await page.locator('#card-fictional_missions').count(),0);
@@ -2230,7 +2230,7 @@ async function checkMoonSystemArtwork(browser, origin){
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route, origin));
   try {
-    await page.goto(origin + '/?lang=de', {waitUntil:'domcontentloaded'});
+    await page.goto(origin + '/?topic=all&lang=de', {waitUntil:'domcontentloaded'});
     await page.locator('#exoplanetComparison circle.exoplanet-planet').first().waitFor({state:'attached'});
     const artwork = await page.locator('#planetSystems .body-visual, #jupiterSystem .body-visual').evaluateAll(planets =>
       planets.map(planet => {
@@ -2275,7 +2275,7 @@ async function checkSharedGeometryArtwork(browser, origin){
   await page.route('**/*', route => serveDashboard(route, origin));
   try {
     for (const [date, expectedTilt] of [['20260621',-1],['20261221',1]]) {
-      await page.goto(origin + '/?lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'});
+      await page.goto(origin + '/?topic=all&lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'});
       await page.locator('#innerPhasesPanel [data-phase-night]').last().waitFor({state:'attached'});
       const result = await page.evaluate(() => {
         const season = document.querySelector('#seasonMap > svg');
@@ -2393,7 +2393,7 @@ async function checkRocketLaunches(browser,url){
   });
   try {
     await page.clock.setFixedTime(new Date('2026-11-29T10:00:00Z'));
-    await page.goto(url + '/?lang=de&date=20260201&card=rocket_launches',{waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20260201&card=rocket_launches',{waitUntil:'domcontentloaded'});
     const card = page.locator('#card-rocket_launches');
     await card.locator('[data-launch-content]').waitFor();
     assert.equal(await card.locator('[data-launch-name]').textContent(),'Alpha');
@@ -2448,7 +2448,7 @@ async function checkRocketLaunches(browser,url){
     assert.match(await status.textContent(),/Älterer Datenstand/);
     assert.equal(await card.locator('[data-launch-name]').textContent(),'Alpha');
     outdated = false;
-    await page.goto(url + '/?lang=fr&date=20260201&card=rocket_launches',{waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=fr&date=20260201&card=rocket_launches',{waitUntil:'domcontentloaded'});
     await tiles.filter({hasText:'Charge utile inconnue'}).tap();
     assert.equal(await card.locator('[data-launch-name]').textContent(),'Charge utile inconnue');
     assert.equal(await card.locator('[data-launch-vehicle]').textContent(),'Kinetica 1 · Site à confirmer');
@@ -2474,7 +2474,7 @@ async function checkMoonNodesArtwork(browser,url){
     const earths = diagrams.locator('.body-visual-scaled[data-body="earth"]');
     const moons = diagrams.locator('.body-visual-scaled[data-body="moon"]');
     const shadows = diagrams.locator('[data-eclipse-cast-shadow]');
-    await page.goto(url + '/?lang=de&date=20260812&time=1600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20260812&time=1600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
     await moons.first().waitFor();
     assert.equal(await earths.count(),3);
     assert.equal(await moons.count(),3);
@@ -2500,12 +2500,96 @@ async function checkMoonNodesArtwork(browser,url){
       slider.dispatchEvent(new Event('input',{bubbles:true}));
     });
     assert.equal(await shadows.count(),0);
-    await page.goto(url + '/?lang=de&date=20260828&time=0600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
+    await page.goto(url + '/?topic=all&lang=de&date=20260828&time=0600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
     await shadows.first().waitFor();
     assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.eclipseCastShadow)),['lunar','lunar','lunar']);
     assert.equal(await geometry.locator('[data-eclipse-shadow-label]').textContent(),'Erdschatten');
     assert.match(await geometry.locator('[data-eclipse-cast-shadow]').getAttribute('d'),/^M 160 47 L 228 /);
     assert.match(await page.locator('#eclipseGeometryStatus').textContent(),/Mondfinsternis im Gang/);
+    assert.deepEqual(errors,[]);
+  } finally {
+    await page.close();
+  }
+}
+
+/** Exercises the short start view, sticky topic controls and dynamic card links.
+ * @param {import('playwright').Browser} browser Browser engine. @param {string} origin Dashboard origin.
+ * @returns {Promise<void>} Resolves after checking topic and anchor navigation.
+ */
+async function checkDashboardTopics(browser,origin){
+  const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+  const errors = [];
+  page.on('pageerror',error => errors.push(error.message));
+  await page.route('**/*',route => serveDashboard(route,origin));
+  const topics = page.locator('#dashboardTopics');
+  const toggle = page.getByRole('button',{name:'Themen',exact:true});
+  const header = page.locator('.overlay-controls');
+  const grid = page.locator('#dashboardGrid');
+  try {
+    await page.goto(origin + '/?lang=de&date=20260812&time=2000&place=berlin',{waitUntil:'domcontentloaded'});
+    await toggle.waitFor();
+    assert.ok(await topics.isHidden());
+    assert.deepEqual((await grid.locator('.display-container:visible').evaluateAll(cards => cards.map(card => card.dataset.helpKey))).sort(),
+      ['daily_highlights','earth_moon','milky_way','sky_calendar','solar_system','visibility']);
+    const collapsedHeight = (await header.boundingBox()).height;
+    await toggle.click();
+    await topics.getByRole('button',{name:'Übersicht',pressed:true}).waitFor();
+    assert.equal((await header.boundingBox()).height,collapsedHeight);
+    await page.keyboard.press('Escape');
+    assert.ok(await topics.isHidden());
+    const meteors = grid.locator('#card-meteor_streams');
+    assert.ok(await meteors.isHidden());
+    await grid.locator('a[data-daily-target="meteor_streams"]').first().click();
+    await meteors.waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === 'card-meteor_streams');
+    await toggle.click();
+    await topics.getByRole('button',{name:'Himmel',pressed:true}).waitFor();
+    await topics.getByRole('button',{name:'Übersicht'}).click();
+    assert.ok(await topics.isHidden());
+    await toggle.click();
+    await topics.getByRole('button',{name:'Alle Kacheln'}).click();
+    assert.ok(await topics.isHidden());
+    assert.equal(await grid.locator('[data-dashboard-topic-hidden]').count(),0);
+    await toggle.click();
+    await topics.getByRole('button',{name:'Himmel',exact:true}).click();
+    assert.ok(await grid.locator('[data-help-key="constellation_year"]').isVisible());
+    assert.ok(await grid.locator('[data-help-key="earth_moon"]').isHidden());
+    assert.equal(new URL(page.url()).searchParams.get('topic'),'sky');
+    await page.goto(origin + '/?lang=de&topic=sky&card=rocket_launches#card-rocket_launches',{waitUntil:'domcontentloaded'});
+    const rockets = grid.locator('#card-rocket_launches');
+    await rockets.waitFor();
+    await page.waitForFunction(() => {
+      const bounds = document.getElementById('card-rocket_launches').getBoundingClientRect();
+      return bounds.top >= 0 && bounds.top < window.innerHeight / 2;
+    });
+    await toggle.click();
+    await topics.getByRole('button',{name:'Raumfahrt',pressed:true}).waitFor();
+    await topics.getByRole('button',{name:'Übersicht'}).click();
+    assert.equal(new URL(page.url()).hash,'');
+    assert.equal(new URL(page.url()).searchParams.has('card'),false);
+    assert.equal(new URL(page.url()).searchParams.has('topic'),false);
+    assert.ok(await rockets.isHidden());
+    await page.goto(origin + '/?lang=de&extra=test#card-fictional_missions',{waitUntil:'domcontentloaded'});
+    await grid.locator('#card-fictional_missions').waitFor();
+    await page.setViewportSize({width:1280,height:900});
+    assert.ok(await toggle.isHidden());
+    await topics.getByRole('button',{name:'Raumfahrt',pressed:true}).waitFor();
+    assert.ok(await topics.evaluate(bar => bar.closest('.overlay-controls') !== null));
+    await page.goto(origin + '/?lang=de&topic=all&card=sky_calendar#skyCalendarCard',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => {
+      const bounds = document.getElementById('skyCalendarCard').getBoundingClientRect();
+      const controls = document.querySelector('.overlay-controls').getBoundingClientRect();
+      return window.scrollY > 0 && bounds.top >= controls.bottom && bounds.top < window.innerHeight / 2;
+    });
+    await page.setViewportSize({width:361,height:844});
+    await page.goto(origin + '/?lang=fr&date=20261201&place=berlin',{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Thèmes',exact:true}).waitFor();
+    assert.ok(await header.evaluate(node => {
+      const date = document.createRange();
+      date.selectNodeContents(node.querySelector('#controlDateReadoutMobile'));
+      const actions = node.querySelector('.date-mobile-actions').getBoundingClientRect();
+      return date.getBoundingClientRect().right < actions.left;
+    }), 'The French date must fit beside the compact topic button');
     assert.deepEqual(errors,[]);
   } finally {
     await page.close();
@@ -2522,6 +2606,7 @@ async function main(){
     }
     const browser = await playwright[engine].launch(options);
     try {
+      await checkDashboardTopics(browser,url);
       await checkRocketLaunches(browser,url);
       await checkMoonNodesArtwork(browser,url);
       console.log(engine + ': rocket launch feed, countdown and mobile map passed');
