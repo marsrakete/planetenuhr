@@ -121,10 +121,15 @@
     const moonDirection = window.PLANETENUHR_OBSERVATION_FORMAT.createMoonDirection({
       observer:moonObserver, getTranslations:() => t
     });
+    const eclipseArtwork = window.PLANETENUHR_EARTH_MOON_VISUALS.createEclipseArtwork({
+      template:document.getElementById('eclipseArtworkTemplate').content,
+      bodyVisuals:window.PLANETENUHR_BODY_VISUALS,
+      shadowLabels:{solar:t.moon_nodes_shadow_moon, lunar:t.moon_nodes_shadow_earth}
+    });
     const moonNodesController = window.PLANETENUHR_MOON_NODES_CARD.create({
       document, window, getTranslations:() => t, getLanguage:() => lang,
       moonDirection,
-      bodyVisuals:window.PLANETENUHR_BODY_VISUALS,
+      eclipseArtwork,
       eclipseContacts:window.PLANETENUHR_ECLIPSE_CONTACTS,
       localizedEclipseCalendarTitle,
       getEclipseVisibility:eclipseVisibilityForLocation,
@@ -134,6 +139,7 @@
     });
     const eclipseGeometryController = window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD.create({
       document, window, getTranslations:() => t,
+      eclipseArtwork, eclipseContacts:window.PLANETENUHR_ECLIPSE_CONTACTS,
       getEclipseVisibility:eclipseVisibilityForLocation,
       getVisibilityText:eclipseVisibilityLocationText, appendSummaryText
     });

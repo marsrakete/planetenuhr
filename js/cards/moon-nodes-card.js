@@ -10,6 +10,7 @@ window.PLANETENUHR_MOON_NODES_CARD = (() => {
     const window = dependencies.window;
     const t = dependencies.getTranslations();
     const lang = dependencies.getLanguage();
+    const artwork = dependencies.eclipseArtwork;
     const eclipseSeasonCycleDays = window.PLANETENUHR_ECLIPSE_MODEL.eclipseSeasonCycleDays;
     const eclipseSeasonHalfWindowDays = window.PLANETENUHR_ECLIPSE_MODEL.eclipseSeasonHalfWindowDays;
     const localizedEclipseCalendarTitle = dependencies.localizedEclipseCalendarTitle;
@@ -399,51 +400,6 @@ window.PLANETENUHR_MOON_NODES_CARD = (() => {
       summary.appendChild(fragment);
     }
 
-    /** Places a shared globe in a diagram with parallel sunlight coming from the left.
-     * @param {SVGElement} svg Diagram. @param {DocumentFragment} artwork Diagram templates.
-     * @param {string} body Earth or Moon key. @param {number} x Center x. @param {number} y Center y.
-     * @param {number} radius Diagram radius. @param {object} lighting Shared renderer options.
-     * @returns {void}
-     */
-    function appendGlobe(svg, artwork, body, x, y, radius, lighting){
-      const position = artwork.querySelector('[data-moon-nodes-body]').cloneNode(true);
-      position.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
-      svg.appendChild(position);
-      dependencies.bodyVisuals.mountScaled(position.firstElementChild, body, radius, lighting);
-    }
-
-    /** Draws the cast shadow between the two aligned bodies in the schematic.
-     * @param {SVGElement} svg Diagram. @param {DocumentFragment} artwork Diagram templates.
-     * @param {string} kind Global eclipse kind. @param {number} earthX Earth center x.
-     * @param {number} moonX Moon center x. @param {number} y Shared center y.
-     * @param {boolean} showLabel Adds the localized label to the side view. @returns {void}
-     */
-    function appendCastShadow(svg, artwork, kind, earthX, moonX, y, showLabel){
-      const path = artwork.querySelector('[data-moon-nodes-cast-shadow]').cloneNode(true);
-      let from = earthX;
-      let to = moonX;
-      let startRadius = 16;
-      let endRadius = 9;
-      let label = t.moon_nodes_shadow_earth || 'Earth shadow';
-      if (kind === 'solar') {
-        from = moonX;
-        to = earthX;
-        startRadius = 8.5;
-        endRadius = 3;
-        label = t.moon_nodes_shadow_moon || 'Moon shadow';
-      }
-      path.dataset.moonNodesCastShadow = kind;
-      path.setAttribute('d', `M ${from} ${y - startRadius} L ${to} ${y - endRadius} V ${y + endRadius} L ${from} ${y + startRadius} Z`);
-      svg.appendChild(path);
-      if (showLabel) {
-        const text = artwork.querySelector('[data-moon-nodes-shadow-label]').cloneNode(true);
-        text.setAttribute('x', (from + to) / 2);
-        text.setAttribute('y', y - 22);
-        text.textContent = label;
-        svg.appendChild(text);
-      }
-    }
-
     /**
      * Renders the Moon-node and eclipse-season explainer card.
      * The drawing combines a repeating eclipse-season model, approximate lunar
@@ -459,7 +415,6 @@ window.PLANETENUHR_MOON_NODES_CARD = (() => {
       const target = document.getElementById('moonNodesMap');
       const summary = document.getElementById('moonNodesSummary');
       if (!target) return;
-      const artwork = cloneTemplate('moonNodesArtworkTemplate');
       const localVisibility = eclipseVisibilityForLocation(date, location);
       const eclipse = window.PLANETENUHR_ECLIPSE_MODEL.eclipseKindAt(date, dependencies.eclipseContacts);
       const node = window.PLANETENUHR_ECLIPSE_MODEL.moonNodeDistance(date);
@@ -670,19 +625,18 @@ window.PLANETENUHR_MOON_NODES_CARD = (() => {
       const localMoonY = leftOrbitRy * Math.sin(phaseAngle);
       let topMoonX = leftEarthX + localMoonX * Math.cos(leftOrbitRotation) - localMoonY * Math.sin(leftOrbitRotation);
       let topMoonY = leftY + localMoonX * Math.sin(leftOrbitRotation) + localMoonY * Math.cos(leftOrbitRotation);
-      const earthLighting = {shadowAngle:0};
-      // In both diagrams the observer looks across the sunlit and dark halves.
-      const moonLighting = {phase:0.75};
       let eclipseDirection = 1;
       if (eclipse === 'solar') eclipseDirection = -1;
       if (eclipse) {
         const alignedRadius = 1 / Math.hypot(Math.cos(leftOrbitRotation) / leftOrbitRx, Math.sin(leftOrbitRotation) / leftOrbitRy);
         topMoonX = leftEarthX + alignedRadius * eclipseDirection;
         topMoonY = leftY;
-        appendCastShadow(svg, artwork, eclipse, leftEarthX, topMoonX, leftY, false);
       }
-      appendGlobe(svg, artwork, 'earth', leftEarthX, leftY, 16, earthLighting);
-      appendGlobe(svg, artwork, 'moon', topMoonX, topMoonY, 8.5, moonLighting);
+      const topEarth = {x:leftEarthX,y:leftY,radius:16};
+      const topMoon = {x:topMoonX,y:topMoonY,radius:8.5};
+      artwork.appendCastShadow(svg, eclipse, topEarth, topMoon);
+      artwork.appendGlobe(svg, 'earth', topEarth);
+      artwork.appendGlobe(svg, 'moon', topMoon);
 
       const sideBaseY = 160;
       const sideLeftX = 314;
@@ -770,9 +724,11 @@ window.PLANETENUHR_MOON_NODES_CARD = (() => {
       alignmentLine.setAttribute('stroke-width', alignmentStrokeWidth);
       alignmentLine.setAttribute('stroke-dasharray', alignmentDashArray);
       svg.appendChild(alignmentLine);
-      if (eclipse) appendCastShadow(svg, artwork, eclipse, sideEarthX, sideMoonX, sideBaseY, true);
-      appendGlobe(svg, artwork, 'earth', sideEarthX, sideBaseY, 16, earthLighting);
-      appendGlobe(svg, artwork, 'moon', sideMoonX, sideMoonY, 8.5, moonLighting);
+      const sideEarth = {x:sideEarthX,y:sideBaseY,radius:16};
+      const sideMoon = {x:sideMoonX,y:sideMoonY,radius:8.5};
+      artwork.appendCastShadow(svg, eclipse, sideEarth, sideMoon, sideBaseY - 22);
+      artwork.appendGlobe(svg, 'earth', sideEarth);
+      artwork.appendGlobe(svg, 'moon', sideMoon);
 
       target.appendChild(svg);
 

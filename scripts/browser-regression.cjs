@@ -2459,7 +2459,7 @@ async function checkRocketLaunches(browser,url){
   }
 }
 
-/** Verifies the shared Moon-node globes and selects times inside and outside real eclipses.
+/** Verifies both eclipse diagrams at times inside and outside catalogued eclipses.
  * @param {import('playwright').Browser} browser Browser engine. @param {string} url Dashboard origin.
  * @returns {Promise<void>} Resolves when artwork and cast-shadow timing agree with the selected instant.
  */
@@ -2469,28 +2469,32 @@ async function checkMoonNodesArtwork(browser,url){
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => serveDashboard(route,url));
   try {
-    const diagram = page.locator('#moonNodesMap');
-    const earths = diagram.locator('.body-visual-scaled[data-body="earth"]');
-    const moons = diagram.locator('.body-visual-scaled[data-body="moon"]');
-    const shadows = diagram.locator('[data-moon-nodes-cast-shadow]');
+    const diagrams = page.locator('#moonNodesMap, #eclipseGeometryMap');
+    const geometry = page.locator('#eclipseGeometryMap');
+    const earths = diagrams.locator('.body-visual-scaled[data-body="earth"]');
+    const moons = diagrams.locator('.body-visual-scaled[data-body="moon"]');
+    const shadows = diagrams.locator('[data-eclipse-cast-shadow]');
     await page.goto(url + '/?lang=de&date=20260812&time=1600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
     await moons.first().waitFor();
-    assert.equal(await earths.count(),2);
-    assert.equal(await moons.count(),2);
+    assert.equal(await earths.count(),3);
+    assert.equal(await moons.count(),3);
     assert.equal(await shadows.count(),0);
-    assert.ok(await diagram.locator('[data-earth-shadow]').evaluateAll(nodes => nodes.every(node => node.getAttribute('transform') === 'rotate(0 64 64)')));
-    assert.ok(await diagram.locator('[data-moon-shadow]').evaluateAll(nodes => nodes.every(node => {
+    assert.ok(await diagrams.locator('[data-earth-shadow]').evaluateAll(nodes => nodes.every(node => node.getAttribute('transform') === 'rotate(0 64 64)')));
+    assert.ok(await diagrams.locator('[data-moon-shadow]').evaluateAll(nodes => nodes.every(node => {
       const matrix = node.getScreenCTM();
       return node.isPointInFill(new DOMPoint(90,64)) && !node.isPointInFill(new DOMPoint(38,64)) && matrix.a > 0;
     })));
-    const ids = await diagram.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
+    const ids = await diagrams.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
     assert.equal(new Set(ids).size,ids.length);
     await page.locator('#timeOfDaySlider').evaluate(slider => {
       slider.value = '1200';
       slider.dispatchEvent(new Event('input',{bubbles:true}));
     });
     await shadows.first().waitFor();
-    assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.moonNodesCastShadow)),['solar','solar']);
+    assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.eclipseCastShadow)),['solar','solar','solar']);
+    assert.equal(await geometry.locator('[data-eclipse-shadow-label]').textContent(),'Mondschatten');
+    assert.match(await geometry.locator('[data-eclipse-cast-shadow]').getAttribute('d'),/^M 92 51\.5 L 160 /);
+    assert.match(await page.locator('#eclipseGeometryStatus').textContent(),/Sonnenfinsternis im Gang/);
     await page.locator('#timeOfDaySlider').evaluate(slider => {
       slider.value = '1380';
       slider.dispatchEvent(new Event('input',{bubbles:true}));
@@ -2498,7 +2502,10 @@ async function checkMoonNodesArtwork(browser,url){
     assert.equal(await shadows.count(),0);
     await page.goto(url + '/?lang=de&date=20260828&time=0600&place=berlin&card=moon_nodes',{waitUntil:'domcontentloaded'});
     await shadows.first().waitFor();
-    assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.moonNodesCastShadow)),['lunar','lunar']);
+    assert.deepEqual(await shadows.evaluateAll(nodes => nodes.map(node => node.dataset.eclipseCastShadow)),['lunar','lunar','lunar']);
+    assert.equal(await geometry.locator('[data-eclipse-shadow-label]').textContent(),'Erdschatten');
+    assert.match(await geometry.locator('[data-eclipse-cast-shadow]').getAttribute('d'),/^M 160 47 L 228 /);
+    assert.match(await page.locator('#eclipseGeometryStatus').textContent(),/Mondfinsternis im Gang/);
     assert.deepEqual(errors,[]);
   } finally {
     await page.close();

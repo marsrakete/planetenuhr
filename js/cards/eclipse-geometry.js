@@ -9,6 +9,7 @@ window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD = (() => {
     const document = dependencies.document;
     const window = dependencies.window;
     const t = dependencies.getTranslations();
+    const artwork = dependencies.eclipseArtwork;
 
     /** Gets curated visibility information for the selected location.
      * @param {Date} date Selected observation date.
@@ -47,6 +48,7 @@ window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD = (() => {
       const status = document.getElementById('eclipseGeometryStatus');
       if (!target) return;
       const localVisibility = eclipseVisibilityForLocation(date, location);
+      const eclipse = window.PLANETENUHR_ECLIPSE_MODEL.eclipseKindAt(date, dependencies.eclipseContacts);
       const m = window.PLANETENUHR_MOON_MODEL.computeMoon(date);
       const node = window.PLANETENUHR_ECLIPSE_MODEL.moonNodeDistance(date);
       const nearNew = Math.min(m.frac, 1 - m.frac);
@@ -123,13 +125,7 @@ window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD = (() => {
       sun.setAttribute('fill', '#f8b43c');
       svg.appendChild(sun);
 
-      const earth = document.createElementNS(svgNS, 'circle');
-      earth.setAttribute('cx', 160);
-      earth.setAttribute('cy', 60);
-      earth.setAttribute('r', 13);
-      earth.setAttribute('fill', '#2586d7');
-      svg.appendChild(earth);
-
+      const earth = {x:160,y:60,radius:13};
       const orbit = document.createElementNS(svgNS, 'ellipse');
       orbit.setAttribute('cx', 160);
       orbit.setAttribute('cy', 60);
@@ -158,47 +154,20 @@ window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD = (() => {
         orbitDirection = -1;
       }
       const orbitAngle = baseAngle + orbitDirection * nodePct * 1.08;
-      const moonX = 160 + Math.cos(orbitAngle) * 68;
-      const moonY = 60 + Math.sin(orbitAngle) * 22;
-      let moonGlowRadius = 7;
-      let moonGlowFill = 'rgba(148,163,184,.07)';
-      if (chance >= 55) {
-        moonGlowRadius = 12;
-        moonGlowFill = 'rgba(59,130,246,.16)';
-      } else if (chance >= 25) {
-        moonGlowRadius = 9;
-        moonGlowFill = 'rgba(148,163,184,.12)';
+      const moon = {x:earth.x + Math.cos(orbitAngle) * 68,y:earth.y + Math.sin(orbitAngle) * 22,radius:8.5};
+      if (eclipse) {
+        moon.x = earth.x + 68;
+        if (eclipse === 'solar') moon.x = earth.x - 68;
+        moon.y = earth.y;
       }
-      const moonGlow = document.createElementNS(svgNS, 'circle');
-      moonGlow.setAttribute('cx', moonX);
-      moonGlow.setAttribute('cy', moonY);
-      moonGlow.setAttribute('r', moonGlowRadius);
-      moonGlow.setAttribute('fill', moonGlowFill);
-      svg.appendChild(moonGlow);
-
-      let moonFill = '#cbd5e1';
-      let moonStroke = '#475569';
-      let moonStrokeWidth = '1';
-      if (chance >= 55) {
-        moonFill = '#60a5fa';
-        moonStroke = '#1d4ed8';
-        moonStrokeWidth = '1.5';
-      } else if (chance >= 25) {
-        moonFill = '#f7c84b';
-      }
-      const moon = document.createElementNS(svgNS, 'circle');
-      moon.setAttribute('cx', moonX);
-      moon.setAttribute('cy', moonY);
-      moon.setAttribute('r', 7);
-      moon.setAttribute('fill', moonFill);
-      moon.setAttribute('stroke', moonStroke);
-      moon.setAttribute('stroke-width', moonStrokeWidth);
-      svg.appendChild(moon);
+      artwork.appendCastShadow(svg, eclipse, earth, moon, 20);
+      artwork.appendGlobe(svg, 'earth', earth);
+      artwork.appendGlobe(svg, 'moon', moon);
 
       [
         [50, 92, t.eclipse_sun || 'Sun'],
         [160, 92, t.eclipse_earth || 'Earth'],
-        [moonX, moonY - 12, t.eclipse_moon || 'Moon'],
+        [moon.x, moon.y - 12, t.eclipse_moon || 'Moon'],
         [160, 31, t.eclipse_node_zone || 'Node zone']
       ].forEach(([x, y, label]) => {
         const text = document.createElementNS(svgNS, 'text');
@@ -214,7 +183,11 @@ window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD = (() => {
       if (status) {
         const hasEclipseGeometry = phasePct < 1 && nodePct < 1 && chance >= 12;
         let type = t.eclipse_none_possible || 'no eclipse geometry today';
-        if (hasEclipseGeometry) {
+        if (eclipse === 'solar') {
+          type = t.eclipse_solar_active;
+        } else if (eclipse === 'lunar') {
+          type = t.eclipse_lunar_active;
+        } else if (hasEclipseGeometry) {
           if (isSolarSide) {
             type = t.eclipse_solar_possible || 'solar eclipse geometry';
           } else {
@@ -246,7 +219,7 @@ window.PLANETENUHR_ECLIPSE_GEOMETRY_CARD = (() => {
         appendSummaryText(infoPopup, approximationNote);
         const legendRow = document.createElement('div');
         legendRow.style.marginTop = '8px';
-        legendRow.textContent = t.eclipse_geometry_legend || 'Blue Moon = high eclipse proximity; pale Moon = low eclipse proximity.';
+        legendRow.textContent = t.eclipse_geometry_legend;
         infoPopup.appendChild(legendRow);
       }
     }
