@@ -61,7 +61,7 @@ window.PLANETENUHR_DASHBOARD_I18N = (() => {
       const titleLagrange = document.getElementById('titleLagrange');
       if (titleLagrange) titleLagrange.textContent = t.title_lagrange || 'Lagrange points';
       const lagrangeLegend = document.getElementById('lagrangeLegend');
-      if (lagrangeLegend) lagrangeLegend.textContent = t.legend_lagrange || 'Sun-Earth geometry schematic; L1/L2 distances exaggerated for readability';
+      if (lagrangeLegend) lagrangeLegend.textContent = t.legend_lagrange;
       const titleAnalemma = document.getElementById('titleAnalemma');
       if (titleAnalemma) titleAnalemma.textContent = t.title_analemma || 'Analemma';
       const analemmaLegend = document.getElementById('analemmaLegend');

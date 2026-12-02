@@ -108,11 +108,14 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "L1, L2 and L3 lie on the Sun-Earth line and are dynamically unstable.",
+          "Seen from ecliptic north, Earth orbits counterclockwise. The 60° angle is measured at the Sun from Earth to L4. The two amber markers represent (706765) Ushas (2010 TK₇) and 2020 XL₅, which oscillate around L4.",
           "L4 and L5 are the two stable triangle tips; JWST is shown near L2 because Sun, Earth and Moon stay on one side there, which keeps the telescope cold and pointed into deep space."
         ],
         links: [
           { label: "NASA: What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" },
-          { label: "NASA Webb: Orbit near L2", url: "https://science.nasa.gov/mission/webb/orbit/" }
+          { label: "NASA Webb: Orbit near L2", url: "https://science.nasa.gov/mission/webb/orbit/" },
+          { label: "IAU: Naming of (706765) Ushas", url: "https://wgsbn-iau.org/files/Bulletins/V006/WGSBNBull_V006_019.pdf#page=11" },
+          { label: "Nature Communications: Orbit of 2020 XL₅", url: "https://www.nature.com/articles/s41467-022-27988-4" }
         ]
       },
       analemma: {
@@ -674,11 +677,14 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "L1, L2 und L3 liegen auf der Sonne-Erde-Linie und sind dynamisch instabil.",
+          "Vom ekliptischen Nordpol aus gesehen läuft die Erde gegen den Uhrzeigersinn. Der 60°-Winkel wird an der Sonne zwischen Erde und L4 gemessen. Die beiden bernsteinfarbenen Marker stehen für (706765) Ushas (2010 TK₇) und 2020 XL₅, die um L4 pendeln.",
           "L4 und L5 sind die beiden stabilen Dreiecksspitzen; JWST ist nahe L2 eingezeichnet, weil Sonne, Erde und Mond dort auf einer Seite bleiben und das Teleskop dadurch kühl in den tiefen Weltraum blicken kann."
         ],
         links: [
           { label: "NASA: What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" },
-          { label: "NASA Webb: Orbit near L2", url: "https://science.nasa.gov/mission/webb/orbit/" }
+          { label: "NASA Webb: Orbit near L2", url: "https://science.nasa.gov/mission/webb/orbit/" },
+          { label: "IAU: Namensgebung von (706765) Ushas", url: "https://wgsbn-iau.org/files/Bulletins/V006/WGSBNBull_V006_019.pdf#page=11" },
+          { label: "Nature Communications: Bahn von 2020 XL₅", url: "https://www.nature.com/articles/s41467-022-27988-4" }
         ]
       },
       analemma: {
@@ -1228,7 +1234,7 @@ window.PLANETENUHR_CARD_HELP = {
       },
       lagrange: {
         intro: [
-          "Cette carte montre les cinq points de Lagrange Soleil-Terre dans une vue de dessus en rotation.",
+          "Cette carte montre les cinq points de Lagrange Soleil-Terre vus depuis le nord de l’écliptique.",
           "Les points de Lagrange sont des zones où la gravité et le mouvement orbital s’équilibrent, ce qui permet à une sonde de rester près du système Soleil-Terre avec relativement peu de corrections."
         ],
         formulas: [
@@ -1237,11 +1243,14 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "L1, L2 et L3 sont alignés sur l’axe Soleil-Terre et sont dynamiquement instables.",
+          "Vue du nord de l’écliptique, la Terre tourne dans le sens inverse des aiguilles d’une montre. L’angle de 60° se mesure au Soleil, entre la Terre et L4. Les deux marqueurs ambrés représentent (706765) Ushas (2010 TK₇) et 2020 XL₅, qui oscillent autour de L4.",
           "L4 et L5 sont les deux sommets stables du triangle; JWST est montré près de L2 parce que le Soleil, la Terre et la Lune restent du même côté, ce qui garde le télescope froid et tourné vers l’espace profond."
         ],
         links: [
           { label: "NASA: What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" },
-          { label: "NASA Webb: Orbit near L2", url: "https://science.nasa.gov/mission/webb/orbit/" }
+          { label: "NASA Webb: Orbit near L2", url: "https://science.nasa.gov/mission/webb/orbit/" },
+          { label: "UAI – Attribution du nom (706765) Ushas", url: "https://wgsbn-iau.org/files/Bulletins/V006/WGSBNBull_V006_019.pdf#page=11" },
+          { label: "Nature Communications – Orbite de 2020 XL₅", url: "https://www.nature.com/articles/s41467-022-27988-4" }
         ]
       },
       analemma: {

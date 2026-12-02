@@ -16,10 +16,27 @@ window.PLANETENUHR_LAGRANGE_MODEL = (() => {
       const size = 420;
       const center = size / 2;
       const orbitRadius = 128;
-      const earthFraction = (sunLongitude(date) / 360 + 0.5) % 1;
+      // Increasing ecliptic longitude runs counterclockwise in a view from the north.
+      // The shared SVG helper measures its fractions clockwise.
+      const earthFraction = (1.5 - sunLongitude(date) / 360) % 1;
+      const sixthTurn = 1 / 6;
       const earthPoint = polarPoint(center, orbitRadius, earthFraction);
-      const l4Point = polarPoint(center, orbitRadius, (earthFraction + 1 / 6) % 1);
-      const l5Point = polarPoint(center, orbitRadius, (earthFraction + 5 / 6) % 1);
+      const l4Point = polarPoint(center, orbitRadius, earthFraction - sixthTurn);
+      const l5Point = polarPoint(center, orbitRadius, earthFraction + sixthTurn);
+      const angleRadius = 54;
+      const angleArc = {
+        radius:angleRadius,
+        start:polarPoint(center, angleRadius, earthFraction),
+        end:polarPoint(center, angleRadius, earthFraction - sixthTurn),
+        label:polarPoint(center, angleRadius + 14, earthFraction - sixthTurn / 2)
+      };
+      const orbitArrow = {
+        radius:orbitRadius,
+        start:polarPoint(center, orbitRadius, earthFraction - sixthTurn * 3 / 8),
+        end:polarPoint(center, orbitRadius, earthFraction - sixthTurn * 3 / 4)
+      };
+      const trojanGroup = polarPoint(center, orbitRadius + 19, earthFraction - sixthTurn);
+      const l4Label = polarPoint(center, orbitRadius - 16, earthFraction - sixthTurn);
       const directionX = (earthPoint.x - center) / orbitRadius;
       const directionY = (earthPoint.y - center) / orbitRadius;
       const lagrangeOffset = 18;
@@ -35,7 +52,8 @@ window.PLANETENUHR_LAGRANGE_MODEL = (() => {
         x: center - directionX * orbitRadius,
         y: center - directionY * orbitRadius
       };
-      return {size,center,orbitRadius,earthFraction,earthPoint,l1Point,l2Point,l3Point,l4Point,l5Point,directionX,directionY};
+      return {size,center,orbitRadius,earthFraction,earthPoint,l1Point,l2Point,l3Point,l4Point,l5Point,
+        directionX,directionY,angleArc,orbitArrow,trojanGroup,l4Label};
     }
 
     return {calculateScene};

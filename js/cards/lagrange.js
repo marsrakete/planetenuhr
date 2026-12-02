@@ -1,5 +1,15 @@
 window.PLANETENUHR_LAGRANGE_CARD = (() => {
   'use strict';
+  const trojans = ['(706765) Ushas (2010 TK₇)', '2020 XL₅'];
+
+  /**
+   * Builds a short SVG arc in the counterclockwise direction.
+   * @param {object} arc Radius and SVG coordinates for the start and end.
+   * @returns {string} SVG path data.
+   */
+  function counterclockwiseArc({radius,start,end}){
+    return 'M ' + start.x + ' ' + start.y + ' A ' + radius + ' ' + radius + ' 0 0 0 ' + end.x + ' ' + end.y;
+  }
   /** Creates the Sun-Earth Lagrange-point renderer from the shared date and schematic model.
    * @param {object} options Document, schematic model, SVG template factory, shared body artwork, translations and summary writers.
    * @returns {object} Model or render operations; starts no timers or listeners.
@@ -23,7 +33,8 @@ window.PLANETENUHR_LAGRANGE_CARD = (() => {
         return;
       }
 
-      const {size,center,orbitRadius,earthPoint,l1Point,l2Point,l3Point,l4Point,l5Point,directionX,directionY} = options.model.calculateScene(date);
+      const {size,center,orbitRadius,earthPoint,l1Point,l2Point,l3Point,l4Point,l5Point,directionX,directionY,
+        angleArc,orbitArrow,trojanGroup,l4Label} = options.model.calculateScene(date);
       const normalX = -directionY;
       const normalY = directionX;
 
@@ -74,6 +85,25 @@ window.PLANETENUHR_LAGRANGE_CARD = (() => {
       triangleD.setAttribute('class', 'lagrange-guide');
       svg.appendChild(triangleD);
 
+      const annotations = document.getElementById('lagrangeAnnotationsTemplate').content
+        .querySelector('.lagrange-annotations').cloneNode(true);
+      const earthRay = annotations.querySelector('.lagrange-earth-ray');
+      earthRay.setAttribute('x1', center);
+      earthRay.setAttribute('y1', center);
+      earthRay.setAttribute('x2', earthPoint.x);
+      earthRay.setAttribute('y2', earthPoint.y);
+      annotations.querySelector('.lagrange-orbit-arrow').setAttribute('d', counterclockwiseArc(orbitArrow));
+      annotations.querySelector('.lagrange-angle-arc').setAttribute('d', counterclockwiseArc(angleArc));
+      const angleLabel = annotations.querySelector('.lagrange-angle-label');
+      angleLabel.setAttribute('x', angleArc.label.x);
+      angleLabel.setAttribute('y', angleArc.label.y);
+      const trojanMarkers = annotations.querySelector('.lagrange-trojans');
+      trojanMarkers.setAttribute('transform', 'translate(' + trojanGroup.x + ' ' + trojanGroup.y + ')');
+      trojanMarkers.querySelectorAll('title').forEach((title,index) => {
+        title.textContent = trojans[index];
+      });
+      svg.appendChild(annotations);
+
       const sun = options.createSvgElement('circle');
       sun.setAttribute('cx', center);
       sun.setAttribute('cy', center);
@@ -117,6 +147,10 @@ window.PLANETENUHR_LAGRANGE_CARD = (() => {
           label.setAttribute('x', entry.point.x + normalX * 18);
           label.setAttribute('y', entry.point.y + normalY * 18);
           label.setAttribute('dominant-baseline', 'central');
+        } else if (entry.label === 'L4') {
+          label.setAttribute('x', l4Label.x);
+          label.setAttribute('y', l4Label.y);
+          label.setAttribute('dominant-baseline', 'central');
         } else {
           label.setAttribute('x', entry.point.x);
           label.setAttribute('y', entry.point.y - 12);
@@ -156,6 +190,7 @@ window.PLANETENUHR_LAGRANGE_CARD = (() => {
       options.appendSummaryLine(summary, (t.lagrange_system || 'System') + ': ', t.lagrange_system_value || 'Sun-Earth');
       options.appendSummaryLine(summary, (t.lagrange_l1l2 || 'L1/L2 distance') + ': ', '~1.5 Mio. km');
       options.appendSummaryLine(summary, (t.lagrange_stable || 'Stable points') + ': ', 'L4 · L5');
+      options.appendSummaryLine(summary, t.lagrange_trojans + ': ', trojans.join(' · '));
       options.appendSummaryLine(summary, (t.lagrange_jwst || 'JWST') + ': ', t.lagrange_jwst_value || 'Halo orbit near L2');
       options.appendSummaryLine(summary, (t.lagrange_jwst_reason || 'Why L2') + ': ', t.lagrange_jwst_reason_value || 'Sun, Earth and Moon stay on one side; deep space stays dark and cold.');
     }

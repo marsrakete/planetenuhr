@@ -21,12 +21,41 @@ const lagrange = realm.window.PLANETENUHR_LAGRANGE_MODEL.create({sunLongitude:so
 const analemma = realm.window.PLANETENUHR_ANALEMMA_MODEL.create({solarVisibility:solar,daysInYear:solar.daysInYear,dayOfYearLocal:solar.dayOfYearLocal});
 const reference = JSON.parse(fs.readFileSync(path.join(__dirname,'baselines/solar-geometry-models.json'),'utf8'));
 
-test('five Lagrange scenes preserve the pre-extraction geometry and date input', () => {
+test('five Lagrange scenes mirror the original geometry for the northern view and preserve the date input', () => {
   for (const item of reference.scenes) {
     const date = new Date(item.iso);
-    assert.deepEqual(JSON.parse(JSON.stringify(lagrange.calculateScene(date))),item.result);
+    const scene = lagrange.calculateScene(date);
+    for (const key of ['earthPoint','l1Point','l2Point','l3Point','l4Point','l5Point']) {
+      assert.ok(Math.abs(scene[key].x + item.result[key].x - 2 * scene.center) < 1e-10,key);
+      assert.ok(Math.abs(scene[key].y - item.result[key].y) < 1e-10,key);
+    }
     assert.equal(date.getTime(),Date.parse(item.iso));
   }
+});
+
+test('the 60° arc and orbital arrow place L4 ahead of Earth in the northern view', () => {
+  const date = new Date('2026-10-27T12:00:00Z');
+  const scene = lagrange.calculateScene(date);
+  const next = lagrange.calculateScene(new Date('2026-10-28T12:00:00Z'));
+  /** Measures the signed angle on the SVG plane about the Sun.
+   * @param {object} start Starting point.
+   * @param {object} end Ending point.
+   * @returns {number} Angle in degrees, negative counterclockwise.
+   */
+  function angleBetween(start,end){
+    const x1 = start.x - scene.center;
+    const y1 = start.y - scene.center;
+    const x2 = end.x - scene.center;
+    const y2 = end.y - scene.center;
+    return Math.atan2(x1 * y2 - y1 * x2,x1 * x2 + y1 * y2) * 180 / Math.PI;
+  }
+  assert.ok(angleBetween(scene.earthPoint,next.earthPoint) < 0);
+  assert.ok(Math.abs(angleBetween(scene.earthPoint,scene.l4Point) + 60) < 1e-10);
+  assert.ok(Math.abs(angleBetween(scene.earthPoint,scene.l5Point) - 60) < 1e-10);
+  assert.ok(Math.abs(angleBetween(scene.earthPoint,scene.angleArc.start)) < 1e-10);
+  assert.ok(Math.abs(angleBetween(scene.l4Point,scene.angleArc.end)) < 1e-10);
+  assert.ok(angleBetween(scene.orbitArrow.start,scene.orbitArrow.end) < 0);
+  assert.ok(Math.abs(angleBetween(scene.l4Point,scene.trojanGroup)) < 1e-10);
 });
 
 test('Lagrange schematic retains equilateral L4/L5 triangles and radial L1/L2/L3 positions', () => {

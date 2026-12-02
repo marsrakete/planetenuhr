@@ -859,9 +859,11 @@ Die Näherung nutzt dieselben vereinfachten Bahnelemente und konstanten Massenve
 
 ### Lagrange-Punkte: schematische Sonne-Erde-Geometrie
 
-`js/models/lagrange-model.js` enthält `calculateScene(date)`. Die Erdposition dreht sich wie bisher mit der vorhandenen Sonnenlänge: `f = (λ_Sonne / 360° + 0.5) mod 1`. Auf einem Kreis mit Radius 128 Zeicheneinheiten werden Erde und die beiden um ±60° versetzten Punkte L4/L5 platziert. Sonne, Erde und L4 beziehungsweise L5 bilden damit gleichseitige Dreiecke. L3 liegt der Erde gegenüber.
+`js/models/lagrange-model.js` enthält `calculateScene(date)`. Die Draufsicht vom ekliptischen Nordpol zeigt die Erdbahn gegen den Uhrzeigersinn. Der SVG-Helfer zählt im Uhrzeigersinn, deshalb lautet der Anteil für die Erdposition `f = (1.5 − λ_Sonne / 360°) mod 1`. Auf einem Kreis mit Radius 128 Zeicheneinheiten liegt L4 in Umlaufrichtung 60° vor der Erde und L5 60° dahinter. Sonne, Erde und L4 beziehungsweise L5 bilden damit gleichseitige Dreiecke. L3 liegt der Erde gegenüber.
 
-L1 und L2 liegen auf der Sonne-Erde-Richtung jeweils 18 Zeicheneinheiten vor und hinter der Erde. Dieser Abstand ist zum Erkennen vergrößert; er ist keine aus den Massen errechnete Position. `js/cards/lagrange.js` ergänzt die bisherigen Marker, JWST-Skizze und Erläuterungen. Es handelt sich weiterhin um eine didaktische Geometrie, nicht um eine integrierte Dreikörperbahn.
+L1 und L2 liegen auf der Sonne-Erde-Linie jeweils 18 Zeicheneinheiten zur Sonne hin und von ihr weg. Der Abstand ist für die Lesbarkeit vergrößert. `js/cards/lagrange.js` zeichnet den Umlaufpfeil, den 60°-Bogen zwischen Erde und L4 am Sonnenmittelpunkt und die Marker für JWST und die beiden Erd-Trojaner.
+
+Die Marker für (706765) Ushas (2010 TK₇) und 2020 XL₅ sind schematisch am L4-Punkt verankert. Ihr Abstand dient der Lesbarkeit. Die tatsächlichen Asteroiden bewegen sich auf eigenen Sonnenumlaufbahnen und pendeln relativ zur Erde um L4. [Studie zu 2010 TK₇](https://www.nature.com/articles/nature10233) · [Studie zu 2020 XL₅](https://www.nature.com/articles/s41467-022-27988-4) · [IAU-Namensbulletin, S. 11](https://wgsbn-iau.org/files/Bulletins/V006/WGSBNBull_V006_019.pdf#page=11)
 
 ### Analemma: Jahresabtastung vorhandener Sonnenformeln
 
