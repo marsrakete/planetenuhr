@@ -121,15 +121,20 @@ window.PLANETENUHR_CARD_HELP = {
       analemma: {
         intro: [
           "This card shows the analemma: the figure the Sun traces when viewed at the same civil clock time through the year.",
-          "Here the horizontal direction follows the clock-versus-solar-noon offset, while the vertical direction shows noon altitude for the selected place."
+          "The horizontal axis shows the offset from true solar noon and the vertical axis shows the Sun’s altitude at 12:00 on the model clock."
         ],
+        diagramTitle: "The selected day and location",
         formulas: [
-          { expr: "EoT = 9.87 sin(2B) - 7.53 cos(B) - 1.5 sin(B)", note: "Compact approximation of the equation of time in minutes." },
-          { expr: "&delta; &asymp; 23.44&deg; \\cdot sin( 2&pi;(DOY - 80) / daysInYear )", note: "Approximate solar declination through the year." }
+          { expr: "\\delta \\approx 23.44° \\cdot sin(2\\pi(n-80)/N)", note: "Declination δ is in degrees. n is the day number starting at 1 and N the number of days in the year." },
+          { expr: "B = 2\\pi(n-81)/364", note: "B converts the calendar day to an angle in radians for the equation of time." },
+          { expr: "\\begin{gathered}E \\approx 9.87 sin(2B) \\\\ - 7.53 cos(B) - 1.5 sin(B)\\end{gathered}", note: "E is the equation of time in minutes. It combines the effects of axial tilt and changing orbital speed. A positive E means the sundial is ahead." },
+          { expr: "\\Delta t = E + 4 \\cdot (\\lambda - \\lambda_0)", note: "λ is longitude in degrees, positive eastward. λ₀ is the nearest multiple of 15°. Earth turns about 15° per hour, so 1° equals four time minutes. A positive Δt places solar noon Δt minutes before model 12:00." },
+          { expr: "H = \\Delta t / 4", note: "H is the Sun’s hour angle in degrees at model 12:00. At true solar noon it is zero." },
+          { expr: "\\begin{gathered}h = \\arcsin(sin \\phi \\cdot sin \\delta \\\\ + cos \\phi \\cdot cos \\delta \\cdot cos H)\\end{gathered}", note: "φ is latitude, δ is declination and H is hour angle. The result h is the geometric altitude above the horizon. At solar noon it is 90° minus the absolute difference between φ and δ." }
         ],
         details: [
           "The highlighted red point marks the selected date within the chosen year.",
-          "Because the dashboard keeps one page-wide time setting, this card approximates local civil noon from longitude rather than switching the whole app into the city's legal time zone."
+          "The displayed model times omit legal time-zone boundaries and daylight saving time."
         ],
         links: [
           { label: "USNO: The Equation of Time", url: "https://aa.usno.navy.mil/faq/eqtime" },
@@ -690,15 +695,20 @@ window.PLANETENUHR_CARD_HELP = {
       analemma: {
         intro: [
           "Diese Kachel zeigt das Analemma: die Figur, die die Sonne im Jahreslauf zur gleichen zivilen Uhrzeit zeichnet.",
-          "Hier folgt die horizontale Richtung der Abweichung zwischen Uhrzeit und Sonnenmittag, die vertikale Richtung zeigt die Mittagshöhe für den gewählten Ort."
+          "Waagerecht steht der Zeitversatz zum wahren Sonnenmittag. Senkrecht steht die Sonnenhöhe um 12:00 Uhr der Modelluhr."
         ],
+        diagramTitle: "Gewählter Tag und Ort",
         formulas: [
-          { expr: "EoT = 9.87 sin(2B) - 7.53 cos(B) - 1.5 sin(B)", note: "Kompakte Näherung der Gleichung der Zeit in Minuten." },
-          { expr: "&delta; &asymp; 23.44&deg; \\cdot sin( 2&pi;(DOY - 80) / daysInYear )", note: "Genäherte Solardeklination im Jahreslauf." }
+          { expr: "\\delta \\approx 23.44° \\cdot sin(2\\pi(n-80)/N)", note: "Die Deklination δ wird in Grad angegeben. n ist die Tagesnummer ab 1 und N die Zahl der Tage im Jahr." },
+          { expr: "B = 2\\pi(n-81)/364", note: "B übersetzt den Kalendertag in einen Winkel im Bogenmaß für die Zeitgleichung." },
+          { expr: "\\begin{gathered}E \\approx 9.87 sin(2B) \\\\ - 7.53 cos(B) - 1.5 sin(B)\\end{gathered}", note: "E ist die Zeitgleichung in Minuten. Sie erfasst die Wirkung von Achsneigung und wechselnder Bahngeschwindigkeit der Erde. Bei positivem E geht die Sonnenuhr vor." },
+          { expr: "\\Delta t = E + 4 \\cdot (\\lambda - \\lambda_0)", note: "λ ist die geografische Länge in Grad, mit Osten positiv. λ₀ ist das nächste Vielfache von 15°. Die Erde dreht sich ungefähr 15° pro Stunde, also entspricht 1° vier Zeitminuten. Positives Δt bedeutet, dass der Sonnenmittag um Δt Minuten vor 12:00 Uhr der Modelluhr liegt." },
+          { expr: "H = \\Delta t / 4", note: "H ist der Stundenwinkel der Sonne in Grad um 12:00 Uhr der Modelluhr. Beim wahren Sonnenmittag ist H gleich null." },
+          { expr: "\\begin{gathered}h = \\arcsin(sin \\phi \\cdot sin \\delta \\\\ + cos \\phi \\cdot cos \\delta \\cdot cos H)\\end{gathered}", note: "φ ist die geografische Breite, δ die Deklination und H der Stundenwinkel. Das Ergebnis h ist die geometrische Höhe über dem Horizont. Am Sonnenmittag gilt 90° minus der Betrag von φ − δ." }
         ],
         details: [
           "Der rote Punkt markiert das gewählte Datum innerhalb des ausgewählten Jahres.",
-          "Weil die Dashboard-Zeit global bleibt, nähert diese Kachel den lokalen zivilen Mittag aus der geografischen Länge an, statt die ganze App in die gesetzliche Zeitzone der Stadt umzuschalten."
+          "Die Modellzeiten berücksichtigen weder gesetzliche Zeitzonengrenzen noch Sommerzeit."
         ],
         links: [
           { label: "USNO: The Equation of Time", url: "https://aa.usno.navy.mil/faq/eqtime" },
@@ -1256,15 +1266,20 @@ window.PLANETENUHR_CARD_HELP = {
       analemma: {
         intro: [
           "Cette carte montre l’analemme: la figure décrite par le Soleil lorsqu’on l’observe à la même heure civile tout au long de l’année.",
-          "Ici, l’horizontale représente l’écart entre l’heure civile et le midi solaire, tandis que la verticale montre la hauteur du Soleil à midi pour le lieu choisi."
+          "L’axe horizontal montre l’écart avec le midi solaire vrai. L’axe vertical montre la hauteur du Soleil à 12 h selon l’horloge du modèle."
         ],
+        diagramTitle: "Jour et lieu sélectionnés",
         formulas: [
-          { expr: "EoT = 9.87 sin(2B) - 7.53 cos(B) - 1.5 sin(B)", note: "Approximation compacte de l’équation du temps en minutes." },
-          { expr: "&delta; &asymp; 23.44&deg; \\cdot sin( 2&pi;(DOY - 80) / daysInYear )", note: "Approximation de la déclinaison solaire au cours de l’année." }
+          { expr: "\\delta \\approx 23.44° \\cdot sin(2\\pi(n-80)/N)", note: "La déclinaison δ est en degrés. n est le rang du jour à partir de 1 et N le nombre de jours de l’année." },
+          { expr: "B = 2\\pi(n-81)/364", note: "B convertit le jour du calendrier en un angle en radians pour l’équation du temps." },
+          { expr: "\\begin{gathered}E \\approx 9.87 sin(2B) \\\\ - 7.53 cos(B) - 1.5 sin(B)\\end{gathered}", note: "E est l’équation du temps en minutes. Elle combine l’inclinaison de l’axe et la vitesse orbitale variable. Si E est positif, le cadran solaire est en avance." },
+          { expr: "\\Delta t = E + 4 \\cdot (\\lambda - \\lambda_0)", note: "λ est la longitude en degrés, positive vers l’est. λ₀ est le multiple de 15° le plus proche. La Terre tourne d’environ 15° par heure, donc 1° vaut quatre minutes. Si Δt est positif, le midi solaire précède 12 h de Δt minutes." },
+          { expr: "H = \\Delta t / 4", note: "H est l’angle horaire du Soleil en degrés à 12 h selon le modèle. Au midi solaire vrai, il est nul." },
+          { expr: "\\begin{gathered}h = \\arcsin(sin \\phi \\cdot sin \\delta \\\\ + cos \\phi \\cdot cos \\delta \\cdot cos H)\\end{gathered}", note: "φ est la latitude, δ la déclinaison et H l’angle horaire. Le résultat h est la hauteur géométrique au-dessus de l’horizon. Au midi solaire, elle vaut 90° moins la valeur absolue de φ − δ." }
         ],
         details: [
           "Le point rouge marque la date sélectionnée dans l’année affichée.",
-          "Comme le tableau de bord garde un réglage horaire global, cette carte approche le midi civil local à partir de la longitude au lieu de basculer toute l’application dans le fuseau légal de la ville."
+          "Les heures du modèle ignorent les limites légales des fuseaux et l’heure d’été."
         ],
         links: [
           { label: "USNO: The Equation of Time", url: "https://aa.usno.navy.mil/faq/eqtime" },

@@ -21,6 +21,39 @@ const lagrange = realm.window.PLANETENUHR_LAGRANGE_MODEL.create({sunLongitude:so
 const analemma = realm.window.PLANETENUHR_ANALEMMA_MODEL.create({solarVisibility:solar,daysInYear:solar.daysInYear,dayOfYearLocal:solar.dayOfYearLocal});
 const reference = JSON.parse(fs.readFileSync(path.join(__dirname,'baselines/solar-geometry-models.json'),'utf8'));
 
+test('analemma help places true and mean noon on the same clock and separates the meridian angles', () => {
+  const date = new Date(2026,11,3,12);
+  const location = {latitude:52.52,longitude:13.405};
+  const scene = analemma.explain(date,location);
+  assert.equal(scene.clock,720);
+  assert.equal(scene.longitude,4 * (location.longitude - 15));
+  assert.ok(Math.abs(scene.mean - scene.solar - scene.equation) < 1e-10);
+  assert.ok(Math.abs(scene.clock - scene.solar - scene.offset) < 1e-10);
+  assert.ok(Math.abs(scene.sunAngle - scene.equatorAngle - scene.declination) < 1e-10);
+  assert.ok(scene.solar < scene.clock && scene.clock < scene.mean);
+  assert.equal(scene.altitudeDegrees,analemma.sampleYear(date,location).selectedSample.altitudeDegrees);
+  const polar = analemma.explain(date,{latitude:89,longitude:15});
+  assert.ok(polar.sunAngle < 0 && polar.meridianAltitude < 0);
+  const south = analemma.explain(date,{latitude:-34,longitude:151});
+  assert.ok(south.sunAngle > 90 && south.meridianAltitude > 0);
+});
+
+test('analemma shadow follows the noon altitude and handles the horizon and zenith', () => {
+  const date = new Date(2026, 11, 3, 12);
+  const location = {latitude:52.52,longitude:13.405};
+  for (const [altitude, expected] of [[45, 1], [90, 0], [0, null], [-5, null]]) {
+    const model = realm.window.PLANETENUHR_ANALEMMA_MODEL.create({
+      solarVisibility:{...solar,approximateNoonAltitudeDegrees:() => altitude}
+    });
+    const scene = model.explain(date,location);
+    if (expected === 1) {
+      assert.ok(Math.abs(scene.shadowLength - expected) < 1e-10);
+    } else {
+      assert.equal(scene.shadowLength,expected);
+    }
+  }
+});
+
 test('five Lagrange scenes mirror the original geometry for the northern view and preserve the date input', () => {
   for (const item of reference.scenes) {
     const date = new Date(item.iso);

@@ -1,7 +1,7 @@
 window.PLANETENUHR_HELP = (() => {
   'use strict';
   /** Creates the localized help owner; initialization wires document handlers once.
-   * @param {object} options Document, window, curated content, language, template and card URL adapters.
+   * @param {object} options Document, window, curated content, language, template, diagram and card URL adapters.
    * @returns {object} Help rendering, formula rendering and initialization operations.
    */
   function create(options){
@@ -270,6 +270,8 @@ window.PLANETENUHR_HELP = (() => {
             closeAllCardHelp(null);
           } else {
             closeAllCardHelp(wrap);
+            const diagram = popup.querySelector('[data-help-diagram]');
+            if (diagram) options.renderDiagram?.(key, diagram);
           }
           wrap.classList.toggle('open', !open);
           button.setAttribute('aria-expanded', String(!open));
@@ -318,6 +320,12 @@ window.PLANETENUHR_HELP = (() => {
           paragraph.innerHTML = text;
           node.appendChild(paragraph);
         });
+      }
+      if (entry.diagramTitle) {
+        const node = section(entry.diagramTitle);
+        const diagram = document.createElement('div');
+        diagram.dataset.helpDiagram = cardKey;
+        node.appendChild(diagram);
       }
       for (const {title,src,width,height,alt,caption,source,license} of entry.figures || []) {
         const node = section(title);

@@ -1031,6 +1031,68 @@
       stroke:#dbeafe;
       stroke-width:1.2;
     }
+    .analemma-metric small{
+      display:block;
+      margin-top:2px;
+      color:var(--muted);
+      line-height:var(--line-note);
+    }
+    .analemma-help-diagram figure{
+      margin:12px 0 0;
+    }
+    .analemma-card .card-help-formulas{
+      grid-template-columns:minmax(0,1fr);
+    }
+    .analemma-help-diagram figcaption{
+      font-weight:600;
+    }
+    .analemma-help-diagram [data-analemma-readout="shadowStatus"]:empty{
+      display:none;
+    }
+    .analemma-help-diagram svg{
+      display:block;
+      width:100%;
+      height:auto;
+      color:inherit;
+    }
+    .analemma-help-diagram svg text{
+      font-size:15px;
+      fill:currentColor;
+    }
+    .analemma-help-diagram svg :is(path,line){
+      fill:none;
+      stroke:var(--analemma-mark, #64748b);
+      vector-effect:non-scaling-stroke;
+      stroke-linecap:round;
+    }
+    .analemma-help-equator{ --analemma-mark:#475569; }
+    .analemma-help-sun{ --analemma-mark:#a34f00; }
+    .analemma-help-declination{ --analemma-mark:#7737a8; }
+    .analemma-help-altitude{ --analemma-mark:#1d4ed8; }
+    .analemma-help-diagram svg path[data-analemma-arc]{ stroke-width:2; }
+    .analemma-help-diagram svg .analemma-help-equator{ stroke-dasharray:4 3; }
+    .analemma-help-sun-dot{ fill:#a34f00; }
+    .analemma-help-clock-dot{ fill:#475569; }
+    .analemma-help-diagram dl{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) max-content;
+      gap:4px 10px;
+      margin:0;
+      font-size:var(--font-note);
+    }
+    .analemma-help-diagram dd{
+      margin:0;
+      text-align:right;
+      font-variant-numeric:tabular-nums;
+    }
+    .analemma-help-key::before{
+      content:"";
+      display:inline-block;
+      width:.75em;
+      margin-right:.45em;
+      vertical-align:middle;
+      border-top:2px solid var(--analemma-mark);
+    }
     .analemma-axis{
       stroke:#cbd5e1;
       stroke-width:1.1;

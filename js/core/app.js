@@ -85,7 +85,10 @@ async function initializeDashboard(){
     });
     const helpController = window.PLANETENUHR_HELP.create({
       document, window, config:window.PLANETENUHR_CARD_HELP || {},
-      getLanguage:() => lang, cloneTemplate, getCardUrl:cardNavigation.dailyHighlightCardUrl
+      getLanguage:() => lang, cloneTemplate, getCardUrl:cardNavigation.dailyHighlightCardUrl,
+      renderDiagram:(key, host) => {
+        if (key === 'analemma') analemmaController.renderHelpDiagram(host, dashboardContext.snapshot());
+      }
     });
     const dashboardLayout = window.PLANETENUHR_LAYOUT.create({
       document, window, refresh:refreshDateDrivenTiles,

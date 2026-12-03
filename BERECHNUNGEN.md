@@ -886,7 +886,9 @@ Mit geografischer Breite φ und dem Stundenwinkel `H = Δt / 4` in Grad berechne
 
 `h = asin(sin φ · sin δ + cos φ · cos δ · cos H)`
 
-Die Winkelfunktionen verwenden im Code Bogenmaß; die Ausgabe erfolgt in Grad. Die Auslagerung verändert weder diese Formeln noch ihre bisherigen Näherungen.
+Die Winkelfunktionen verwenden im Code Bogenmaß, die Ausgabe erfolgt in Grad. Im ?-Popup zeigt der Meridianschnitt den wahren Sonnenmittag mit `H = 0` und `h = 90° − |φ − δ|`. Die Kachel zeigt die Höhe um 12:00 der Modelluhr. Auf der Zeitleiste stehen die wahre Mittagzeit bei `12:00 − Δt` und die mittlere Mittagzeit bei `12:00 − 4 · (λ − λ₀)`. Beide Angaben beziehen sich auf dieselbe vereinfachte Modelluhr.
+
+Das Schattendreieck verwendet die Höhe `h` um 12:00 der Modelluhr. Für einen senkrechten Stab von 1 m auf ebenem Boden gilt `Schattenlänge = 1 m / tan(h)`. Im Zenit beträgt die Schattenlänge 0 m. Am oder unter dem Horizont gibt das Modell keine Schattenlänge an. Bei sehr flachem Licht zeigt die Grafik nur den Anfang des Schattens und nennt die volle berechnete Länge.
 
 ### Exoplaneten: Kepler-Näherung und eigene Systemmaßstäbe
 
