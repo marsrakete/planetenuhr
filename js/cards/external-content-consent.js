@@ -11,7 +11,7 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
 
     /** Wires one card's inline notice and header settings button.
      * @param {string} key Card and preference key. @param {object} provider Notice and load operations.
-     * @returns {{restore: Function, refresh: Function}} Operations for one consent control.
+     * @returns {{restore:Function, refresh:Function, checkExpiry:Function}} Operations for one consent control.
      */
     function bindCard(key, provider){
       const card = options.document.querySelector('[data-help-key="' + key + '"]');
@@ -20,6 +20,7 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
       const fragment = options.cloneTemplate('externalContentConsentTemplate');
       const panel = fragment.firstElementChild;
       const checkbox = panel.querySelector('input');
+      const decline = panel.querySelector('.external-content-decline');
       const notice = panel.querySelector('.external-content-notice');
       const choiceNote = panel.querySelector('.external-content-choice-note');
       const privacy = panel.querySelector('a');
@@ -27,6 +28,8 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
       const t = options.getTranslations();
       let active;
       let pending;
+      let expiresAt;
+      let expiryTimer;
       let saving = false;
       let readId = 0;
 
@@ -39,6 +42,7 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
       privacy.textContent = t['external_privacy_' + key];
       checkbox.setAttribute('aria-describedby', notice.id + ' ' + choiceNote.id);
       panel.querySelector('.external-content-label').textContent = t['external_allow_' + key];
+      decline.textContent = t.external_consent_decline;
       content.before(fragment);
       button.setAttribute('aria-controls', panel.id);
       button.setAttribute('aria-label', t['external_settings_' + key]);
@@ -59,6 +63,7 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
        * No parameters. @returns {void}
        */
       function refresh(){
+        checkExpiry();
         if (!active || pending) return;
         const request = active;
         pending = provider.load(request.signal).finally(() => {
@@ -66,26 +71,51 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
         });
       }
 
-      /** Applies a restored or changed choice and stops any revoked load.
-       * @param {boolean} allowed Whether this card may make external requests. @returns {void}
+      /** Stops an expired grant, including when a background tab resumes.
+       * No parameters. @returns {void}
        */
-      function apply(allowed){
+      function checkExpiry(){
+        if (active && expiresAt <= Date.now()) apply({status:'expired'});
+      }
+
+      /** Schedules rechecking without exceeding the browser's maximum timer delay.
+       * No parameters. @returns {void}
+       */
+      function scheduleExpiry(){
+        checkExpiry();
+        if (active) {
+          const delay = Math.min(expiresAt - Date.now(), 2147483647);
+          expiryTimer = options.window.setTimeout(scheduleExpiry, delay);
+        }
+      }
+
+      /** Applies a choice and stops live content whenever the grant is no longer valid.
+       * @param {{status:string,expiresAt?:number}} choice Effective preference. @returns {void}
+       */
+      function apply(choice){
+        const allowed = choice.status === 'granted' && choice.expiresAt > Date.now();
+        const denied = choice.status === 'denied';
+        const starting = allowed && !active;
+        options.window.clearTimeout(expiryTimer);
         checkbox.checked = allowed;
+        decline.hidden = allowed || denied;
         content.hidden = !allowed;
         if (allowed) {
-          if (!active) {
-            active = new options.window.AbortController();
-            if (panel.contains(options.document.activeElement)) button.focus({preventScroll:true});
-            setOpen(false);
-            refresh();
-          }
+          expiresAt = choice.expiresAt;
+          if (starting) active = new options.window.AbortController();
         } else if (active) {
           active.abort();
           active = null;
           pending = null;
           provider.clear();
-          setOpen(true);
         }
+        if ((allowed || denied) && panel.contains(options.document.activeElement)) button.focus({preventScroll:true});
+        setOpen(!allowed && !denied);
+        if (choice.status === 'expired' || (choice.status === 'granted' && !allowed)) {
+          feedback.textContent = t.external_consent_expired;
+        }
+        if (allowed) scheduleExpiry();
+        if (starting) refresh();
       }
 
       /** Restores the stored choice on startup or after another tab saves it.
@@ -95,45 +125,52 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
         if (saving) return;
         const currentRead = ++readId;
         try {
-          const allowed = await options.preferences.read(key, provider.version);
+          const choice = await options.preferences.readChoice(key, provider.version);
           if (currentRead === readId) {
             feedback.textContent = '';
-            apply(allowed);
+            apply(choice);
           }
         } catch {
           if (currentRead === readId) {
-            apply(false);
+            apply({status:'unset'});
             feedback.textContent = t.external_consent_read_error;
           }
         } finally {
-          if (currentRead === readId) checkbox.disabled = false;
+          if (currentRead === readId) {
+            checkbox.disabled = false;
+            decline.disabled = false;
+          }
         }
       }
 
-      /** Persists the checkbox choice, stopping live content immediately on revocation.
-       * No parameters. @returns {Promise<void>}
+      /** Persists an explicit choice, stopping live content immediately on revocation.
+       * @param {boolean} allowed Whether the visitor grants access. @returns {Promise<void>}
        */
-      async function save(){
-        const allowed = checkbox.checked;
+      async function save(allowed){
         const returnFocus = panel.contains(options.document.activeElement);
         readId++;
         saving = true;
         let committed = false;
         checkbox.disabled = true;
+        decline.disabled = true;
         feedback.textContent = '';
-        if (!allowed) apply(false);
+        if (!allowed) {
+          if (returnFocus) button.focus({preventScroll:true});
+          apply({status:'denied'});
+        }
         try {
-          await options.preferences.write(key, provider.version, allowed);
+          const choice = await options.preferences.write(key, provider.version, allowed);
           committed = true;
-          apply(allowed);
-          if (allowed && returnFocus) button.focus({preventScroll:true});
+          apply(choice);
+          if (returnFocus && panel.hidden) button.focus({preventScroll:true});
           if (channel) channel.postMessage(key);
         } catch {
-          apply(false);
+          apply({status:'unset'});
           feedback.textContent = t.external_consent_write_error;
         } finally {
           saving = false;
           checkbox.disabled = false;
+          decline.disabled = false;
         }
         if (committed && channel) restore();
       }
@@ -147,10 +184,21 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
         if (open) checkbox.focus();
       }
 
-      checkbox.addEventListener('change', save);
+      /** Saves the checkbox state after a grant or revocation. @returns {void} */
+      function saveCheckbox(){
+        save(checkbox.checked);
+      }
+
+      /** Records a refusal without a previous grant. @returns {void} */
+      function saveDecline(){
+        save(false);
+      }
+
+      checkbox.addEventListener('change', saveCheckbox);
+      decline.addEventListener('click', saveDecline);
       button.addEventListener('click', toggleSettings);
       setOpen(true);
-      return {restore,refresh};
+      return {restore,refresh,checkExpiry};
     }
 
     /** Initializes the consent controls, restores each choice and listens for changes from other tabs.
@@ -171,6 +219,13 @@ window.PLANETENUHR_EXTERNAL_CONTENT_CONSENT = (() => {
         controls.set(key, control);
         control.restore();
       }
+      options.document.addEventListener('visibilitychange', checkExpiry);
+      options.window.addEventListener('pageshow', checkExpiry);
+    }
+
+    /** Checks deadlines after returning to an open page. @returns {void} */
+    function checkExpiry(){
+      controls.forEach(control => control.checkExpiry());
     }
 
     /** Refreshes only cards with an active grant.

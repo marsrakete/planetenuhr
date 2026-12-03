@@ -1051,7 +1051,7 @@ async function checkMobileCardLinks(browser, origin){
   }
 }
 
-/** Checks that both live integrations remain idle until independently enabled and stay off after revocation.
+/** Checks that both live integrations require an active grant and respect expiry, refusal and revocation.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} origin Synthetic local origin. @returns {Promise<void>}
  */
@@ -1061,6 +1061,7 @@ async function checkExternalContentConsent(browser, origin){
   const requests = [];
   page.on('pageerror', error => errors.push(error.message));
   try {
+    await page.clock.install({time:new Date('2025-11-24T12:00:00Z')});
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (url.origin === origin) return serveDashboard(route, origin);
@@ -1086,21 +1087,28 @@ async function checkExternalContentConsent(browser, origin){
     await page.goto(origin + '/?topic=all&lang=de', {waitUntil:'networkidle'});
     const aurora = page.locator('[data-help-key="aurora"]');
     const bluesky = page.locator('#bskyCard');
-    const auroraCheck = aurora.getByRole('checkbox');
-    const blueskyCheck = bluesky.getByRole('checkbox');
+    const auroraCheck = aurora.locator('input[type="checkbox"]');
+    const blueskyCheck = bluesky.locator('input[type="checkbox"]');
+    const auroraSettings = aurora.getByRole('button', {name:'Einstellungen für Polarlicht-Daten'});
+    const blueskySettings = bluesky.getByRole('button', {name:'Einstellungen für Bluesky-Feeds'});
     await auroraCheck.waitFor();
     await blueskyCheck.waitFor();
     assert.equal(await auroraCheck.isChecked(), false);
     assert.equal(await blueskyCheck.isChecked(), false);
     assert.deepEqual(requests, [], 'Initial load makes no third-party requests');
 
+    await bluesky.getByRole('button', {name:'Ohne Live-Daten fortfahren'}).click();
+    await page.waitForFunction(async () => {
+      const preferences = window.PLANETENUHR_EXTERNAL_CONTENT_PREFERENCES.create(window);
+      return (await preferences.readChoice('bsky_feed',2)).status === 'denied';
+    });
     await auroraCheck.check();
     await aurora.locator('[id="auroraMeta"]').filter({hasText:'5.0'}).waitFor();
     assert.deepEqual(requests, ['services.swpc.noaa.gov'], 'Aurora consent only loads NOAA');
 
     await page.reload({waitUntil:'networkidle'});
     await aurora.locator('[id="auroraMeta"]').filter({hasText:'5.0'}).waitFor();
-    assert.equal(await blueskyCheck.isChecked(), false);
+    assert.equal(await blueskySettings.getAttribute('aria-expanded'), 'false', 'Stored refusal suppresses the prompt');
     assert.ok(requests.every(host => host === 'services.swpc.noaa.gov'));
     const store = await page.evaluate(async () => {
       const preferences = window.PLANETENUHR_EXTERNAL_CONTENT_PREFERENCES.create(window);
@@ -1109,26 +1117,51 @@ async function checkExternalContentConsent(browser, origin){
     });
     assert.deepEqual(store, [true,false,false], 'IndexedDB grants only the saved provider and notice version');
 
+    await activateMobileControl(browser, blueskySettings);
     await blueskyCheck.check();
     const image = bluesky.getByAltText('Fixture image').first();
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('#bskyPost .bsky-image')?.naturalWidth > 0);
     assert.ok(requests.includes('public.api.bsky.app') && requests.includes('cdn.bsky.app'));
 
-    const blueskySettings = bluesky.getByRole('button', {name:'Einstellungen für Bluesky-Feeds'});
+    const deadline = await page.evaluate(async () => {
+      const preferences = window.PLANETENUHR_EXTERNAL_CONTENT_PREFERENCES.create(window);
+      return (await preferences.readChoice('aurora',1)).expiresAt;
+    });
+    await page.clock.setSystemTime(new Date(deadline - 60_000));
+    await page.reload({waitUntil:'networkidle'});
+    await aurora.locator('#auroraMeta').filter({hasText:'5.0'}).waitFor();
+    await bluesky.getByAltText('Fixture image').first().waitFor();
+    await page.clock.fastForward(120_000);
+    await aurora.getByRole('status').filter({hasText:'Einwilligung ist abgelaufen'}).waitFor();
+    await bluesky.getByRole('status').filter({hasText:'Einwilligung ist abgelaufen'}).waitFor();
+    assert.equal(await bluesky.locator('#bskyPost img').count(), 0, 'Expiry clears previously shown images');
+    requests.length = 0;
+    await page.reload({waitUntil:'networkidle'});
+    await aurora.getByRole('status').filter({hasText:'Einwilligung ist abgelaufen'}).waitFor();
+    await bluesky.getByRole('status').filter({hasText:'Einwilligung ist abgelaufen'}).waitFor();
+    assert.deepEqual(requests, [], 'Expired grants do not initiate requests after reload');
+
+    await auroraCheck.check();
+    await aurora.locator('#auroraMeta').filter({hasText:'5.0'}).waitFor();
+    await blueskyCheck.check();
+    await bluesky.getByAltText('Fixture image').first().waitFor();
     await activateMobileControl(browser, blueskySettings);
     await blueskyCheck.uncheck();
-    await blueskyCheck.waitFor();
     assert.equal(await bluesky.locator('#bskyPost img').count(), 0);
-    const auroraSettings = aurora.getByRole('button', {name:'Einstellungen für Polarlicht-Daten'});
     await activateMobileControl(browser, auroraSettings);
     await auroraCheck.uncheck();
     await page.waitForFunction(async () => {
       const preferences = window.PLANETENUHR_EXTERNAL_CONTENT_PREFERENCES.create(window);
-      return !(await preferences.read('aurora',1)) && !(await preferences.read('bsky_feed',1));
+      return (await preferences.readChoice('aurora',1)).status === 'denied' &&
+        (await preferences.readChoice('bsky_feed',1)).status === 'denied';
     });
     requests.length = 0;
+    await page.clock.setSystemTime(new Date('2028-11-24T12:00:00Z'));
     await page.reload({waitUntil:'networkidle'});
+    await auroraSettings.waitFor();
+    assert.equal(await auroraSettings.getAttribute('aria-expanded'), 'false', 'An old revocation stays in force');
+    assert.equal(await blueskySettings.getAttribute('aria-expanded'), 'false');
     assert.equal(await auroraCheck.isChecked(), false);
     assert.equal(await blueskyCheck.isChecked(), false);
     assert.deepEqual(requests, [], 'Reload after revocation makes no third-party requests');

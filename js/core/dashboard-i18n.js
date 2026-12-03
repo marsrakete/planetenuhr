@@ -22,6 +22,9 @@ window.PLANETENUHR_DASHBOARD_I18N = (() => {
       const milkyWayCard = dependencies.getMilkyWayCard();
       const dashboardContext = dependencies.dashboardContext;
       document.documentElement.lang = lang;
+      document.getElementById('aboutPrivacyTitle').textContent = t.about_privacy_title;
+      document.getElementById('aboutPrivacyProviders').textContent = t.about_privacy_providers;
+      document.getElementById('aboutPrivacyChoices').textContent = t.about_privacy_choices;
       window.PLANETENUHR_APP_UPDATES.render();
       milkyWayCard.render(t);
       document.getElementById('titleSolarSystem').textContent = t.title_solar_system;

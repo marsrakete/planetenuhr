@@ -4457,6 +4457,16 @@ select {
   justify-self:start;
   color:#1d4ed8;
 }
+.external-content-decline {
+  justify-self:start;
+  min-height:44px;
+}
+.about-privacy {
+  text-align:left;
+}
+.about-privacy summary {
+  cursor:pointer;
+}
 .external-content-consent label {
   display:flex;
   align-items:center;
