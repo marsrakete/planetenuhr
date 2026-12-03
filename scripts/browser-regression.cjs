@@ -427,6 +427,14 @@ async function checkHorizonCalculation(browser, url){
     await page.goto(url + '/?topic=all&lang=de&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
     const overview = page.locator('#horizonOverviewTab');
     const panel = page.locator('#horizonCalculationPanel');
+    const selectionArtwork = page.locator('#horizonSelectionArtwork > svg.body-visual');
+    const markers = page.locator('#planetHorizonPlot .horizon-marker');
+    assert.deepEqual(await page.locator('#horizonPlanetList button').evaluateAll(buttons =>
+      buttons.map(button => button.querySelector('svg.body-visual')?.dataset.body)
+    ), ['mercury','venus','mars','jupiter','saturn','uranus','neptune']);
+    assert.equal(await selectionArtwork.getAttribute('data-body'),'jupiter');
+    assert.equal(await markers.locator('circle').count(),7);
+    assert.equal(await markers.locator('svg').count(),0);
     await overview.press('ArrowRight');
     assert.equal(await page.locator('#horizonCalculationTab').getAttribute('aria-selected'), 'true');
     assert.ok(await panel.isVisible());
@@ -451,6 +459,7 @@ async function checkHorizonCalculation(browser, url){
 
     await page.locator('[data-horizon-planet="mars"]').evaluate(button => button.click());
     assert.deepEqual(await bodies.locator('h3').allTextContents(), ['Mars', 'Sonne']);
+    assert.equal(await selectionArtwork.getAttribute('data-body'),'mars');
     const before = await bodies.last().locator('figcaption').textContent();
     await page.locator('#horizonTimeOffset').evaluate(slider => {
       slider.value = '8';
@@ -586,12 +595,12 @@ async function checkRetrogradeCalculation(browser, url){
   }
 }
 
-/** Checks that the four extreme-object entries appear in the existing knowledge rotation.
+/** Checks the extreme-object entries and Voyager artwork in the knowledge rotation.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} url Dashboard origin.
  * @returns {Promise<void>} Resolves when every entry renders with readable diagram labels and sources.
  */
-async function checkExtremeKnowledge(browser, url){
+async function checkKnowledgeDiagrams(browser, url){
   const page = await browser.newPage({viewport:{width:320,height:844},isMobile:true,hasTouch:true});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -606,9 +615,14 @@ async function checkExtremeKnowledge(browser, url){
         const labels = window.PLANETENUHR_TRANSLATIONS[document.documentElement.lang];
         const extremeIds = new Set(entries.filter(entry => entry.kind === 'extreme').map(entry => entry.id));
         const rendered = [];
+        let voyagerArtwork = [];
         const next = node.querySelector('#knowledgeNext');
         for (let index = 0; index < entries.length; index++) {
           const {knowledgeId} = node.dataset;
+          if (knowledgeId === 'voyager-heliopause') {
+            voyagerArtwork = [...node.querySelectorAll('.knowledge-drawing .spacecraft-artwork use')]
+              .map(symbol => symbol.getAttribute('href'));
+          }
           if (extremeIds.has(knowledgeId)) {
             const plot = node.querySelector('.knowledge-drawing');
             const bounds = plot.viewBox.baseVal;
@@ -626,10 +640,12 @@ async function checkExtremeKnowledge(browser, url){
           }
           next.click();
         }
-        return rendered;
+        return {rendered,voyagerArtwork};
       });
-      assert.deepEqual(shown.map(entry => entry.id).sort(), ['black-holes','gravitational-waves','neutron-stars-pulsars','supernovae']);
-      assert.ok(shown.every(entry => entry.category && entry.caption && entry.sources === 2 && entry.fits), language);
+      assert.deepEqual(shown.rendered.map(entry => entry.id).sort(), ['black-holes','gravitational-waves','neutron-stars-pulsars','supernovae']);
+      assert.ok(shown.rendered.every(entry => entry.category && entry.caption && entry.sources === 2 && entry.fits), language);
+      assert.equal(shown.voyagerArtwork.length,2,language);
+      assert.ok(shown.voyagerArtwork.every(href => href.startsWith('assets/images/spacecraft.svg?') && href.endsWith('#voyager')), language);
     }
     assert.deepEqual(errors, [], 'Browser initialization/runtime errors');
   } finally {
@@ -2701,8 +2717,8 @@ async function main(){
       console.log(engine + ': horizon calculation passed');
       await checkRetrogradeCalculation(browser, url);
       console.log(engine + ': retrograde calculation passed');
-      await checkExtremeKnowledge(browser, url);
-      console.log(engine + ': extreme sky knowledge entries passed');
+      await checkKnowledgeDiagrams(browser, url);
+      console.log(engine + ': sky knowledge diagrams passed');
       await checkMercuryObservingWindow(browser, url, {
         period:'Merkur am Abendhimmel', peak:'Merkur in größter östlicher Elongation',
         rangeLabel:'10.05.2027 – 03.06.2027', firstDate:'20270510', peakDate:'20270528',

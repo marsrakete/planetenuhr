@@ -3,6 +3,7 @@
  * Each entry provides a stable id, kind, de/en/fr texts and supporting sources.
  * ownWording marks app-authored wording; moon-quarters-fr summarizes a documented method.
  * Original references checked 2026-10-19. Extreme-object references checked 2026-11-17.
+ * Solar System and astronomy diagrams added on 2026-12-03 have their own sources.
  * Regional limitations belong to the visible localized notes.
  */
 window.PLANETENUHR_MNEMONICS = {
@@ -933,6 +934,126 @@ window.PLANETENUHR_MNEMONICS = {
         {"label": "LIGO Lab · What are Gravitational Waves?", "url": "https://www.ligo.caltech.edu/LA/page/what-are-gw"},
         {"label": "LIGO Scientific Collaboration · FAQ", "url": "https://ligo.org/faq/"}
       ]
+    },
+    {
+      "id": "asteroid-belt",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Viel Platz zwischen Mars und Jupiter","explanation":"Die meisten bekannten Asteroiden kreisen im Hauptgürtel zwischen Mars und Jupiter. Die Brocken sind über eine riesige Region verteilt. In einer Übersicht müssen die Punkte stark vergrößert werden, damit man sie überhaupt sieht."},
+        "en": {"title":"Room between Mars and Jupiter","explanation":"Most known asteroids orbit in the main belt between Mars and Jupiter. The rocks are spread across a vast region. On a diagram, their dots have to be greatly enlarged to be visible."},
+        "fr": {"title":"Beaucoup d’espace entre Mars et Jupiter","explanation":"La plupart des astéroïdes connus orbitent dans la ceinture principale, entre Mars et Jupiter. Ces corps sont dispersés dans une vaste région. Sur un schéma, leurs points sont fortement agrandis pour rester visibles."}
+      },
+      "sources": [{"label":"NASA · Asteroid Facts","url":"https://science.nasa.gov/solar-system/asteroids/facts/"}]
+    },
+    {
+      "id": "kirkwood-gaps",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Jupiter hinterlässt Lücken","explanation":"Bei der 3:1-Resonanz dauert ein Jupiterumlauf so lange wie drei Umläufe eines Asteroiden. Jupiters Anziehung wirkt dabei wiederholt in derselben Phase und kann die Asteroidenbahn verändern. In der Verteilung der Bahngrößen entsteht eine Kirkwood-Lücke."},
+        "en": {"title":"Jupiter leaves gaps","explanation":"At the 3:1 resonance, Jupiter takes as long to orbit once as an asteroid takes to orbit three times. Jupiter’s gravity tugs repeatedly at the same orbital phase and can change the asteroid’s orbit. This leaves a Kirkwood gap in the distribution of orbit sizes."},
+        "fr": {"title":"Jupiter creuse des lacunes","explanation":"À la résonance 3:1, Jupiter fait un tour pendant qu’un astéroïde en fait trois. Son attraction agit de façon répétée à la même phase et peut modifier l’orbite de l’astéroïde. Une lacune de Kirkwood apparaît dans la distribution des tailles d’orbite."}
+      },
+      "sources": [{"label":"NASA/JPL · Asteroid Main-Belt Distribution","url":"https://ssd.jpl.nasa.gov/diagrams/mb_hist.html"}]
+    },
+    {
+      "id": "heliopause-boundary",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Wo der Sonnenwind an seine Grenze stößt","explanation":"Der Sonnenwind, ein Strom geladener Teilchen, formt um die Sonne die Heliosphäre. Die Heliopause trennt das Plasma des Sonnenwinds vom Plasma im interstellaren Raum."},
+        "en": {"title":"Where the solar wind reaches its boundary","explanation":"The solar wind, a stream of charged particles, forms the heliosphere around the Sun. The heliopause separates solar-wind plasma from plasma in interstellar space."},
+        "fr": {"title":"Où le vent solaire atteint sa limite","explanation":"Le vent solaire, un flux de particules chargées, forme l’héliosphère autour du Soleil. L’héliopause sépare le plasma du vent solaire de celui de l’espace interstellaire."}
+      },
+      "sources": [{"label":"NASA · Components of the Heliosphere","url":"https://science.nasa.gov/learn/heat/resource/components-of-the-heliosphere/"}]
+    },
+    {
+      "id": "voyager-heliopause",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Zwei Voyager, zwei Grenzübertritte","explanation":"Voyager 1 überquerte die Heliopause 2012 in rund 122 astronomischen Einheiten Entfernung von der Sonne. Voyager 2 folgte 2018 in einer anderen Richtung bei rund 119 astronomischen Einheiten. Eine astronomische Einheit (AE) entspricht etwa dem mittleren Abstand Erde–Sonne."},
+        "en": {"title":"Two Voyagers, two crossings","explanation":"Voyager 1 crossed the heliopause in 2012 about 122 astronomical units from the Sun. Voyager 2 crossed in another direction in 2018 at about 119 astronomical units. One astronomical unit (AU) is approximately the average Earth–Sun distance."},
+        "fr": {"title":"Deux Voyager, deux franchissements","explanation":"Voyager 1 a franchi l’héliopause en 2012, à environ 122 unités astronomiques du Soleil. Voyager 2 l’a traversée dans une autre direction en 2018, à environ 119 unités astronomiques. Une unité astronomique (UA) correspond à peu près à la distance moyenne Terre–Soleil."}
+      },
+      "sources": [{"label":"Nature Astronomy · Voyager heliopause measurements","url":"https://www.nature.com/articles/s41550-019-0920-y"}]
+    },
+    {
+      "id": "solar-filament",
+      "kind": "star",
+      "texts": {
+        "de": {"title":"Ein Plasmabogen, zwei Ansichten","explanation":"Über der Sonnenoberfläche hält ein Magnetfeld dichtes, vergleichsweise kühles Plasma. Am Sonnenrand sehen wir die Struktur als Protuberanz vor dem Weltraum. Vor der hellen Sonnenscheibe kann dieselbe Struktur als dunkles Filament erscheinen."},
+        "en": {"title":"One plasma arch, two views","explanation":"A magnetic field holds dense, relatively cool plasma above the Sun’s surface. At the limb, we see it as a prominence against space. Against the bright solar disk, the same structure can appear as a dark filament."},
+        "fr": {"title":"Un arc de plasma, deux points de vue","explanation":"Un champ magnétique maintient un plasma dense et relativement froid au-dessus de la surface solaire. Au bord du Soleil, on voit une protubérance sur le fond du ciel. Devant le disque brillant, la même structure peut apparaître comme un filament sombre."}
+      },
+      "sources": [{"label":"ESA · A solar prominence hovers over the Sun","url":"https://www.esa.int/media/a-solar-prominence-hovers-over-the-sun"}]
+    },
+    {
+      "id": "eruptive-prominence",
+      "kind": "star",
+      "texts": {
+        "de": {"title":"Wenn ein Plasmabogen ausbricht","explanation":"Das Magnetfeld der Sonne kann eine Protuberanz wochenlang oder sogar monatelang halten. Wird die magnetische Struktur instabil, kann sich der Plasmabogen von der Sonne weg ausdehnen und Material nach außen schleudern."},
+        "en": {"title":"When a plasma arch erupts","explanation":"The Sun’s magnetic field can hold a prominence for weeks or even months. When the magnetic structure becomes unstable, the plasma arch can expand away from the Sun and throw material outward."},
+        "fr": {"title":"Quand un arc de plasma entre en éruption","explanation":"Le champ magnétique du Soleil peut maintenir une protubérance pendant des semaines, voire des mois. Si la structure magnétique devient instable, l’arc de plasma peut s’éloigner du Soleil et projeter de la matière vers l’extérieur."}
+      },
+      "sources": [{"label":"NASA · What Is a Solar Prominence?","url":"https://www.nasa.gov/image-article/what-solar-prominence/"}]
+    },
+    {
+      "id": "moon-libration",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Warum wir mehr als die Hälfte des Mondes sehen","explanation":"Der Mond zeigt der Erde im Mittel dieselbe Seite. Durch die scheinbare Schaukelbewegung, die Libration, kommen an verschiedenen Tagen zusätzliche Gebiete am Rand in Sicht. Über längere Zeit sind von der Erde aus etwa 59 Prozent der Mondoberfläche sichtbar."},
+        "en": {"title":"Why we can see more than half of the Moon","explanation":"On average, the same side of the Moon faces Earth. Its apparent wobble, called libration, brings extra areas around the edge into view on different days. Over time, about 59 percent of the Moon’s surface can be seen from Earth."},
+        "fr": {"title":"Pourquoi on voit plus de la moitié de la Lune","explanation":"La Lune présente en moyenne la même face à la Terre. Son balancement apparent, la libration, dévoile selon les jours des régions près du bord. Au fil du temps, environ 59 % de la surface lunaire sont visibles depuis la Terre."}
+      },
+      "sources": [{"label":"NASA · Moon Viewing Tips","url":"https://science.nasa.gov/moon/viewing-tips/"}]
+    },
+    {
+      "id": "red-lunar-eclipse",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Warum der Mond bei einer Finsternis rot wird","explanation":"Bei einer totalen Mondfinsternis steht der Mond im Kernschatten der Erde. Ein Teil des Sonnenlichts wird durch die Erdatmosphäre in den Schatten gelenkt. Die Atmosphäre streut blaues Licht stärker, daher erreicht vor allem rötliches Licht den Mond."},
+        "en": {"title":"Why the Moon turns red during an eclipse","explanation":"During a total lunar eclipse, the Moon is inside Earth’s umbra. Some sunlight is bent into that shadow by Earth’s atmosphere. Blue light scatters more strongly, so mostly reddish light reaches the Moon."},
+        "fr": {"title":"Pourquoi la Lune rougit pendant une éclipse","explanation":"Lors d’une éclipse totale de Lune, la Lune se trouve dans l’ombre de la Terre. L’atmosphère terrestre dévie une partie de la lumière solaire vers cette ombre. La lumière bleue est davantage diffusée, si bien que la lumière qui atteint la Lune est surtout rougeâtre."}
+      },
+      "sources": [{"label":"NASA · Eclipses and the Moon","url":"https://science.nasa.gov/moon/eclipses/"}]
+    },
+    {
+      "id": "comet-tails",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Kometen haben zwei Schweife","explanation":"In Sonnennähe gibt ein Komet Gas und Staub ab. Der Sonnenwind drückt ionisiertes Gas von der Sonne weg und erzeugt den geraden Ionenschweif. Beim Staub wirken Sonnenlicht und die Bewegung der Teilchen auf ihren Bahnen zusammen. Sein Schweif ist oft gekrümmt."},
+        "en": {"title":"Comets have two tails","explanation":"Near the Sun, a comet releases gas and dust. The solar wind pushes ionized gas away from the Sun, making a straight ion tail. Sunlight and the dust particles’ orbital motion shape the dust tail, which often curves."},
+        "fr": {"title":"Les comètes ont deux queues","explanation":"Près du Soleil, une comète libère du gaz et de la poussière. Le vent solaire repousse le gaz ionisé loin du Soleil et forme une queue ionique droite. La lumière solaire et le mouvement orbital des grains façonnent la queue de poussière, souvent courbée."}
+      },
+      "sources": [{"label":"NASA · Comets, the Sun, and You","url":"https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"}]
+    },
+    {
+      "id": "mars-retrograde",
+      "kind": "planet",
+      "texts": {
+        "de": {"title":"Warum Mars scheinbar rückwärts läuft","explanation":"Auf ihrer inneren Bahn umrundet die Erde die Sonne schneller als Mars. Beim Überholen ändert sich unsere Blickrichtung so, dass Mars vor den Hintergrundsternen vorübergehend nach Westen wandert. Seine Bahn um die Sonne ändert dabei ihren Umlaufsinn nicht."},
+        "en": {"title":"Why Mars seems to move backward","explanation":"Earth orbits the Sun faster than Mars on an inner track. As Earth overtakes Mars, our line of sight changes so that Mars briefly moves westward against the background stars. Mars continues orbiting the Sun in the same direction."},
+        "fr": {"title":"Pourquoi Mars semble reculer","explanation":"La Terre parcourt son orbite intérieure plus vite que Mars. En la dépassant, notre ligne de visée change et Mars semble se déplacer un temps vers l’ouest devant les étoiles de fond. Mars continue de tourner autour du Soleil dans le même sens."}
+      },
+      "sources": [{"label":"NASA · Retrograde Mars","url":"https://science.nasa.gov/image-article/apod-2010-june-13-retrograde-mars/"}]
+    },
+    {
+      "id": "stellar-absorption",
+      "kind": "star",
+      "texts": {
+        "de": {"title":"Ein Stern, mehrere Farben","explanation":"Ein Prisma zerlegt Sternlicht nach Wellenlängen. Im Spektrum erscheinen dunkle Linien, wenn Atome in kühleren Schichten bestimmte Wellenlängen absorbieren. Das Muster verrät, welche Elemente in der Sternatmosphäre vorkommen."},
+        "en": {"title":"One star, many colours","explanation":"A prism separates starlight by wavelength. Dark lines appear in the spectrum when atoms in cooler layers absorb particular wavelengths. Their pattern reveals which elements are present in the star’s atmosphere."},
+        "fr": {"title":"Une étoile, plusieurs couleurs","explanation":"Un prisme sépare la lumière d’une étoile selon ses longueurs d’onde. Des raies sombres apparaissent lorsque des atomes dans les couches plus froides absorbent certaines longueurs d’onde. Leur motif révèle les éléments présents dans l’atmosphère de l’étoile."}
+      },
+      "sources": [{"label":"NASA · Spectroscopy 101","url":"https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy/"}]
+    },
+    {
+      "id": "coronagraph",
+      "kind": "star",
+      "texts": {
+        "de": {"title":"Warum Teleskope manchmal einen Stern abdecken","explanation":"Ein Stern kann einen nahen Begleiter so stark überstrahlen, dass er im Teleskopbild untergeht. Ein Koronograf unterdrückt das Sternlicht. Dadurch können schwächere Strukturen sichtbar werden, etwa ein Planet oder eine Staubscheibe."},
+        "en": {"title":"Why telescopes sometimes cover a star","explanation":"A star’s glare can hide a nearby companion in a telescope image. A coronagraph suppresses the star’s light. That can reveal much fainter objects, such as a planet or a dust disk."},
+        "fr": {"title":"Pourquoi les télescopes masquent parfois une étoile","explanation":"L’éclat d’une étoile peut masquer un compagnon proche sur une image. Un coronographe atténue la lumière de l’étoile. Des objets plus faibles, comme une planète ou un disque de poussière, peuvent alors devenir visibles."}
+      },
+      "sources": [{"label":"NASA · Webb’s Scientific Instruments","url":"https://science.nasa.gov/mission/webb/science-overview/science-explainers/webbs-scientific-instruments/"}]
     }
   ]
 };

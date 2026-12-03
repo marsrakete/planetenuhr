@@ -1188,11 +1188,15 @@
       updateCardLayout: dashboardLayout.updateSingleCardMasonryLayout
     });
     skyKnowledge = window.PLANETENUHR_KNOWLEDGE.create({
+      artwork:window.PLANETENUHR_BODY_VISUALS,
+      spacecraftArtwork:window.PLANETENUHR_SPACECRAFT_VISUALS,
       getLanguage: () => lang,
       getTranslations: () => t,
       updateCardLayout: dashboardLayout.updateSingleCardMasonryLayout
     });
     astronomyExplorer = window.PLANETENUHR_EXPLORER.create({
+      artwork:window.PLANETENUHR_BODY_VISUALS,
+      spacecraftArtwork:window.PLANETENUHR_SPACECRAFT_VISUALS,
       getDate:dashboardContext.getDate,
       getLocation:dashboardContext.getLocation,
       getTimeZone: window.PLANETENUHR_DATE_TIME.locationTimeZoneId,

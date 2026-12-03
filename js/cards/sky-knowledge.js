@@ -26,7 +26,7 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
 
   /**
    * Wires a persistent knowledge card and shows one randomly chosen entry at startup.
-   * @param {object} dependencies getLanguage(), getTranslations() and updateCardLayout(card) adapters.
+   * @param {object} dependencies Language, translations, shared planet and spacecraft artwork, layout adapters.
    * @returns {{render:Function}} Controller that translates the current entry without changing it.
    */
   function create(dependencies){
@@ -43,7 +43,9 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
     const own = fragment.querySelector('[data-knowledge-own]');
     const sourceList = fragment.querySelector('[data-knowledge-sources]');
     const nextButton = document.getElementById('knowledgeNext');
-    const graphics = window.PLANETENUHR_KNOWLEDGE_GRAPHICS.create(fragment.querySelector('[data-knowledge-graphic]'));
+    const graphics = window.PLANETENUHR_KNOWLEDGE_GRAPHICS.create(
+      fragment.querySelector('[data-knowledge-graphic]'), dependencies.artwork, dependencies.spacecraftArtwork
+    );
     let order = shuffledIds(entries, null);
     let cursor = 0;
     let renderedId = '';

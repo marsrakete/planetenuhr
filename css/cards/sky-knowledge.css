@@ -38,3 +38,4 @@
   stroke-linejoin:round;
 }
 .knowledge-graphic figcaption { margin:7px 0 0; color:var(--muted); font-size:var(--font-note); line-height:var(--line-note); }
+.knowledge-earth-unshadowed [data-earth-shadow] { display:none; }

@@ -5,15 +5,15 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const root = path.resolve(__dirname, '..');
 const realm = vm.createContext({ window:{} });
-for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphics-config.js', 'js/cards/sky-knowledge.js', 'js/data/translations.js', 'js/data/card-help-config.js']) {
+for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphics-config.js', 'js/data/celestial-bodies-config.js', 'js/cards/sky-knowledge.js', 'js/data/translations.js', 'js/data/card-help-config.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), realm, {filename:file});
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
 const shuffledIds = realm.window.PLANETENUHR_KNOWLEDGE.shuffledIds;
-test('35 reviewed entries have unique ids, supported categories and complete language packs', () => {
-  assert.equal(entries.length, 35);
+test('47 reviewed entries have unique ids, supported categories and complete language packs', () => {
+  assert.equal(entries.length, 47);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
-  for (const [kind,count] of [['mnemonic',11],['planet',10],['star',10],['extreme',4]]) {
+  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',7],['star',14],['extreme',4]]) {
     assert.equal(entries.filter(entry => entry.kind === kind).length, count);
   }
   for (const entry of entries) {
@@ -65,7 +65,7 @@ test('shuffle deals every item exactly once and prevents immediate repeats acros
 test('card labels and help are available in all three languages', () => {
   for (const language of ['de','en','fr']) {
     const labels = realm.window.PLANETENUHR_TRANSLATIONS[language];
-    for (const key of ['title_sky_knowledge','knowledge_next','knowledge_counter','knowledge_kind_mnemonic','knowledge_kind_planet','knowledge_kind_star','knowledge_kind_extreme','knowledge_sources','knowledge_own_wording']) {
+    for (const key of ['title_sky_knowledge','knowledge_next','knowledge_counter','knowledge_kind_mnemonic','knowledge_kind_planet','knowledge_kind_solar_system','knowledge_kind_star','knowledge_kind_extreme','knowledge_sources','knowledge_own_wording']) {
       assert.ok(labels[key], language + ' ' + key);
     }
     assert.ok(labels.knowledge_counter.includes('{current}') && labels.knowledge_counter.includes('{total}'));
@@ -78,8 +78,8 @@ test('every entry has a template-supported teaching diagram and complete localiz
   const config = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG;
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.deepEqual(Object.keys(config.entries).sort(), Array.from(entries, entry => entry.id).sort());
-  const allowedTags = ['circle', 'line', 'path', 'text', 'rect', 'ellipse'];
-  const allowedAttrs = ['cx','cy','r','fill','stroke','stroke-width','stroke-dasharray','x1','y1','x2','y2','d','x','y','text-anchor','font-size','width','height','rx','ry'];
+  const allowedTags = ['circle', 'line', 'path', 'text', 'rect', 'ellipse', 'g'];
+  const allowedAttrs = ['cx','cy','r','fill','stroke','stroke-width','stroke-dasharray','x1','y1','x2','y2','d','x','y','text-anchor','font-size','width','height','rx','ry','transform','class','opacity'];
   for (const scene of Object.values(config.scenes)) {
     for (const language of ['de','en','fr']) {
       assert.ok(scene.caption[language].trim());
@@ -88,6 +88,18 @@ test('every entry has a template-supported teaching diagram and complete localiz
     for (const shape of scene.shapes) {
       assert.ok(allowedTags.includes(shape.tag));
       assert.ok(html.includes('id="knowledgeGraphic-' + shape.tag + '"'));
+      if (shape.body) {
+        assert.ok(Object.hasOwn(realm.window.PLANETENUHR_BODY_CONFIG, shape.body), shape.body);
+        assert.ok(Number.isFinite(shape.radius) && shape.radius > 0);
+      }
+      if (shape.spacecraft) {
+        assert.match(shape.spacecraft, /^voyager[12]$/);
+        assert.ok(Number.isFinite(shape.size) && shape.size > 0);
+      }
+      if (shape.tag === 'g') {
+        assert.notEqual(Boolean(shape.body), Boolean(shape.spacecraft));
+        assert.match(shape.attrs.transform, /^translate\(/);
+      }
       for (const [name,value] of Object.entries(shape.attrs)) {
         assert.ok(allowedAttrs.includes(name), name);
         assert.ok(typeof value === 'number' || typeof value === 'string');
@@ -104,8 +116,10 @@ test('every entry has a template-supported teaching diagram and complete localiz
 
 test('quantitative comparisons preserve their stated scales and localized compass directions', () => {
   const scenes = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes;
-  const circles = scenes['jupiter-size'].shapes.filter(shape => shape.tag === 'circle');
-  assert.equal(circles[1].attrs.r / circles[0].attrs.r, 11);
+  const [earth, jupiter] = scenes['jupiter-size'].shapes.filter(shape => shape.body);
+  assert.equal(earth.body, 'earth');
+  assert.equal(jupiter.body, 'jupiter');
+  assert.equal(jupiter.radius / earth.radius, 11);
   const times = scenes['venus-spin'].shapes.filter(shape => shape.tag === 'rect');
   assert.equal(times[0].attrs.width / times[1].attrs.width, 243 / 225);
   const temperatures = scenes['venus-heat'].shapes.filter(shape => shape.tag === 'rect');

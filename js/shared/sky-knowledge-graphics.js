@@ -4,9 +4,11 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS = (() => {
   /**
    * Connects the retained figure to the configured, template-based SVG scenes.
    * @param {HTMLElement} figure Figure containing the SVG slot and visible caption.
+   * @param {object} artwork Shared renderer for scaled planet SVGs.
+   * @param {object} spacecraftArtwork Shared renderer for spacecraft symbols.
    * @returns {{render:Function}} Controller accepting an entry id and supported language.
    */
-  function create(figure){
+  function create(figure, artwork, spacecraftArtwork){
     const config = window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG;
     const slot = figure.querySelector('[data-knowledge-drawing]');
     const caption = figure.querySelector('figcaption');
@@ -25,15 +27,20 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS = (() => {
         return;
       }
       const scene = config.scenes[sceneId];
-      const fragment = document.getElementById('knowledgeGraphicTemplate').content.cloneNode(true);
+      const fragment = document.importNode(document.getElementById('knowledgeGraphicTemplate').content, true);
       const svg = fragment.querySelector('svg');
       svg.setAttribute('aria-label', scene.caption[language]);
       scene.shapes.forEach(shape => {
-        const primitive = document.getElementById('knowledgeGraphic-' + shape.tag).content.cloneNode(true);
+        const primitive = document.importNode(document.getElementById('knowledgeGraphic-' + shape.tag).content, true);
         const node = primitive.querySelector(shape.tag);
         Object.entries(shape.attrs).forEach(([name, value]) => {
           node.setAttribute(name, String(value));
         });
+        if (shape.body) {
+          artwork.mountScaled(node.firstElementChild, shape.body, shape.radius);
+        } else if (shape.spacecraft) {
+          spacecraftArtwork.mount(node.firstElementChild, shape.spacecraft, shape.size);
+        }
         if (shape.text !== undefined) {
           if (typeof shape.text === 'string') {
             node.textContent = shape.text;

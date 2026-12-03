@@ -1867,7 +1867,7 @@ window.PLANETENUHR_CARD_HELP.fr.cards.planet_horizon.links.push({ label:"USNO : 
 // Knowledge-card help stays concise; each entry carries its own source and caveats.
 window.PLANETENUHR_CARD_HELP.de.cards.sky_knowledge = {
   "intro": [
-    "35 kurze Einträge über Eselsbrücken, Planeten, Sterne und extreme Objekte im All."
+    "47 kurze Einträge mit Eselsbrücken und Fakten über das Sonnensystem, Sterne und extreme Objekte im All."
   ],
   "details": [
     "Jeder Eintrag hat eine kleine statische Grafik mit sichtbarer Bildunterschrift. Größen, Abstände, Sternbildlinien und Farben sind überwiegend schematisch; Ausnahmen und verwendete Zahlen werden erläutert. Die Bilder zeigen keine aktuellen Positionen oder Mondphasen. Die Fusion ist stark vereinfacht.",
@@ -1879,7 +1879,7 @@ window.PLANETENUHR_CARD_HELP.de.cards.sky_knowledge = {
 };
 window.PLANETENUHR_CARD_HELP.en.cards.sky_knowledge = {
   "intro": [
-    "35 short entries on mnemonics, planets, stars and extreme objects in space."
+    "47 short entries with mnemonics and facts about the Solar System, stars and extreme objects in space."
   ],
   "details": [
     "Each entry has a small static graphic with a visible caption. Sizes, distances, constellation lines and colours are mostly schematic; exceptions and numerical values are explained. Images do not show current positions or Moon phases. Fusion is highly simplified.",
@@ -1891,7 +1891,7 @@ window.PLANETENUHR_CARD_HELP.en.cards.sky_knowledge = {
 };
 window.PLANETENUHR_CARD_HELP.fr.cards.sky_knowledge = {
   "intro": [
-    "35 courtes entrées sur les moyens mnémotechniques, les planètes, les étoiles et les objets extrêmes dans l’espace."
+    "47 courtes entrées avec des moyens mnémotechniques et des faits sur le Système solaire, les étoiles et les objets extrêmes dans l’espace."
   ],
   "details": [
     "Chaque entrée comporte un petit schéma statique avec une légende visible. Tailles, distances, lignes des constellations et couleurs sont généralement schématiques ; les exceptions et valeurs sont expliquées. Les images ne montrent ni positions ni phases lunaires actuelles. La fusion est très simplifiée.",

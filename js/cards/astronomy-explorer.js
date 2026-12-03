@@ -4,7 +4,7 @@ window.PLANETENUHR_EXPLORER = (() => {
 
   /**
    * Creates and wires the two astronomy cards using the dashboard's existing model.
-   * @param {object} dependencies Date, location, language, position and layout adapters.
+   * @param {object} dependencies Date, location, language, position, planet and spacecraft artwork, layout adapters.
    * @returns {{render:Function}} Controller that refreshes both cards without resetting exploration.
    */
   function create(dependencies){
@@ -19,7 +19,9 @@ window.PLANETENUHR_EXPLORER = (() => {
     const timeSlider = document.getElementById('horizonTimeOffset');
     const progressSlider = document.getElementById('lightTravelProgress');
     const planetList = document.getElementById('horizonPlanetList');
+    const horizonSelectionArtwork = document.getElementById('horizonSelectionArtwork');
     const lightTargets = document.getElementById('lightTravelTargets');
+    const lightTargetOrb = document.getElementById('lightTravelTargetOrb');
     let selectedHorizonPlanet = config.defaultHorizonPlanet;
     let selectedLightPlanet = config.defaultLightPlanet;
     let baseDate = dependencies.getDate();
@@ -246,6 +248,7 @@ window.PLANETENUHR_EXPLORER = (() => {
       config.horizonPlanetKeys.forEach(key => {
         const fragment = clone('horizonPlanetTemplate');
         fragment.querySelector('button').dataset.horizonPlanet = key;
+        dependencies.artwork.mount(fragment.querySelector('[data-horizon-artwork]'), key);
         planetList.appendChild(fragment);
       });
       config.lightPlanetKeys.forEach(key => {
@@ -410,7 +413,7 @@ window.PLANETENUHR_EXPLORER = (() => {
       updateHorizonMarkers();
     }
 
-    /** Changes just the selected planet's button state, plot emphasis and detail text. @returns {void} */
+    /** Updates the selected planet's button state and detail panel. @returns {void} */
     function renderHorizonSelection(){
       planetList.querySelectorAll('[data-horizon-planet]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.horizonPlanet === selectedHorizonPlanet));
@@ -435,7 +438,8 @@ window.PLANETENUHR_EXPLORER = (() => {
       if (selected.key === 'uranus' || selected.key === 'neptune') {
         detail += ' ' + text('horizon_optics');
       }
-      setText('horizonSelection', detail);
+      dependencies.artwork.mount(horizonSelectionArtwork, selected.key);
+      setText('horizonSelectionText', detail);
     }
 
     /** Updates one sketch and the substituted altitude formula.
@@ -574,6 +578,11 @@ window.PLANETENUHR_EXPLORER = (() => {
       currentLightTravel = travel;
       setText('lightTravelRoute', text('eclipse_sun') + ' → ' + planetName);
       setText('lightTravelTargetName', planetName);
+      if (selectedLightPlanet === 'voyager1') {
+        dependencies.spacecraftArtwork.mount(lightTargetOrb, selectedLightPlanet, 26);
+      } else {
+        dependencies.artwork.mount(lightTargetOrb, selectedLightPlanet);
+      }
       setText('lightTravelDuration', '—');
       setText('lightTravelDistance', '');
       if (travel) {
