@@ -278,6 +278,7 @@ async function checkMobileMilkyWay(browser, url){
     await page.clock.setFixedTime(new Date('2026-11-05T12:00:00Z'));
     await page.goto(url + '/?topic=all&lang=de&date=20261105&time=0100&place=berlin', {waitUntil:'domcontentloaded'});
     const card = page.locator('[data-help-key="milky_way"]');
+    await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     await card.locator('[data-milky-view="sky"]').evaluate(button => button.click());
     const sky = card.locator('.milky-way-sky-visual');
     const dialog = page.locator('#diagramDetailDialog');
@@ -429,6 +430,7 @@ async function checkHorizonCalculation(browser, url){
     const panel = page.locator('#horizonCalculationPanel');
     const selectionArtwork = page.locator('#horizonSelectionArtwork > svg.body-visual');
     const markers = page.locator('#planetHorizonPlot .horizon-marker');
+    await selectionArtwork.waitFor({state:'attached'});
     assert.deepEqual(await page.locator('#horizonPlanetList button').evaluateAll(buttons =>
       buttons.map(button => button.querySelector('svg.body-visual')?.dataset.body)
     ), ['mercury','venus','mars','jupiter','saturn','uranus','neptune']);
@@ -499,6 +501,7 @@ async function checkRetrogradeCalculation(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.goto(url + '/?topic=all&lang=de&date=20261117&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     await page.locator('#retrogradeOverviewTab').press('ArrowRight');
     const panel = page.locator('#retrogradeCalculation');
     assert.ok(await panel.isVisible());
@@ -568,6 +571,7 @@ async function checkRetrogradeCalculation(browser, url){
     assert.ok(await page.locator('#retrogradePanel').isVisible());
 
     await page.goto(url + '/?topic=all&lang=de&date=20260301&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     await page.locator('#retrogradeCalculationTab').evaluate(button => button.click());
     const longitudeNote = panel.locator('#retrogradeLongitudeNote');
     for (const [planet, index, turns] of [['mercury',70,1], ['saturn',68,-1]]) {
@@ -716,6 +720,7 @@ async function checkMercuryObservingWindow(browser, url, windowCase){
       }
     }
     await page.goto(url + '/?topic=all&lang=de&date=' + nextDate + '&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     assert.equal(await daily.locator('li').filter({hasText:period}).count(), 0);
     assert.equal(await calendar.locator('#calendarTimeline .calendar-item').filter({hasText:period}).count(), 0);
     assert.deepEqual(errors, [], 'Browser initialization/runtime errors');
@@ -920,6 +925,7 @@ async function checkMonthlyConstellationEnlargement(browser, url){
     for (const language of ['de','en','fr']) {
       await page.goto(url + '/?topic=all&lang=' + language + '&date=20271015&place=berlin', {waitUntil:'domcontentloaded'});
       const card = page.locator('[data-help-key="constellation_month"]');
+      await card.locator('.diagram-open').waitFor();
       const originalCompass = await card.locator('#constellationSkyHint').innerText();
       const originalSummary = await card.locator('#constellationSummary').innerText();
       const originalLegend = await card.locator('#constellationLegend').innerText();
@@ -2338,10 +2344,16 @@ async function checkMoonSystemArtwork(browser, origin){
 async function checkSharedGeometryArtwork(browser, origin){
   const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
   const errors = [];
+  const templateRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.pathname.endsWith('/celestial-bodies.html')) templateRequests.push(url);
+  });
   await page.route('**/*', route => serveDashboard(route, origin));
   try {
     for (const [date, expectedTilt] of [['20260621',-1],['20261221',1]]) {
+      templateRequests.length = 0;
       await page.goto(origin + '/?topic=all&lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'});
       await page.locator('#innerPhasesPanel [data-phase-night]').last().waitFor({state:'attached'});
       const result = await page.evaluate(() => {
@@ -2398,6 +2410,9 @@ async function checkSharedGeometryArtwork(browser, origin){
       assert.deepEqual(result.phasePlanets,['mercury','venus']);
       assert.equal(result.phaseErrors.length,2);
       assert.ok(result.phaseErrors.every(error => error < 1));
+      assert.equal(templateRequests.length,1);
+      assert.equal(templateRequests[0].origin,origin);
+      assert.equal(templateRequests[0].pathname,'/templates/celestial-bodies.html');
     }
     assert.deepEqual(errors,[]);
   } finally {

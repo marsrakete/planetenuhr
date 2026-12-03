@@ -1,6 +1,10 @@
+window.PLANETENUHR_DASHBOARD_ERRORS.install({window, alert:window.alert.bind(window), console});
 
-
-    window.PLANETENUHR_DASHBOARD_ERRORS.install({window, alert:window.alert.bind(window), console});
+/** Loads shared artwork before initializing the dashboard and its card controllers.
+ * No parameters. @returns {Promise<void>} Resolves after dashboard initialization.
+ */
+async function initializeDashboard(){
+    await window.PLANETENUHR_BODY_VISUALS.loadTemplates(document.getElementById('celestialBodyTemplates'));
 
     // --- i18n ---
     let lang = 'en';
@@ -1273,3 +1277,6 @@
     window.addEventListener('resize', () => {
       requestAnimationFrame(() => solarSystemController.render(dashboardContext.snapshot()));
     });
+}
+
+initializeDashboard().catch(window.reportError.bind(window));

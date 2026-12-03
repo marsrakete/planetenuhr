@@ -206,7 +206,7 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       });
     }
 
-    /** Scrolls to the initial deep-link card after layout has settled.
+    /** Positions the initial deep-link card after layout has settled.
      * @param {string} [key=requestedCardKey] Explicit destination key or fragment without the hash.
      * @returns {void}
      */
@@ -219,9 +219,7 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
         return;
       }
       withVisibleCard(card, () => {
-        let behavior = 'smooth';
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) behavior = 'auto';
-        card.scrollIntoView({behavior,block:'start',inline:'nearest'});
+        card.scrollIntoView({behavior:'auto',block:'start',inline:'nearest'});
       });
     }
 

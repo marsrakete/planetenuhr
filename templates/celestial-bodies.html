@@ -1,0 +1,93 @@
+<template id="planetGlobeTemplate"><svg class="planet-globe" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g data-graphic-planet>
+  <ellipse class="body-ring" cx="24" cy="24" rx="21" ry="7" transform="rotate(-24 24 24)"></ellipse>
+  <circle class="body-disc" cx="24" cy="24" r="14" data-body-disc></circle>
+  <path class="body-bands" d="M12 18 Q24 21 36 18 M11 27 Q24 30 37 27"></path>
+  <path class="body-cloud" d="M15 17 Q24 22 33 18 M14 25 Q23 30 34 27"></path>
+  <g class="body-craters"><circle cx="19" cy="20" r="3"></circle><circle cx="28" cy="29" r="4"></circle><circle cx="30" cy="17" r="1.5"></circle></g>
+  <ellipse class="body-spot" cx="29" cy="30" rx="4" ry="2"></ellipse>
+  <path class="body-sheen" d="M24 10 A14 14 0 0 0 24 38 Q8 24 24 10Z"></path>
+  <path class="body-ring" d="M4.8 29 Q17 34 43.2 19" ></path>
+</g></svg></template>
+
+<template id="earthGlobeTemplate">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="earth-globe" aria-hidden="true">
+<defs>
+ <radialGradient id="em-earth-sea" cx="30%" cy="28%" r="85%"><stop stop-color="#79d3ef"/><stop offset=".45" stop-color="#2389c6"/><stop offset="1" stop-color="#0d426e"/></radialGradient>
+ <linearGradient id="em-earth-land" x2="1" y2="1"><stop stop-color="#b2ce85"/><stop offset="1" stop-color="#4c9975"/></linearGradient>
+ <linearGradient id="em-earth-night"><stop offset="0" stop-color="#061529" stop-opacity="0"/><stop offset=".45" stop-color="#061529" stop-opacity="0"/><stop offset=".55" stop-color="#061529" stop-opacity=".78"/><stop offset=".8" stop-color="#061529" stop-opacity=".9"/><stop offset="1" stop-color="#030e21" stop-opacity=".95"/></linearGradient>
+ <radialGradient id="em-earth-rim"><stop offset=".72" stop-color="#c0f0ff" stop-opacity="0"/><stop offset="1" stop-color="#b6e7ff" stop-opacity=".35"/></radialGradient>
+ <clipPath id="em-earth-sphere"><circle cx="64" cy="64" r="55"/></clipPath>
+</defs>
+<g clip-path="url(#em-earth-sphere)">
+ <circle cx="64" cy="64" r="55" fill="url(#em-earth-sea)" data-body-disc/>
+ <g fill="url(#em-earth-land)" stroke="#77ac83" stroke-width=".5" stroke-linejoin="round">
+  <path d="M51 42 55 35 63 32 66 23 72 24 72 33 79 34 81 28 92 28 106 33 120 40 123 57 113 65 106 60 102 66 96 63 93 56 88 55 85 49 78 48 75 43 68 45 64 41 58 45Z"/>
+  <path d="M54 48 64 45 72 48 78 55 86 59 80 66 77 76 72 82 69 94 63 99 59 87 55 80 55 72 49 65 47 56Z"/>
+  <path d="M88 84 91 89 88 97 85 96 85 90Z"/>
+  <path d="M18 31 27 26 34 30 37 38 30 42 31 49 24 54 24 62 18 57 11 47Z"/>
+  <path d="M24 66 33 69 36 77 32 87 28 96 24 100 23 88 18 77Z"/>
+  <path d="M39 16 47 13 53 18 47 27 40 27 37 22Z" fill="#d1e9df"/>
+ </g>
+ <g fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2.1" stroke-linecap="round">
+  <path d="M28 45Q38 39 46 42"/><path d="M32 85Q43 91 51 88"/><path d="M75 20Q90 20 98 27"/>
+ </g>
+ <circle cx="64" cy="64" r="55" fill="url(#em-earth-night)" data-earth-shadow/>
+ <circle cx="64" cy="64" r="55" fill="url(#em-earth-rim)"/>
+</g>
+<circle cx="64" cy="64" r="55" fill="none" stroke="#71badc" stroke-opacity=".55" stroke-width="1"/>
+</svg>
+    </template>
+
+<template id="moonGlobeTemplate">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="moon-globe" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonSurface" cx="35%" cy="30%" r="80%"><stop stop-color="#fffef8"/><stop offset=".65" stop-color="#e7e7e1"/><stop offset="1" stop-color="#b6b9b8"/></radialGradient>
+          <clipPath id="moonDisc"><circle cx="64" cy="64" r="55"/></clipPath>
+        </defs>
+        <g clip-path="url(#moonDisc)">
+          <circle cx="64" cy="64" r="55" fill="url(#moonSurface)" data-body-disc/>
+          <g data-moon-surface>
+            <g class="moon-maria"><ellipse cx="45" cy="42" rx="16" ry="12"/><ellipse cx="76" cy="36" rx="13" ry="10"/><ellipse cx="84" cy="65" rx="14" ry="18"/><ellipse cx="40" cy="76" rx="10" ry="15"/></g>
+            <g class="moon-craters"><circle cx="54" cy="91" r="7"/><circle cx="32" cy="56" r="5"/><circle cx="74" cy="81" r="4"/><circle cx="59" cy="57" r="3"/><circle cx="85" cy="98" r="5"/><circle cx="57" cy="24" r="4"/></g>
+            <circle class="moon-near-side-marker" cx="21" cy="64" r="6"/>
+          </g>
+          <path class="moon-night" data-moon-shadow></path>
+        </g>
+        <circle cx="64" cy="64" r="55" class="moon-rim"/>
+      </svg>
+    </template>
+
+<template id="plutoGlobeTemplate">
+      <svg viewBox="-24 -24 48 48" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pluto-surface" cx="32%" cy="27%" r="78%">
+            <stop stop-color="#e2bc9a"/><stop offset="1" stop-color="#68433e"/>
+          </radialGradient>
+        </defs>
+        <circle r="19" cx="0" cy="0" fill="url(#pluto-surface)" data-body-disc />
+        <path d="M-15-5Q-11-11-5-7T3-3Q-1 3-8 2T-14 5Q-17-1-15-5Z" fill="#8d5550" opacity=".7"/>
+        <path d="M2-7Q6-8 8-3Q11-7 15-3Q17 2 12 6L6 11Q0 8-1 3Q-4-3 2-7Z" fill="#ebd9b9"/>
+        <path d="M-14 10Q-9 8-4 10M-7-13Q0-16 6-14M-1 15Q6 17 11 12" fill="none" stroke="#e6c0a0" opacity=".52" stroke-width="1.3"/>
+      </svg>
+    </template>
+
+<template id="arrokothGlobeTemplate">
+      <svg viewBox="-24 -24 48 48" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <circle cx="0" cy="0" r="18" data-body-disc />
+          <radialGradient id="arrokoth-large" cx="33%" cy="28%" r="76%">
+            <stop stop-color="#e6a07e"/><stop offset="1" stop-color="#935347"/>
+          </radialGradient>
+          <radialGradient id="arrokoth-small" cx="38%" cy="26%" r="80%">
+            <stop stop-color="#d89476"/><stop offset="1" stop-color="#81443e"/>
+          </radialGradient>
+        </defs>
+        <g transform="rotate(-19)">
+          <path d="M-22-2Q-21-9-12-10Q-4-11 3-6L8-3 7 4Q0 9-10 10Q-20 9-22-2Z" fill="url(#arrokoth-large)"/>
+          <path d="M5-3Q10-5 13-3L13 5Q9 7 5 5Z" fill="#d79a83"/>
+          <path d="M8-3Q12-8 17-6Q23-5 23 1Q22 7 17 8Q12 9 8 5Q6 2 8-3Z" fill="url(#arrokoth-small)"/>
+          <path d="M-20-1Q-13-6-6-7M-15 6Q-6 8 2 3M13-4Q18-3 20 0" fill="none" stroke="#f4bf9e" stroke-opacity=".43" stroke-width="1.1"/>
+          <ellipse cx="16" cy="1" rx="3.2" ry="2.4" fill="#7b4740" opacity=".36"/>
+        </g>
+      </svg>
+    </template>

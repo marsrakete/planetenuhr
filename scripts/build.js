@@ -29,6 +29,7 @@ function getRequiredFiles() {
     "js/shared/spacecraft-visuals.js",
     "assets/images/spacecraft.svg",
     "templates/rocket-launches.html",
+    "templates/celestial-bodies.html",
     "css/cards/rocket-launches.css",
     "js/cards/rocket-launches.js",
     "js/data/rocket-launches-copy.js",

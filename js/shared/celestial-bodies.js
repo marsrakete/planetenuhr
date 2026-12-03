@@ -1,6 +1,42 @@
 window.PLANETENUHR_BODY_VISUALS = (() => {
   'use strict';
   let nextInstance = 0;
+  let templateLoad;
+  let templates;
+
+  /** Fetches and validates the templates defined by the shared body registry.
+   * @param {HTMLTemplateElement} source Local versioned template URL and its owning document.
+   * @returns {Promise<void>} Resolves after every required SVG is ready to clone.
+   */
+  async function fetchTemplates(source){
+    const url = source.dataset.templateUrl;
+    const response = await fetch(url,{mode:'same-origin'});
+    if (!response.ok) throw new Error('Unable to load ' + url + ' (' + response.status + ')');
+    const markup = source.ownerDocument.createElement('template');
+    markup.innerHTML = await response.text();
+    const loadedTemplates = new Map();
+    const ids = new Set(Object.values(window.PLANETENUHR_BODY_CONFIG).map(body => body.template));
+    for (const id of ids) {
+      const template = markup.content.querySelector('template#' + id);
+      const svg = template?.content.firstElementChild;
+      if (svg?.localName !== 'svg' || svg.namespaceURI !== 'http://www.w3.org/2000/svg' || !svg.querySelector('[data-body-disc]')) {
+        throw new Error('Invalid celestial body template: ' + id);
+      }
+      loadedTemplates.set(id, svg);
+    }
+    templates = loadedTemplates;
+  }
+
+  /** Shares one local template request among concurrent callers and retains the loaded SVGs.
+   * @param {HTMLTemplateElement} source Placeholder carrying the versioned template URL.
+   * @returns {Promise<void>} Readiness of the common body illustrations.
+   */
+  function loadTemplates(source){
+    if (!templateLoad) {
+      templateLoad = fetchTemplates(source);
+    }
+    return templateLoad;
+  }
 
   /**
    * Builds the illuminated region of an orthographically projected lunar sphere.
@@ -35,7 +71,8 @@ window.PLANETENUHR_BODY_VISUALS = (() => {
   function create(bodyKey, options = {}){
     const config = window.PLANETENUHR_BODY_CONFIG[bodyKey];
     if (!config) throw new RangeError('Unknown body: ' + bodyKey);
-    const svg = document.getElementById(config.template).content.querySelector('svg').cloneNode(true);
+    if (!templates) throw new Error('Celestial body templates have not loaded');
+    const svg = templates.get(config.template).cloneNode(true);
     const prefix = 'body-' + (++nextInstance) + '-';
     const ids = new Map();
     svg.querySelectorAll('[id]').forEach(node => {
@@ -125,5 +162,5 @@ window.PLANETENUHR_BODY_VISUALS = (() => {
     return svg;
   }
 
-  return {create, update, mount, mountScaled, illuminatedPath};
+  return {loadTemplates, create, update, mount, mountScaled, illuminatedPath};
 })();
