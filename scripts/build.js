@@ -23,6 +23,7 @@ function getRequiredFiles() {
     "js/data/voyager-trajectories.js",
     "js/data/pioneer-trajectories.js",
     "js/data/new-horizons-trajectories.js",
+    "js/data/escapade-trajectories.js",
     "assets/images/arrokoth-iau.jpg",
     "assets/images/pioneer-plaque.jpg",
     "js/cards/space-mission-flybys.js",

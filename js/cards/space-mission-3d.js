@@ -32,6 +32,7 @@ window.PLANETENUHR_SPACE_MISSION_3D = (() => {
     const tracked = plot.querySelector('.mission-tracked-path');
     const predicted = plot.querySelector('.mission-predicted-path');
     const secondary = plot.querySelector('.mission-mio-track');
+    const secondaryTracked = plot.querySelector('.mission-secondary-tracked');
     const guide = plot.querySelector('.mission-ecliptic-offset');
     const markerTemplate = document.getElementById('spaceMissionMarkerTemplate');
     const markers = new Map();
@@ -88,6 +89,7 @@ window.PLANETENUHR_SPACE_MISSION_3D = (() => {
       if (!owner || !dialog.open) return;
       const scene = owner.getScene();
       if (!scene) return;
+      plot.classList.toggle('mission-twin-probes',Boolean(scene.twinProbes));
       let message = owner.getStatus?.() || '';
       if (scene.notice) {
         if (message) message += ' · ';
@@ -106,7 +108,7 @@ window.PLANETENUHR_SPACE_MISSION_3D = (() => {
       if (!geometry || geometry.key !== scene.key || geometry.scale !== scene.scale) {
         geometry = {key:scene.key,scale:scene.scale,tracks:prepareGeometry(scene,project)};
       }
-      const traces = {tracked:[],predicted:[],secondary:[]};
+      const traces = {tracked:[],predicted:[],secondary:[],secondaryTracked:[]};
       for (const track of geometry.tracks) {
         const firstFuture = track.rows.findIndex(([timestamp]) => timestamp > scene.timestamp);
         if (firstFuture === 0) continue;
@@ -121,6 +123,7 @@ window.PLANETENUHR_SPACE_MISSION_3D = (() => {
       tracked.setAttribute('d',traces.tracked.join(' '));
       predicted.setAttribute('d',traces.predicted.join(' '));
       secondary.setAttribute('d',traces.secondary.join(' '));
+      secondaryTracked.setAttribute('d',traces.secondaryTracked.join(' '));
       if (scene.guide) {
         const [x,y,z] = scene.guide;
         guide.setAttribute('d','M' + coordinates(project([x,y,0])) + ' L' + coordinates(project([x,y,z])));
@@ -155,6 +158,7 @@ window.PLANETENUHR_SPACE_MISSION_3D = (() => {
         node.setAttribute('transform','translate(' + x + ' ' + y + ')');
         const label = node.querySelector('text');
         if (label.textContent !== item.label) label.textContent = item.label;
+        if (scene.twinProbes && item.kind === 'secondary') label.setAttribute('y',19);
         if (item.bodyKey === 'saturn' || item.bodyKey === 'uranus') radius *= 1.5;
         if (item.scaleWithCamera) label.setAttribute('y',-Math.max(12,radius + 4));
         let labelRadius = radius;

@@ -1319,7 +1319,7 @@ async function checkSpaceMissions(browser, url){
     const tabs = page.locator('#spaceMissionTabs');
     const buttons = tabs.getByRole('tab');
     assert.deepEqual(errors, []);
-    assert.equal(await buttons.count(), 8);
+    assert.equal(await buttons.count(), 9);
     assert.ok(await page.locator('#idefixTime').isVisible());
     const idefixSlider = page.locator('#idefixTime');
     const idefixPlay = page.locator('#idefixPlay');
@@ -1354,6 +1354,51 @@ async function checkSpaceMissions(browser, url){
         assert.ok(await elapsedLength() > 0);
       }
     }
+    await tabs.getByRole('tab',{name:'ESCAPADE',exact:true}).click();
+    const escapade = page.locator('#space-mission-escapade');
+    const twinSlider = escapade.locator('.mission-time');
+    assert.equal(await twinSlider.count(),1);
+    await page.locator('#btnSolarTodayMobile').click();
+    assert.match(await escapade.locator('.mission-time-readout').textContent(), /23\.11\.2026.*vorausberechnet/i);
+    for (const name of ['Blue','Gold']) {
+      const source = escapade.getByRole('link',{name:'NASA/JPL Horizons · ' + name,exact:true});
+      assert.equal(new URL(await source.getAttribute('href')).hostname,'ssd.jpl.nasa.gov');
+    }
+    const blueProbe = escapade.locator('.mission-probe');
+    const goldProbe = escapade.locator('.mission-mio');
+    assert.equal(await blueProbe.locator('text').textContent(),'Blue');
+    assert.equal(await goldProbe.locator('text').textContent(),'Gold');
+    assert.ok(await goldProbe.isVisible());
+    assert.ok(await escapade.locator('.mission-secondary-tracked').evaluate(path => path.getTotalLength() > 0));
+    assert.ok(await escapade.locator('.mission-mio-track').evaluate(path => path.getTotalLength() > 0));
+    await twinSlider.press('End');
+    assert.equal(await goldProbe.isVisible(),false);
+    for (const [name,time] of [['Blue','10:00'],['Gold','11:00']]) {
+      await escapade.getByRole('button',{name:new RegExp(name + ': Erdvorbeiflug')}).click();
+      assert.equal(await escapade.getByRole('button',{name:'Erdvorbeiflug',exact:true}).getAttribute('aria-pressed'),'true');
+      assert.match(await escapade.locator('.mission-time-readout').textContent(), new RegExp(time));
+      assert.notEqual(await blueProbe.getAttribute('transform'), await goldProbe.getAttribute('transform'));
+      assert.ok(await goldProbe.isVisible());
+    }
+    await escapade.locator('.mission-3d-launch').click();
+    const twinDialog = page.locator('#spaceMission3DDialog');
+    await twinDialog.locator('[data-body="escapade-gold"]').waitFor();
+    assert.ok(await twinDialog.locator('.mission-secondary-tracked').evaluate(path => path.getTotalLength() > 0));
+    await twinDialog.locator('.mission-3d-close').click();
+    for (const [name,day] of [['Gold','7'],['Blue','9']]) {
+      await escapade.getByRole('button',{name:new RegExp(name + ': erste Annäherung an Mars')}).click();
+      assert.equal(await escapade.getByRole('button',{name:'Am Mars',exact:true}).getAttribute('aria-pressed'),'true');
+      assert.match(await escapade.locator('.mission-time-readout').textContent(), new RegExp('^0?' + day + '\\..*2027.*00:30.*vorausberechnet','i'));
+      assert.equal(await escapade.locator('.mission-center text').textContent(),'Mars');
+      assert.ok(await goldProbe.isVisible());
+    }
+    await escapade.locator('.mission-3d-launch').click();
+    await twinDialog.locator('[data-body="escapade-gold"]').waitFor();
+    assert.ok(await twinDialog.locator('.mission-mio-track').evaluate(path => path.getTotalLength() > 0));
+    await twinDialog.locator('.mission-3d-close').click();
+    await twinSlider.press('End');
+    assert.equal(await goldProbe.isVisible(),false);
+    assert.ok(await blueProbe.isVisible());
     await buttons.nth(2).click();
     const hera = page.locator('#space-mission-hera');
     const heraSlider = hera.locator('.mission-time');

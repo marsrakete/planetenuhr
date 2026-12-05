@@ -52,6 +52,14 @@ const newHorizonsRequests = [
   {key:'newHorizonsPlutoOrbit', id:999, center:10, start:'1801-01-01', end:'2051-01-01', step:'90 d'}
 ];
 const newHorizonsProvenance = {'-98':{reconstructedBefore:'2019-02-07'}};
+const escapadeRequests = [
+  {key:'escapadeBlue', id:-9, center:10, start:'2025-11-13T22:00Z', end:'2027-09-12', step:'6 h'},
+  {key:'escapadeGold', id:-10, center:10, start:'2025-11-13T22:00Z', end:'2027-09-10', step:'6 h'},
+  {key:'escapadeBlueEarth', id:-9, center:399, start:'2026-11-07', end:'2026-11-10', step:'5 m'},
+  {key:'escapadeGoldEarth', id:-10, center:399, start:'2026-11-07', end:'2026-11-10', step:'5 m'},
+  {key:'escapadeBlueMars', id:-9, center:499, start:'2027-09-07', end:'2027-09-12', step:'5 m'},
+  {key:'escapadeGoldMars', id:-10, center:499, start:'2027-09-07', end:'2027-09-10', step:'5 m'}
+];
 
 /** Downloads geometric vectors and records the selected Horizons solution and its tracking cutoff.
  * @param {object} request Target, center, date range and sampling step.
@@ -87,6 +95,7 @@ async function download({id, target, command = String(id), center, start, end, s
   const revision = result.match(/Revised:\s*([A-Za-z]+\s+\d{1,2},\s+\d{4})/) ||
     result.match(/Soln\.date:\s*(\d{4}-[A-Za-z]{3}-\d{2})/);
   const tracking = result.match(/(?:data fit|tracking data|tracking-data based trajectory) through\s+(\d{4}-[A-Za-z]{3}-\d{2})/i);
+  const calendarTracking = result.match(/tracking data through\s+([A-Za-z]+ \d{1,2}, \d{4})/i);
   const shortTracking = result.match(/([A-Za-z]+ \d{1,2}), prediction (?:after that|thereafter)/i);
   const dataCutoff = result.match(/data cut-off ([A-Za-z]+ \d{1,2}, \d{4})/i);
   if (!revision) {
@@ -94,7 +103,8 @@ async function download({id, target, command = String(id), center, start, end, s
   }
   const toDay = value => new Date(value + ' UTC').toISOString().slice(0, 10);
   const rows = parseVectors(result);
-  const stepMs = Number(step.split(' ')[0]) * (step.endsWith('d') ? 86400000 : 60000);
+  const [stepCount, stepUnit] = step.split(' ');
+  const stepMs = Number(stepCount) * {d:86400000,h:3600000,m:60000}[stepUnit];
   if (rows.length < 2 || rows[0][0] !== Date.parse(start) ||
       Date.parse(end) - rows.at(-1)[0] >= stepMs ||
       rows.slice(1).some((row, index) => row[0] - rows[index][0] !== stepMs)) {
@@ -102,7 +112,7 @@ async function download({id, target, command = String(id), center, start, end, s
   }
   return {
     id, center, url, step, revised:toDay(revision[1]),
-    trackingThrough:tracking ? toDay(tracking[1]) :
+    trackingThrough:tracking || calendarTracking ? toDay((tracking || calendarTracking)[1]) :
       shortTracking ? toDay(shortTracking[1] + ', ' + revision[1].slice(-4)) : null,
     ...(dataCutoff && {forecastAfter:toDay(dataCutoff[1])}),
     solution:targetLine.match(/\{source: ([^}]+)\}/)?.[1] || targetLine,
@@ -233,6 +243,8 @@ if (require.main === module) {
     update = () => downloadOuterMissions('pioneer',pioneerRequests,pioneerProvenance);
   } else if (process.argv.includes('--new-horizons')) {
     update = () => downloadOuterMissions('new-horizons',newHorizonsRequests,newHorizonsProvenance);
+  } else if (process.argv.includes('--escapade')) {
+    update = () => downloadOuterMissions('escapade',escapadeRequests,{});
   }
   update().catch(error => {
     console.error(error.message);

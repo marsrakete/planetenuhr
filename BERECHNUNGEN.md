@@ -803,6 +803,14 @@ Die heliozentrische Ansicht zeigt die Reise mit Erde und Mars als Referenz. Für
 
 Die Lösung vom 3. November 2026 basiert bis einschließlich 27. Oktober auf Trackingdaten. Der Marsvorbeiflug liegt in diesem Abschnitt. Die gespeicherte Reisebahn endet am 24. Februar 2029. Die geplante Ankunft im August 2029 steht in der Zeitleiste.
 
+### ESCAPADE · Zwei Sonden auf dem Weg zum Mars
+
+Blue (Horizons-ID −9) und Gold (−10) teilen sich einen UTC-Zeitregler. Pro Sonde interpoliert die Reiseansicht die heliozentrischen J2000-Ekliptikvektoren in AE zwischen Stützpunkten im Abstand von sechs Stunden. Beim Erdvorbeiflug verwendet sie geozentrische Vektoren in Kilometern vom 7. bis 10. November 2026 im Abstand von fünf Minuten. Die Sprungpunkte liegen bei 10:00 UTC am 7. November (Blue) und 11:00 UTC am 9. November (Gold), den nächstgelegenen gespeicherten Stützpunkten zur maximalen Annäherung. [NASA zu den Erdvorbeiflügen](https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/)
+
+Die Bahnlösungen vom 20. November 2026 verwenden Trackingdaten bis einschließlich 18. November. Spätere Abschnitte jeder Spur erscheinen gestrichelt. Die gespeicherten Reisebahnen beginnen am 13. November 2025 um 22:00 UTC und enden für Gold am 9. September und für Blue am 11. September 2027, jeweils um 22:00 UTC. Nach dem letzten Stützpunkt blendet die Ansicht die jeweilige Sonde aus. Der Import lässt sich mit `node scripts/update-space-mission-trajectories.js --escapade` wiederholen.
+
+Die Ansicht „Am Mars“ verwendet marszentrierte J2000-Ekliptikvektoren in Kilometern mit Fünf-Minuten-Stützpunkten. Sie reicht vom 7. September 2027 um 00:00 UTC bis zum 10. September für Gold und zum 12. September für Blue, jeweils um 00:00 UTC. Die geplanten ersten Annäherungen liegen im Datensatz jeweils bei 00:30 UTC, am 7. September für Gold und am 9. September für Blue. Der Referenzmaßstab von 70.000 km hält die ersten weiten Marsumlaufbahnen im Bild. Den Anflug aus größerer Entfernung zeigt die Reiseansicht. [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+
 ### Dragonfly · Landephasen auf Titan
 
 Die Animation verwendet fünf feste Zeichenpunkte für Atmosphäreneintritt, Fallschirmabstieg, Abwurf des Hitzeschilds, Rotorflug und Aufsetzen. Der Regler wählt einen dieser Punkte. Bei der Wiedergabe bewegt sich der Marker zwischen den benachbarten Punkten `Pₖ` und `Pₖ₊₁`:

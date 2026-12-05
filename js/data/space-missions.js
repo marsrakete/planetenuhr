@@ -92,6 +92,26 @@ window.PLANETENUHR_SPACE_MISSION_DATA = [
     ]
   },
   {
+    id:'escapade', name:'ESCAPADE', agency:'NASA / UC Berkeley',
+    source:'https://science.nasa.gov/mission/escapade/',
+    views:[
+      {key:'escapadeBlue', label:'cruiseView', planets:['earth','mars'], marker:'Blue',
+        secondary:'escapadeGold', secondaryProbe:{name:'Gold', artwork:'escapade-gold'}, viewNote:'escapadeCoverage'},
+      {key:'escapadeBlueEarth', label:'earthView', body:'planet_earth', radius:6378, marker:'Blue',
+        secondary:'escapadeGoldEarth', secondaryProbe:{name:'Gold', artwork:'escapade-gold'}},
+      {key:'escapadeBlueMars', label:'escapadeMarsView', body:'planet_mars', radius:3390, frameExtent:70000, marker:'Blue',
+        secondary:'escapadeGoldMars', secondaryProbe:{name:'Gold', artwork:'escapade-gold'}, viewNote:'escapadeMarsCoverage'}
+    ],
+    events:[
+      ['2025-11-13','launch',true,undefined,'2025-11-13T22:00Z'],
+      ['2026-11-07','escapadeBlueFlyby',true,undefined,'2026-11-07T10:00Z'],
+      ['2026-11-09','escapadeGoldFlyby',true,undefined,'2026-11-09T11:00Z'],
+      ['2027-09-07','escapadeGoldMarsArrival',false,undefined,'2027-09-07T00:30Z'],
+      ['2027-09-09','escapadeBlueMarsArrival',false,undefined,'2027-09-09T00:30Z']
+    ],
+    references:[['escapadeFlybySource','https://science.nasa.gov/science-research/heliophysics/nasas-escapade-completes-powered-earth-flybys-now-en-route-to-mars/']]
+  },
+  {
     id: 'dragonfly', name: 'Dragonfly', agency: 'NASA',
     source: 'https://science.nasa.gov/mission/dragonfly/',
     views: [{

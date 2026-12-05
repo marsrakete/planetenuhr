@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="escapade-bus" viewBox="-24 -24 48 48">
+    <path d="M-7-3h-15v10h15m14-10h15v10H7" fill="#355373" stroke="#bfd9ee" stroke-width="1.5"/>
+    <path d="M-16-3V7m32-10V7M-22 2h15M7 2h15" stroke="#8eb2d0"/>
+    <path d="M-7-8H7l2 5v13H-9V-3Z" fill="currentColor" stroke="#f1f5fe" stroke-width="1.4"/>
+    <path d="M0-8V-22m-4 32v5m8-5v5" stroke="#e4eef7" stroke-width="1.8"/>
+    <circle cy="-4" r="3" fill="#e4eef7" stroke="#5d7590"/>
+  </symbol>
+  <symbol id="escapade" viewBox="-24 -24 48 48"><use href="#escapade-bus" x="-24" y="-24" width="48" height="48" color="#79bcff"/></symbol>
+  <symbol id="escapade-gold" viewBox="-24 -24 48 48"><use href="#escapade-bus" x="-24" y="-24" width="48" height="48" color="#ffd477"/></symbol>
   <symbol id="voyager" viewBox="-24 -24 48 48">
     <path d="M-2 7-20 18M5 8 19 12M0 6 11-21" fill="none" stroke="#adc5db" stroke-width="2.6" stroke-linecap="round"/>
     <path d="M-12 13-21 18M-10 16-18 21" stroke="#e5b975" stroke-width="3" stroke-linecap="round"/>

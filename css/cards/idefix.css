@@ -111,6 +111,9 @@
 .mission-tracked-path { stroke:#ffd477; stroke-width:1.6; }
 .mission-predicted-path { stroke:#91b8f3; stroke-width:1.5; stroke-dasharray:4 4; }
 .mission-mio-track { stroke:#9ce9e2; stroke-width:1.5; stroke-dasharray:4 4; }
+.mission-secondary-tracked { stroke:#ffd477; stroke-width:1.5; }
+.mission-twin-probes :is(.mission-tracked-path,.mission-predicted-path) { stroke:#79bcff; }
+.mission-twin-probes .mission-mio-track { stroke:#ffd477; }
 .mission-reference-bodies .mission-reference-target [data-mission-body] > circle { fill:none; stroke:#78d9d2; stroke-width:1.4; }
 .mission-center [data-mission-body] > circle { fill:#d49b59; stroke:#ffe0a3; stroke-width:1; }
 .mission-animation-plot .mission-didymos-outline { fill:#aaa8a0; stroke:#d8d5ca; stroke-width:1; }

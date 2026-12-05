@@ -7,7 +7,7 @@ const {test} = require('node:test');
 const context = vm.createContext({window: {}});
 for (const file of [
   'data/space-missions.js', 'data/space-mission-trajectories.js', 'data/voyager-trajectories.js', 'data/pioneer-trajectories.js',
-  'data/new-horizons-trajectories.js', 'data/translations.js',
+  'data/new-horizons-trajectories.js', 'data/escapade-trajectories.js', 'data/translations.js',
   'cards/space-missions.js', 'cards/space-mission-camera.js', 'cards/space-mission-3d.js',
   'cards/space-mission-flybys.js', 'cards/space-mission-animation.js'
 ]) {
@@ -26,7 +26,7 @@ test('mission dates retain source precision and support multi-day events', () =>
 test('each additional mission has unique identity, official links and chronological milestones', () => {
   const missions = context.window.PLANETENUHR_SPACE_MISSION_DATA;
   assert.deepEqual(Array.from(missions, mission => mission.id),
-    ['bepicolombo', 'hera', 'europa', 'juice', 'psyche', 'dragonfly']);
+    ['bepicolombo', 'hera', 'europa', 'juice', 'psyche', 'escapade', 'dragonfly']);
   for (const mission of missions) {
     assert.equal(new URL(mission.source).protocol, 'https:');
     if (mission.tracker) {
@@ -107,6 +107,40 @@ test('each trajectory scene uses finite, chronological vectors and identifiable 
   assert.equal(trajectories.didymosOrbit.center, trajectories.hera.center);
   assert.equal(trajectories.didymosOrbit.rows[0][0], trajectories.hera.rows[0][0]);
   assert.equal(trajectories.didymosOrbit.rows.at(-1)[0], trajectories.hera.rows.at(-1)[0]);
+});
+
+test('ESCAPADE pairs distinct trajectories in both reference frames', () => {
+  const {escapadeBlue:blue, escapadeGold:gold, escapadeBlueEarth:blueEarth, escapadeGoldEarth:goldEarth} =
+    context.window.PLANETENUHR_SPACE_MISSION_TRAJECTORIES;
+  assert.deepEqual([blue.id, gold.id, blueEarth.id, goldEarth.id], [-9, -10, -9, -10]);
+  assert.deepEqual([blue.center, gold.center, blueEarth.center, goldEarth.center], [10, 10, 399, 399]);
+  assert.equal(blue.rows[0][0], gold.rows[0][0]);
+  assert.ok(blue.rows.at(-1)[0] > gold.rows.at(-1)[0]);
+  assert.equal(blueEarth.rows.at(-1)[0], goldEarth.rows.at(-1)[0]);
+  for (const [series, time] of [[blueEarth,'2026-11-07T10:00Z'], [goldEarth,'2026-11-09T11:00Z']]) {
+    const distance = row => Math.hypot(...row.slice(1));
+    const closest = series.rows.reduce((first, second) => distance(first) < distance(second) ? first : second);
+    assert.equal(closest[0], Date.parse(time));
+    assert.ok(distance(closest) > 6378);
+  }
+});
+
+test('ESCAPADE Mars approach milestones point to the first local range minima', () => {
+  const {escapadeBlueMars:blue, escapadeGoldMars:gold} = context.window.PLANETENUHR_SPACE_MISSION_TRAJECTORIES;
+  assert.equal(blue.rows[0][0], gold.rows[0][0]);
+  assert.ok(blue.rows.at(-1)[0] > gold.rows.at(-1)[0]);
+  const mission = context.window.PLANETENUHR_SPACE_MISSION_DATA.find(mission => mission.id === 'escapade');
+  for (const [series, event] of [[gold, mission.events.at(-2)], [blue, mission.events.at(-1)]]) {
+    assert.equal(series.center, 499);
+    assert.equal(series.step, '5 m');
+    assert.equal(event[2], false);
+    const distance = row => Math.hypot(...row.slice(1));
+    const index = series.rows.findIndex((row, i, rows) =>
+      i > 0 && i < rows.length - 1 && distance(row) < distance(rows[i-1]) && distance(row) < distance(rows[i+1]));
+    assert.ok(index > 0);
+    assert.equal(series.rows[index][0], Date.parse(event[4]));
+    assert.ok(distance(series.rows[index]) > 3390);
+  }
 });
 
 test('the sourced tracking cutoff includes the whole published UTC day', () => {

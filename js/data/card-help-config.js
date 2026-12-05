@@ -1922,6 +1922,7 @@ const spaceMissionHelpSources = [
   { label: "NASA/JPL Horizons", url: "https://ssd.jpl.nasa.gov/horizons/" },
   { label: "ESA · BepiColombo", url: "https://www.esa.int/bepicolombo" },
   { label: "ESA SPICE · MPO", url: "https://spiftp.esac.esa.int/data/SPICE/BEPICOLOMBO/kernels/mk/bc_ops_v434_20261128_002.tm" },
+  { label: "NASA · ESCAPADE", url: "https://science.nasa.gov/mission/escapade/" },
   { label: "NASA / Johns Hopkins APL · Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/multimedia/" },
   { label: "NASA · Voyager", url: "https://science.nasa.gov/mission/voyager/planetary-voyage/" },
   { label: "NASA/JPL · Voyager 2 / Triton", url: "https://www.jpl.nasa.gov/news/nasa-contacts-voyager-2-using-upgraded-deep-space-network-dish/" },
@@ -1938,7 +1939,7 @@ const arrokothPhoto = {
 const arrokothCredit = "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute//Roman Tkachenko";
 window.PLANETENUHR_CARD_HELP.de.cards.idefix = {
   "intro": [
-    "Die Kachel zeigt IDEFIX / MMX, BepiColombo, Hera, Europa Clipper, Juice, Psyche und Dragonfly. Im Reiter „Äußeres Sonnensystem“ stehen Voyager 1 und 2, Pioneer 10 und 11 sowie New Horizons zur Auswahl. Jede Mission hat einen eigenen Regler mit Wiedergabe und anklickbaren Meilensteinen.",
+    "Die Kachel zeigt IDEFIX / MMX, BepiColombo, Hera, Europa Clipper, Juice, Psyche, ESCAPADE und Dragonfly. Im Reiter „Äußeres Sonnensystem“ stehen Voyager 1 und 2, Pioneer 10 und 11 sowie New Horizons zur Auswahl. Jede Mission hat einen eigenen Regler mit Wiedergabe und anklickbaren Meilensteinen.",
     "Ein Wechsel des globalen Datums und der globale Button „Heute“ setzen die datierten Ansichten auf die Dashboard-Zeit. Fehlen für dieses Datum Bahndaten, zeigt die Ansicht einen Hinweis. Dragonfly behält die gewählte Phase der geplanten Titan-Landung."
   ],
   "figures": [{
@@ -2019,7 +2020,7 @@ window.PLANETENUHR_CARD_HELP.de.cards.idefix = {
 };
 window.PLANETENUHR_CARD_HELP.en.cards.idefix = {
   "intro": [
-    "The card covers IDEFIX / MMX, BepiColombo, Hera, Europa Clipper, Juice, Psyche and Dragonfly. Select Voyager 1 or 2, Pioneer 10 or 11, or New Horizons in the Outer Solar System tab. Each mission has its own slider, playback and milestone buttons.",
+    "The card covers IDEFIX / MMX, BepiColombo, Hera, Europa Clipper, Juice, Psyche, ESCAPADE and Dragonfly. Select Voyager 1 or 2, Pioneer 10 or 11, or New Horizons in the Outer Solar System tab. Each mission has its own slider, playback and milestone buttons.",
     "Enlarged sketch: Phobos orbits Mars in about 7 h 39 min. Orientation and sizes are schematic."
   ],
   "figures": [{
@@ -2100,7 +2101,7 @@ window.PLANETENUHR_CARD_HELP.en.cards.idefix = {
 };
 window.PLANETENUHR_CARD_HELP.fr.cards.idefix = {
   "intro": [
-    "La carte présente IDEFIX / MMX, BepiColombo, Hera, Europa Clipper, Juice, Psyche et Dragonfly. L’onglet « Système solaire externe » permet de choisir Voyager 1 ou 2, Pioneer 10 ou 11, ou New Horizons. Chaque mission dispose d’un curseur, d’une commande de lecture et de boutons d’étape.",
+    "La carte présente IDEFIX / MMX, BepiColombo, Hera, Europa Clipper, Juice, Psyche, ESCAPADE et Dragonfly. L’onglet « Système solaire externe » permet de choisir Voyager 1 ou 2, Pioneer 10 ou 11, ou New Horizons. Chaque mission dispose d’un curseur, d’une commande de lecture et de boutons d’étape.",
     "Schéma agrandi : Phobos fait le tour de Mars en environ 7 h 39 min. Orientation et tailles schématiques."
   ],
   "figures": [{

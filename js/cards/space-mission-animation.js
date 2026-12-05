@@ -192,6 +192,7 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
     const trackedPath = root.querySelector('.mission-tracked-path');
     const predictedPath = root.querySelector('.mission-predicted-path');
     const mioPath = root.querySelector('.mission-mio-track');
+    const secondaryTrackedPath = root.querySelector('.mission-secondary-tracked');
     const spacecraft = root.querySelector('.mission-spacecraft');
     const viewButtons = root.querySelector('.mission-animation-views');
     const slider = root.querySelector('.mission-time');
@@ -214,6 +215,7 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
       targetData:trajectories[view.targetOrbit],
       stageRows:view.stages?.map(([,x,y],index) => [index * 1000,x,y,0])
     }));
+    plot.classList.toggle('mission-twin-probes', views.some(view => view.secondaryProbe));
     const spacecraftArt = window.PLANETENUHR_SPACECRAFT_VISUALS;
     const positions = new Map();
     let view;
@@ -443,15 +445,11 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
         if (secondaryProbe) {
           const secondary = positionAt(view.secondaryData.rows, date);
           secondaryProbe.style.display = secondary ? '' : 'none';
-          const beforeSeparation = selected < view.secondaryData.rows[0][0];
-          let artwork = mission.id;
-          let name = 'MPO + Mio';
-          if (!beforeSeparation) {
-            artwork = 'mpo';
-            name = view.marker;
+          if (!view.secondaryProbe) {
+            const beforeSeparation = selected < view.secondaryData.rows[0][0];
+            spacecraftArt.mount(probe.firstElementChild,beforeSeparation ? mission.id : 'mpo',19);
+            probe.querySelector('text').textContent = beforeSeparation ? 'MPO + Mio' : view.marker;
           }
-          spacecraftArt.mount(probe.firstElementChild,artwork,19);
-          probe.querySelector('text').textContent = name;
           if (secondary) {
             move(secondaryProbe, secondary.x, secondary.y, secondary.z);
           }
@@ -494,11 +492,12 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
         sourceLink.textContent = text('nasaAnimation');
       } else {
         sourceLink.textContent = view.data.sourceName || 'NASA/JPL Horizons';
+        if (view.secondaryProbe) sourceLink.textContent += ' · ' + view.marker;
       }
       secondaryLink.hidden = !(view.secondaryData || view.targetData);
       if (view.secondaryData) {
         secondaryLink.href = view.secondaryData.url;
-        secondaryLink.textContent = 'ESA SPICE · Mio';
+        secondaryLink.textContent = view.secondaryProbe ? 'NASA/JPL Horizons · ' + view.secondaryProbe.name : 'ESA SPICE · Mio';
       } else if (view.targetData) {
         secondaryLink.href = view.targetData.url;
         secondaryLink.textContent = 'NASA/JPL Horizons · ' + targetName();
@@ -510,7 +509,7 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
       const {rows, revised, trackingThrough, step} = view.data;
       const coverage = dateFormatter.format(new Date(rows[0][0])) + ' – ' +
         dateFormatter.format(new Date(rows.at(-1)[0]));
-      const precision = step.endsWith(' d') ? text('sampleDays') : text('sampleMinutes');
+      const precision = text({d:'sampleDays',h:'sampleHours',m:'sampleMinutes'}[step.split(' ')[1]]);
       let referenceFrame = 'localFrame';
       if (view.oblique) {
         referenceFrame = 'obliqueFrame';
@@ -521,14 +520,22 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
       }
       const details = [
         text('solutionDate') + ' ' + dateFormatter.format(new Date(revised)),
-        coverage,
+        view.secondaryProbe ? view.marker + ' ' + coverage : coverage,
         precision.replace('{n}', step.split(' ')[0]),
         text(referenceFrame)
       ];
       if (trackingThrough) {
         details.push(text('trackingCutoff') + ' ' + dateFormatter.format(new Date(trackingThrough)));
       }
-      if (view.secondaryData) {
+      if (view.secondaryProbe) {
+        const {rows:otherRows,revised:otherRevision,trackingThrough:otherCutoff} = view.secondaryData;
+        details.push(view.secondaryProbe.name + ' ' + dateFormatter.format(new Date(otherRows[0][0])) + ' – ' +
+          dateFormatter.format(new Date(otherRows.at(-1)[0])));
+        if (otherRevision !== revised) details.push(text('solutionDate') + ' ' + dateFormatter.format(new Date(otherRevision)));
+        if (otherCutoff && otherCutoff !== trackingThrough) {
+          details.push(text('trackingCutoff') + ' ' + dateFormatter.format(new Date(otherCutoff)));
+        }
+      } else if (view.secondaryData) {
         details.push(text('mioSource') + ' · ' + text('solutionDate') + ' ' +
           dateFormatter.format(new Date(view.secondaryData.revised)));
       }
@@ -582,25 +589,34 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
           (index === 0 ? 'M' : 'L') + project(x, y, z).map(value => value.toFixed(2)).join(' '))};
       }
 
-      const {rows,trackingThrough,forecastAfter = trackingThrough} = view.data;
-      const cutoff = Date.parse(forecastAfter) + DAY_MS;
-      routeTracks = [];
-      if (cutoff <= rows[0][0]) {
-        routeTracks.push(track(rows, true));
-      } else if (cutoff <= rows.at(-1)[0]) {
-        const firstPrediction = rows.findIndex(row => row[0] >= cutoff);
-        const boundary = positionAt(rows, new Date(cutoff));
-        const boundaryRow = [cutoff, boundary.x, boundary.y, boundary.z];
-        routeTracks.push(track([...rows.slice(0, firstPrediction), boundaryRow], false));
-        const firstAfter = rows[firstPrediction][0] === cutoff ? firstPrediction + 1 : firstPrediction;
-        routeTracks.push(track([boundaryRow, ...rows.slice(firstAfter)], true));
-      } else {
-        routeTracks.push(track(rows, false));
+      function addTracks({rows,trackingThrough,forecastAfter = trackingThrough}, secondary = false) {
+        const cutoff = Date.parse(forecastAfter) + DAY_MS;
+        if (cutoff <= rows[0][0]) {
+          routeTracks.push(track(rows, true, secondary));
+        } else if (cutoff <= rows.at(-1)[0]) {
+          const firstPrediction = rows.findIndex(row => row[0] >= cutoff);
+          const boundary = positionAt(rows, new Date(cutoff));
+          const boundaryRow = [cutoff, boundary.x, boundary.y, boundary.z];
+          routeTracks.push(track([...rows.slice(0, firstPrediction), boundaryRow], false, secondary));
+          const firstAfter = rows[firstPrediction][0] === cutoff ? firstPrediction + 1 : firstPrediction;
+          routeTracks.push(track([boundaryRow, ...rows.slice(firstAfter)], true, secondary));
+        } else {
+          routeTracks.push(track(rows, false, secondary));
+        }
       }
+
+      routeTracks = [];
+      addTracks(view.data);
       if (view.secondaryData) {
-        routeTracks.push(track(view.secondaryData.rows, true, true));
-        secondaryProbe = marker(spacecraft, 'Mio', 5, 'mission-mio');
-        spacecraftArt.mount(secondaryProbe.firstElementChild,'mio',17);
+        const {name,artwork} = view.secondaryProbe || {name:'Mio',artwork:'mio'};
+        if (view.secondaryProbe) {
+          addTracks(view.secondaryData, true);
+        } else {
+          routeTracks.push(track(view.secondaryData.rows, true, true));
+        }
+        secondaryProbe = marker(spacecraft,name,5,'mission-mio');
+        spacecraftArt.mount(secondaryProbe.firstElementChild,artwork,17);
+        if (view.secondaryProbe) secondaryProbe.querySelector('text').setAttribute('y',19);
       }
       routeOverview.setAttribute('d', routeTracks.map(route => route.commands.join(' ')).join(' '));
     }
@@ -608,7 +624,8 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
     function drawElapsedRoute(selected) {
       const tracked = [];
       const predicted = [];
-      let mio = '';
+      let secondaryPrediction = '';
+      let secondaryTracked = '';
       for (const {rows, forecast, secondary, commands} of routeTracks) {
         const firstFuture = rows.findIndex(row => row[0] > selected);
         if (firstFuture === 0) {
@@ -621,14 +638,16 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
             ' L' + project(point.x, point.y, point.z).map(value => value.toFixed(2)).join(' ');
         }
         if (secondary) {
-          mio = segment;
+          if (forecast) secondaryPrediction = segment;
+          else secondaryTracked = segment;
         } else {
           (forecast ? predicted : tracked).push(segment);
         }
       }
       trackedPath.setAttribute('d', tracked.join(' '));
       predictedPath.setAttribute('d', predicted.join(' '));
-      mioPath.setAttribute('d', mio);
+      mioPath.setAttribute('d', secondaryPrediction);
+      secondaryTrackedPath.setAttribute('d', secondaryTracked);
     }
 
     function select(config) {
@@ -692,7 +711,7 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
         if (view.targetData) {
           distances.push(...view.targetData.rows.map(projectedDistance));
         }
-        const extent = Math.max(view.radius || 0, ...distances, ...(planets || []).map(key => planetRadii[key]));
+        const extent = view.frameExtent || Math.max(view.radius || 0, ...distances, ...(planets || []).map(key => planetRadii[key]));
         scale = 145 / extent;
         if (view.radius) {
           centerRadius = Math.max(4, view.radius * scale);
@@ -977,25 +996,26 @@ window.PLANETENUHR_SPACE_MISSION_ANIMATION = (() => {
           label:targetName(),radius:markerRadii[view.targetBody] || 5,point:[target.x,target.y,target.z]});
       }
       if (view.secondaryData) {
-        const mio = positionAt(view.secondaryData.rows,date);
-        if (mio) {
-          objects[1].artwork = 'mpo';
-          objects.push({key:'mio',kind:'secondary',artwork:'mio',label:'Mio',radius:2.5,point:[mio.x,mio.y,mio.z]});
-        } else {
+        const other = positionAt(view.secondaryData.rows,date);
+        const {name,artwork} = view.secondaryProbe || {name:'Mio',artwork:'mio'};
+        if (other) {
+          if (!view.secondaryProbe) objects[1].artwork = 'mpo';
+          objects.push({key:artwork,kind:'secondary',artwork,label:name,radius:2.5,point:[other.x,other.y,other.z]});
+        } else if (!view.secondaryProbe) {
           objects[1].label = 'MPO + Mio';
         }
       }
       const tracks = routeTracks.map(track => {
         let kind = 'tracked';
         if (track.secondary) {
-          kind = 'secondary';
+          kind = track.forecast ? 'secondary' : 'secondaryTracked';
         } else if (track.forecast) {
           kind = 'predicted';
         }
         return {rows:track.rows,kind};
       });
       const scene = {key:view,axes,timestamp,tracks,orbits:spatialOrbits,objects,
-        targetOrbit:spatialTargetOrbit,scale:scale * 640 / plot.viewBox.baseVal.width};
+        targetOrbit:spatialTargetOrbit,scale:scale * 640 / plot.viewBox.baseVal.width,twinProbes:Boolean(view.secondaryProbe)};
       if (view.planets || view.oblique) scene.planeRadius = 145 / scale;
       if (view.oblique && (bodies.length || targetMarker)) scene.labelPlanets = true;
       if (view.oblique) scene.guide = point;
