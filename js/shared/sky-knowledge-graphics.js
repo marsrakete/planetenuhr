@@ -29,6 +29,10 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS = (() => {
       const scene = config.scenes[sceneId];
       const fragment = document.importNode(document.getElementById('knowledgeGraphicTemplate').content, true);
       const svg = fragment.querySelector('svg');
+      if (scene.portrait) {
+        svg.setAttribute('viewBox', '0 0 320 372');
+        svg.classList.add('knowledge-drawing-portrait');
+      }
       svg.setAttribute('aria-label', scene.caption[language]);
       scene.shapes.forEach(shape => {
         const primitive = document.importNode(document.getElementById('knowledgeGraphic-' + shape.tag).content, true);

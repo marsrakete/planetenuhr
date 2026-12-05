@@ -1,5 +1,6 @@
 /** Static teaching diagrams: localized copy and SVG geometry, independent of date and place.
- * Coordinates use a 360 × 158 viewBox. Captions explain the scientific meaning and scale limits.
+ * Coordinates use a 360 × 158 viewBox, or 320 × 372 for portrait scenes.
+ * Captions explain the scientific meaning and scale limits.
  * Sources live with the matching entries in mnemonics-config.js. No live sky positions.
  */
 window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
@@ -50,7 +51,10 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "comet-tails": "comet-tails",
     "mars-retrograde": "mars-retrograde",
     "stellar-absorption": "stellar-absorption",
-    "coronagraph": "coronagraph"
+    "coronagraph": "coronagraph",
+    "cosmic-wood": "cosmic-wood",
+    "cosmic-carbon": "cosmic-carbon",
+    "cosmic-iron": "cosmic-iron"
   },
   scenes: {
     "planets": {
@@ -806,6 +810,105 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"text","attrs":{"x":313,"y":40,"font-size":13,"text-anchor":"middle"},"text":{"de":"Planet","en":"Planet","fr":"Planète"}},
         {"tag":"text","attrs":{"x":83,"y":137,"font-size":14,"text-anchor":"middle"},"text":{"de":"Ohne Maske","en":"Without a mask","fr":"Sans masque"}},
         {"tag":"text","attrs":{"x":265,"y":137,"font-size":14,"text-anchor":"middle"},"text":{"de":"Mit Koronograf","en":"With a coronagraph","fr":"Avec coronographe"}}
+      ]
+    },
+    "cosmic-wood": {
+      portrait: true,
+      caption: {"de":"Nanodiamanten wurden in Meteoriten nachgewiesen. Die Grafik zeigt sie stark vergrößert.","en":"Nanodiamonds have been found in meteorites. They are greatly enlarged in this diagram.","fr":"Des nanodiamants ont été trouvés dans des météorites. Ils sont fortement agrandis sur ce schéma."},
+      shapes: [
+        {"tag":"circle","attrs":{"cx":17,"cy":21,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":59,"cy":39,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":146,"cy":27,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":269,"cy":28,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":296,"cy":73,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":24,"cy":143,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":280,"cy":181,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":306,"cy":227,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":18,"cy":254,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":146,"cy":279,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":287,"cy":286,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":55,"cy":330,"r":1.3,"fill":"#647898"}},
+        {"tag":"circle","attrs":{"cx":303,"cy":340,"r":1.3,"fill":"#647898"}},
+        {"tag":"path","attrs":{"d":"M 38 116 H 146 M 174 116 H 282 M 160 110 V 123 M 38 257 H 146 M 174 257 H 282 M 160 251 V 264","fill":"none","stroke":"#344764"}},
+        {"tag":"path","attrs":{"d":"M 60 59 L 72 43 L 101 40 L 116 52 L 111 70 L 87 81 L 65 73Z","fill":"#b78330","stroke":"#f1c96e"}},
+        {"tag":"path","attrs":{"d":"M 72 43 L 84 58 L 101 40 M 60 59 L 84 58 L 87 81 M 84 58 L 116 52 L 111 70Z","fill":"#e5b356","stroke":"#eec577"}},
+        {"tag":"path","attrs":{"d":"M -37 -5 L -24 -24 L 0 -29 L 29 -19 L 39 -1 L 25 21 L -4 28 L -28 19Z","fill":"#625c65","stroke":"#a49aa2","transform":"translate(220 59) scale(0.87)"}},
+        {"tag":"path","attrs":{"d":"M -24 -24 L -12 -6 L 11 -12 L 0 -29 M -12 -6 L -26 11 L -4 28 L 1 10 L 25 21 M 11 -12 L 1 10 L 30 1 L 39 -1","fill":"none","stroke":"#8b808d","transform":"translate(220 59) scale(0.87)"}},
+        {"tag":"path","attrs":{"d":"M 211 49 L 224 47 L 232 55 L 222 70 L 209 58Z","fill":"#78bde1","stroke":"#cbecff"}},
+        {"tag":"path","attrs":{"d":"M 211 49 L 222 70 L 224 47 M 209 58 L 232 55","fill":"none","stroke":"#d7f0ff"}},
+        {"tag":"text","attrs":{"x":88,"y":100,"font-size":15,"text-anchor":"middle"},"text":{"de":"Gold","en":"Gold","fr":"Or"}},
+        {"tag":"text","attrs":{"x":223,"y":100,"font-size":15,"text-anchor":"middle"},"text":{"de":"Nanodiamanten","en":"Nanodiamonds","fr":"Nanodiamants"}},
+        {"tag":"g","attrs":{"transform":"translate(81 184)"},"body":"earth","radius":39},
+        {"tag":"path","attrs":{"d":"M 132 224 H 192 M 161 222 V 172 M 161 192 L 148 179 M 161 195 L 174 179","fill":"none","stroke":"#c99a69"}},
+        {"tag":"path","attrs":{"d":"M 137 183 C 127 182 128 165 140 161 C 139 150 151 145 158 150 C 170 139 182 150 183 158 C 199 161 195 179 186 181 C 171 189 152 188 137 183Z","fill":"#406b56","stroke":"#83ac84"}},
+        {"tag":"path","attrs":{"d":"M 161 194 V 167 M 161 181 L 151 174 M 161 185 L 175 172","fill":"none","stroke":"#b48d62"}},
+        {"tag":"path","attrs":{"d":"M -38 -3 C -39 -23 -23 -35 -3 -36 C 21 -40 39 -24 40 -6 C 43 14 29 32 9 36 C -14 42 -35 29 -38 -3Z","fill":"#70452e","stroke":"#b17c54","transform":"translate(243 182) scale(1.02)"}},
+        {"tag":"circle","attrs":{"cx":0,"cy":0,"r":33,"fill":"#cb975f","stroke":"#e1b380","transform":"translate(243 182) scale(1.02)"}},
+        {"tag":"path","attrs":{"d":"M -27 1 C -30 -18 -14 -29 3 -28 C 21 -27 31 -14 28 1 C 27 17 10 29 -5 26 C -18 25 -27 15 -27 1Z M -21 0 C -22 -12 -10 -23 2 -22 C 15 -22 24 -12 23 0 C 22 13 10 22 -2 21 C -13 21 -20 11 -21 0Z M -15 1 C -16 -9 -7 -16 2 -16 C 12 -16 18 -8 17 0 C 16 9 8 15 0 15 C -9 15 -15 9 -15 1Z M -9 0 C -8 -9 3 -13 9 -7 C 17 3 4 14 -5 8 C -8 6 -9 3 -9 0Z M -3 1 Q 2 -5 6 0 Q 5 5 1 5 M 15 14 L 30 25","fill":"none","stroke":"#805137","transform":"translate(243 182) scale(1.02)"}},
+        {"tag":"text","attrs":{"x":160,"y":244,"font-size":15,"text-anchor":"middle"},"text":{"de":"Erde · Baum · Holz","en":"Earth · Tree · Wood","fr":"Terre · Arbre · Bois"}},
+        {"tag":"circle","attrs":{"cx":87,"cy":309,"r":17,"fill":"#5d4355","stroke":"#a67c95"}},
+        {"tag":"path","attrs":{"d":"M 76 297 Q 82 309 99 316 M 72 310 Q 85 310 95 324","fill":"none","stroke":"#87596f"}},
+        {"tag":"circle","attrs":{"cx":161,"cy":307,"r":23,"fill":"#334d6b","stroke":"#7392ab"}},
+        {"tag":"path","attrs":{"d":"M 141 300 Q 162 288 181 301 M 140 312 Q 159 302 183 311 M 147 324 Q 163 316 176 323","fill":"none","stroke":"#577491"}},
+        {"tag":"circle","attrs":{"cx":234,"cy":309,"r":15,"fill":"#5e544a","stroke":"#a69a84"}},
+        {"tag":"path","attrs":{"d":"M 222 302 Q 233 298 244 303 M 220 314 Q 233 310 247 313","fill":"none","stroke":"#8b7b68"}},
+        {"tag":"text","attrs":{"x":160,"y":355,"font-size":15,"text-anchor":"middle"},"text":{"de":"Holz auf anderen Welten?","en":"Wood on other worlds?","fr":"Du bois sur d’autres mondes ?"}}
+      ]
+    },
+    "cosmic-carbon": {
+      caption: {"de":"Holz enthält Kohlenstoff. Die Gitter zeigen schematisch die Schichten im Graphit und die räumlichen Bindungen im Diamanten.","en":"Wood contains carbon. The diagrams show graphite’s layers and diamond’s three-dimensional bonds.","fr":"Le bois contient du carbone. Les schémas montrent les couches du graphite et les liaisons tridimensionnelles du diamant."},
+      shapes: [
+        {"tag":"path","attrs":{"d":"M 118 26 V 110 M 240 26 V 110","fill":"none","stroke":"#344764"}},
+        {"tag":"path","attrs":{"d":"M -38 -3 C -39 -23 -23 -35 -3 -36 C 21 -40 39 -24 40 -6 C 43 14 29 32 9 36 C -14 42 -35 29 -38 -3Z","fill":"#70452e","stroke":"#b17c54","transform":"translate(59 68) scale(0.99)"}},
+        {"tag":"circle","attrs":{"cx":0,"cy":0,"r":33,"fill":"#cb975f","stroke":"#e1b380","transform":"translate(59 68) scale(0.99)"}},
+        {"tag":"path","attrs":{"d":"M -27 1 C -30 -18 -14 -29 3 -28 C 21 -27 31 -14 28 1 C 27 17 10 29 -5 26 C -18 25 -27 15 -27 1Z M -21 0 C -22 -12 -10 -23 2 -22 C 15 -22 24 -12 23 0 C 22 13 10 22 -2 21 C -13 21 -20 11 -21 0Z M -15 1 C -16 -9 -7 -16 2 -16 C 12 -16 18 -8 17 0 C 16 9 8 15 0 15 C -9 15 -15 9 -15 1Z M -9 0 C -8 -9 3 -13 9 -7 C 17 3 4 14 -5 8 C -8 6 -9 3 -9 0Z M -3 1 Q 2 -5 6 0 Q 5 5 1 5 M 15 14 L 30 25","fill":"none","stroke":"#805137","transform":"translate(59 68) scale(0.99)"}},
+        {"tag":"path","attrs":{"d":"M 141 55 L 158 42 H 191 L 220 52 L 201 66 H 167Z M 158 42 L 167 66 M 191 42 L 201 66 M 150 49 L 210 59 M 141 73 L 158 60 M 141 73 L 167 84 H 201 L 220 70 M 148 77 L 210 77 M 141 91 L 167 103 H 201 L 220 89 M 155 98 L 208 97","fill":"none","stroke":"#879bb4"}},
+        {"tag":"circle","attrs":{"cx":141,"cy":55,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":158,"cy":42,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":191,"cy":42,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":220,"cy":52,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":167,"cy":66,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":201,"cy":66,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":141,"cy":73,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":220,"cy":70,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":167,"cy":84,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":201,"cy":84,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":141,"cy":91,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":220,"cy":89,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":167,"cy":103,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":201,"cy":103,"r":2.4,"fill":"#c0cddd"}},
+        {"tag":"path","attrs":{"d":"M 300 69 L 300 38 L 270 57 L 300 69 L 322 52 L 300 38 M 300 69 L 304 96 L 270 82 L 270 57 M 304 96 L 332 83 L 322 52 M 300 69 L 332 83","fill":"none","stroke":"#79afd1"}},
+        {"tag":"circle","attrs":{"cx":300,"cy":69,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":300,"cy":38,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":270,"cy":57,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":322,"cy":52,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":304,"cy":96,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":270,"cy":82,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":332,"cy":83,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"text","attrs":{"x":59,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Holz","en":"Wood","fr":"Bois"}},
+        {"tag":"text","attrs":{"x":180,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Graphit","en":"Graphite","fr":"Graphite"}},
+        {"tag":"text","attrs":{"x":300,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Diamant","en":"Diamond","fr":"Diamant"}}
+      ]
+    },
+    "cosmic-iron": {
+      caption: {"de":"Schematischer Vergleich eines Sterns in seiner späten Entwicklung, eines Eisenmeteoriten und des Erdinneren.","en":"Schematic comparison of a late-stage star, an iron meteorite and Earth’s interior.","fr":"Comparaison schématique d’une étoile en fin de vie, d’une météorite de fer et de l’intérieur de la Terre."},
+      shapes: [
+        {"tag":"path","attrs":{"d":"M 119 26 V 111 M 240 26 V 111","fill":"none","stroke":"#344764"}},
+        {"tag":"circle","attrs":{"cx":60,"cy":66,"r":43,"fill":"#653645","stroke":"#9b554b"}},
+        {"tag":"circle","attrs":{"cx":60,"cy":66,"r":34,"fill":"#ab5747","stroke":"#d5925f"}},
+        {"tag":"circle","attrs":{"cx":60,"cy":66,"r":24,"fill":"#db8b52","stroke":"#f1ad6b"}},
+        {"tag":"circle","attrs":{"cx":60,"cy":66,"r":16,"fill":"#edb573","stroke":"#ffcc8f"}},
+        {"tag":"circle","attrs":{"cx":60,"cy":66,"r":8,"fill":"#ffdfaa"}},
+        {"tag":"path","attrs":{"d":"M -37 -5 L -24 -24 L 0 -29 L 29 -19 L 39 -1 L 25 21 L -4 28 L -28 19Z","fill":"#625c65","stroke":"#a49aa2","transform":"translate(180 66) scale(1.03)"}},
+        {"tag":"path","attrs":{"d":"M -24 -24 L -12 -6 L 11 -12 L 0 -29 M -12 -6 L -26 11 L -4 28 L 1 10 L 25 21 M 11 -12 L 1 10 L 30 1 L 39 -1","fill":"none","stroke":"#8b808d","transform":"translate(180 66) scale(1.03)"}},
+        {"tag":"path","attrs":{"d":"M 151 52 L 195 78 M 148 61 L 184 86 M 168 41 L 206 65 M 161 77 L 190 49 M 170 82 L 196 56 M 180 85 L 203 63","fill":"none","stroke":"#b7adb7"}},
+        {"tag":"g","attrs":{"transform":"translate(299 66)"},"body":"earth","radius":39},
+        {"tag":"path","attrs":{"d":"M 299 66 L 326 38 A 39 39 0 0 1 326 94Z","fill":"#a3513f","stroke":"#d79561"}},
+        {"tag":"path","attrs":{"d":"M 299 66 L 318 46 A 28 28 0 0 1 318 86Z","fill":"#dd8854"}},
+        {"tag":"path","attrs":{"d":"M 299 66 L 308 57 A 13 13 0 0 1 308 75Z","fill":"#f6c880"}},
+        {"tag":"text","attrs":{"x":62,"y":132,"font-size":13,"text-anchor":"middle"},"text":{"de":"Massereicher Stern","en":"Massive star","fr":"Étoile massive"}},
+        {"tag":"text","attrs":{"x":180,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Eisenmeteorit","en":"Iron meteorite","fr":"Météorite de fer"}},
+        {"tag":"text","attrs":{"x":299,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Erdkern","en":"Earth’s core","fr":"Noyau terrestre"}}
       ]
     }
   }

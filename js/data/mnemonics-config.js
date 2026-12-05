@@ -1054,6 +1054,48 @@ window.PLANETENUHR_MNEMONICS = {
         "fr": {"title":"Pourquoi les télescopes masquent parfois une étoile","explanation":"L’éclat d’une étoile peut masquer un compagnon proche sur une image. Un coronographe atténue la lumière de l’étoile. Des objets plus faibles, comme une planète ou un disque de poussière, peuvent alors devenir visibles."}
       },
       "sources": [{"label":"NASA · Webb’s Scientific Instruments","url":"https://science.nasa.gov/mission/webb/science-overview/science-explainers/webbs-scientific-instruments/"}]
+    },
+    {
+      "id": "cosmic-wood",
+      "kind": "material",
+      "texts": {
+        "de": {"title":"Seltener als Gold?","subtitle":"Warum Holz im Universum etwas Besonderes ist","explanation":"Gold und winzige Diamanten kommen auch außerhalb der Erde vor. Holz entsteht beim Wachstum verholzender Pflanzen. Die Erde ist der einzige bekannte Himmelskörper mit Bäumen.","closing":"Was auf der Erde alltäglich ist, kann im Kosmos eine Kostbarkeit sein.","note":"Ob es anderswo Holz gibt, wissen wir nicht."},
+        "en": {"title":"Rarer than gold?","subtitle":"Why wood is special in the universe","explanation":"Gold and tiny diamonds occur beyond Earth. Wood forms as woody plants grow. Earth is the only world known to have trees.","closing":"What is commonplace on Earth may be precious in the cosmos.","note":"We do not know whether wood exists elsewhere."},
+        "fr": {"title":"Plus rare que l’or ?","subtitle":"Pourquoi le bois est singulier dans l’Univers","explanation":"L’or et de minuscules diamants existent hors de la Terre. Le bois se forme pendant la croissance des plantes ligneuses. La Terre est le seul astre connu où poussent des arbres.","closing":"Ce qui est ordinaire sur Terre peut être précieux dans le cosmos.","note":"On ignore si le bois existe ailleurs."}
+      },
+      "sources": [
+        {"label":"NASA · Cosmic gold","url":"https://science.nasa.gov/universe/stars/neutron-stars/magnetars/where-does-gold-come-from-nasa-data-has-clues/"},
+        {"label":"NASA · Meteoritic nanodiamonds","url":"https://ntrs.nasa.gov/citations/20030111202"},
+        {"label":"NASA · Astrobiology","url":"https://astrobiology.nasa.gov/about/"}
+      ]
+    },
+    {
+      "id": "cosmic-carbon",
+      "kind": "material",
+      "texts": {
+        "de": {"title":"Was haben Holz und Diamant gemeinsam?","subtitle":"Kohlenstoff in Bindung und Kristall","explanation":"Im Holz steckt Kohlenstoff in Verbindungen wie Zellulose. Graphit und Diamant bestehen aus Kohlenstoff. Im Graphit sind die Atome in Schichten angeordnet, im Diamanten bilden sie ein räumliches Netzwerk."},
+        "en": {"title":"What do wood and diamond have in common?","subtitle":"Carbon in compounds and crystals","explanation":"Wood contains carbon in compounds such as cellulose. Graphite and diamond consist of carbon. In graphite the atoms form layers, while in diamond they form a three-dimensional network."},
+        "fr": {"title":"Quel point commun entre le bois et le diamant ?","subtitle":"Le carbone dans les composés et les cristaux","explanation":"Dans le bois, le carbone entre dans la composition de substances comme la cellulose. Le graphite et le diamant sont faits de carbone. Dans le graphite, les atomes forment des couches. Dans le diamant, ils forment un réseau tridimensionnel."}
+      },
+      "sources": [
+        {"label":"NIH PubChem · Carbon","url":"https://pubchem.ncbi.nlm.nih.gov/element/Carbon"},
+        {"label":"NIH PubChem · Cellulose","url":"https://pubchem.ncbi.nlm.nih.gov/compound/Cellulose"},
+        {"label":"IUPAC · Diamond","url":"https://goldbook.iupac.org/terms/view/D01671"}
+      ]
+    },
+    {
+      "id": "cosmic-iron",
+      "kind": "material",
+      "texts": {
+        "de": {"title":"Vom Stern in den Erdkern?","subtitle":"Eisen im Kosmos","explanation":"In massereichen Sternen entstehen gegen Ende ihres Lebens Atomkerne der Eisengruppe. Viele Eisenmeteoriten sind Bruchstücke der Metallkerne kleiner Himmelskörper. Auch der Erdkern besteht überwiegend aus Eisen."},
+        "en": {"title":"From a star to Earth’s core?","subtitle":"Iron in the cosmos","explanation":"Massive stars produce iron-group nuclei late in their lives. Many iron meteorites are fragments of small bodies’ metallic cores. Earth’s core is also mostly iron."},
+        "fr": {"title":"D’une étoile au noyau terrestre ?","subtitle":"Le fer dans le cosmos","explanation":"En fin de vie, les étoiles massives produisent des noyaux du groupe du fer. De nombreuses météorites de fer sont des fragments de noyaux métalliques de petits astres. Le noyau terrestre est lui aussi principalement composé de fer."}
+      },
+      "sources": [
+        {"label":"NASA · Massive stars","url":"https://science.nasa.gov/exoplanets/stars/"},
+        {"label":"Lunar and Planetary Institute · Meteorite origins","url":"https://www.lpi.usra.edu/science/kring/epo_web/meteorites/origin.html"},
+        {"label":"NASA · Earth facts","url":"https://science.nasa.gov/earth/facts/"}
+      ]
     }
   ]
 };

@@ -39,9 +39,11 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
     const quote = fragment.querySelector('[data-knowledge-original]');
     const subtitle = fragment.querySelector('[data-knowledge-subtitle]');
     const explanation = fragment.querySelector('[data-knowledge-explanation]');
+    const closing = fragment.querySelector('[data-knowledge-closing]');
     const note = fragment.querySelector('[data-knowledge-note]');
     const own = fragment.querySelector('[data-knowledge-own]');
     const sourceList = fragment.querySelector('[data-knowledge-sources]');
+    const previousButton = document.getElementById('knowledgePrevious');
     const nextButton = document.getElementById('knowledgeNext');
     const graphics = window.PLANETENUHR_KNOWLEDGE_GRAPHICS.create(
       fragment.querySelector('[data-knowledge-graphic]'), dependencies.artwork, dependencies.spacecraftArtwork
@@ -87,21 +89,23 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
       document.getElementById('knowledgeCategory').textContent = labels['knowledge_kind_' + entry.kind];
       document.getElementById('knowledgeCounter').textContent = labels.knowledge_counter
         .replace('{current}', String(cursor + 1)).replace('{total}', String(entries.length));
-      nextButton.textContent = labels.knowledge_next;
+      previousButton.textContent = '‹ ' + labels.knowledge_previous;
+      previousButton.setAttribute('aria-label', labels.knowledge_previous);
+      previousButton.disabled = cursor === 0;
+      nextButton.textContent = labels.knowledge_next + ' ›';
       nextButton.setAttribute('aria-label', labels.knowledge_next);
       document.getElementById('knowledgeSourceLabel').textContent = labels.knowledge_sources;
       title.textContent = copy.title;
       quote.hidden = !entry.original;
-      subtitle.hidden = true;
+      subtitle.hidden = !copy.subtitle || entry.original?.language === language;
+      subtitle.textContent = copy.subtitle || '';
       if (entry.original) {
         quote.textContent = entry.original.text;
         quote.lang = entry.original.language;
-        if (entry.original.language !== language && copy.subtitle) {
-          subtitle.textContent = copy.subtitle;
-          subtitle.hidden = false;
-        }
       }
       explanation.textContent = copy.explanation;
+      closing.hidden = !copy.closing;
+      closing.textContent = copy.closing || '';
       note.hidden = !copy.note;
       note.textContent = copy.note || '';
       own.hidden = !entry.ownWording;
@@ -122,6 +126,11 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
       render();
     }
 
+    previousButton.addEventListener('click', () => {
+      if (cursor === 0) return;
+      cursor -= 1;
+      render();
+    });
     nextButton.addEventListener('click', next);
     render();
     return { render };

@@ -3,8 +3,15 @@
 .knowledge-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; width:100%; }
 .knowledge-meta { display:grid; gap:3px; color:var(--muted); font-size:var(--font-note); line-height:var(--line-note); }
 .knowledge-meta small { font-size:var(--font-note); font-variant-numeric:tabular-nums; line-height:var(--line-note); }
-.knowledge-next { min-height:44px; margin:0; padding:8px 14px; border:1px solid var(--accent); border-radius:9px; background:var(--accent); color:#fff; font:inherit; font-size:var(--font-control); cursor:pointer; line-height:var(--line-control); }
-.knowledge-next:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.knowledge-navigation { display:flex; flex-wrap:wrap; gap:8px; }
+.knowledge-navigation button { min-height:44px; margin:0; padding:8px 14px; border:1px solid var(--accent); border-radius:9px; font:inherit; font-size:var(--font-control); cursor:pointer; line-height:var(--line-control); }
+.knowledge-next { background:var(--accent); color:#fff; }
+.knowledge-previous { background:var(--card); color:var(--accent); }
+.knowledge-previous:disabled { border-color:var(--border); color:var(--muted); cursor:default; }
+.knowledge-navigation button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media (max-width:420px) {
+  .knowledge-meta { flex-basis:100%; }
+}
 .knowledge-content { width:100%; min-width:0; }
 .knowledge-entry { display:flex; flex-direction:column; align-items:stretch; gap:12px; min-height:230px; text-align:left; overflow-wrap:anywhere; }
 .knowledge-entry [hidden] { display:none; }
@@ -38,4 +45,6 @@
   stroke-linejoin:round;
 }
 .knowledge-graphic figcaption { margin:7px 0 0; color:var(--muted); font-size:var(--font-note); line-height:var(--line-note); }
+.knowledge-drawing-portrait { max-width:320px; background:#090f20; }
+.knowledge-closing { margin:0; font-size:var(--font-body); line-height:var(--line-body); font-style:italic; }
 .knowledge-earth-unshadowed [data-earth-shadow] { display:none; }

@@ -599,7 +599,7 @@ async function checkRetrogradeCalculation(browser, url){
   }
 }
 
-/** Checks the extreme-object entries and Voyager artwork in the knowledge rotation.
+/** Checks material and extreme-object diagrams and Voyager artwork in the knowledge rotation.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} url Dashboard origin.
  * @returns {Promise<void>} Resolves when every entry renders with readable diagram labels and sources.
@@ -614,10 +614,27 @@ async function checkKnowledgeDiagrams(browser, url){
       await page.goto(url + '/?topic=all&lang=' + language, {waitUntil:'domcontentloaded'});
       const card = page.locator('[data-help-key="sky_knowledge"]');
       await card.locator('svg.knowledge-drawing').waitFor({state:'visible'});
+      const previous = card.locator('#knowledgePrevious');
+      const next = card.locator('#knowledgeNext');
+      assert.equal(await previous.isDisabled(), true, language);
+      const firstId = await card.getAttribute('data-knowledge-id');
+      await next.click();
+      assert.notEqual(await card.getAttribute('data-knowledge-id'), firstId, language);
+      const previousBox = await previous.boundingBox();
+      const nextBox = await next.boundingBox();
+      const metaBox = await card.locator('.knowledge-meta').boundingBox();
+      const cardBox = await card.boundingBox();
+      assert.ok(previousBox.height >= 44 && nextBox.height >= 44, language);
+      assert.equal(previousBox.y, nextBox.y, language);
+      assert.ok(previousBox.y >= metaBox.y + metaBox.height, language);
+      assert.ok(previousBox.x >= cardBox.x && nextBox.x + nextBox.width <= cardBox.x + cardBox.width, language);
+      await previous.click();
+      assert.equal(await card.getAttribute('data-knowledge-id'), firstId, language);
+      assert.equal(await previous.isDisabled(), true, language);
       const shown = await card.evaluate(node => {
         const entries = window.PLANETENUHR_MNEMONICS.entries;
         const labels = window.PLANETENUHR_TRANSLATIONS[document.documentElement.lang];
-        const extremeIds = new Set(entries.filter(entry => entry.kind === 'extreme').map(entry => entry.id));
+        const diagramEntries = new Map(entries.filter(entry => ['extreme', 'material'].includes(entry.kind)).map(entry => [entry.id, entry]));
         const rendered = [];
         let voyagerArtwork = [];
         const next = node.querySelector('#knowledgeNext');
@@ -627,7 +644,10 @@ async function checkKnowledgeDiagrams(browser, url){
             voyagerArtwork = [...node.querySelectorAll('.knowledge-drawing .spacecraft-artwork use')]
               .map(symbol => symbol.getAttribute('href'));
           }
-          if (extremeIds.has(knowledgeId)) {
+          if (diagramEntries.has(knowledgeId)) {
+            const entry = diagramEntries.get(knowledgeId);
+            const subtitle = node.querySelector('[data-knowledge-subtitle]');
+            const closing = node.querySelector('[data-knowledge-closing]');
             const plot = node.querySelector('.knowledge-drawing');
             const bounds = plot.viewBox.baseVal;
             const fits = Array.from(plot.querySelectorAll('text')).every(label => {
@@ -636,9 +656,12 @@ async function checkKnowledgeDiagrams(browser, url){
             });
             rendered.push({
               id:knowledgeId,
-              category:node.querySelector('#knowledgeCategory').textContent === labels.knowledge_kind_extreme,
+              category:node.querySelector('#knowledgeCategory').textContent === labels['knowledge_kind_' + entry.kind],
               caption:Boolean(node.querySelector('figcaption').textContent),
-              sources:node.querySelectorAll('.knowledge-sources a').length,
+              sources:node.querySelectorAll('.knowledge-sources a').length === entry.sources.length,
+              portrait:bounds.height > bounds.width,
+              subtitle:!subtitle.hidden,
+              closing:!closing.hidden,
               fits
             });
           }
@@ -646,10 +669,16 @@ async function checkKnowledgeDiagrams(browser, url){
         }
         return {rendered,voyagerArtwork};
       });
-      assert.deepEqual(shown.rendered.map(entry => entry.id).sort(), ['black-holes','gravitational-waves','neutron-stars-pulsars','supernovae']);
-      assert.ok(shown.rendered.every(entry => entry.category && entry.caption && entry.sources === 2 && entry.fits), language);
+      assert.deepEqual(shown.rendered.map(entry => entry.id).sort(), ['black-holes','cosmic-carbon','cosmic-iron','cosmic-wood','gravitational-waves','neutron-stars-pulsars','supernovae']);
+      for (const entry of shown.rendered) {
+        assert.ok(entry.category && entry.caption && entry.sources && entry.fits, language + ' ' + entry.id);
+        assert.equal(entry.subtitle, entry.id.startsWith('cosmic-'));
+        assert.equal(entry.closing, entry.id === 'cosmic-wood');
+        assert.equal(entry.portrait, entry.id === 'cosmic-wood');
+      }
       assert.equal(shown.voyagerArtwork.length,2,language);
       assert.ok(shown.voyagerArtwork.every(href => href.startsWith('assets/images/spacecraft.svg?') && href.endsWith('#voyager')), language);
+      assert.equal(await previous.isDisabled(), true, language);
     }
     assert.deepEqual(errors, [], 'Browser initialization/runtime errors');
   } finally {
