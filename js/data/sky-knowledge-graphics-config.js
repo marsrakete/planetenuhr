@@ -54,7 +54,10 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "coronagraph": "coronagraph",
     "cosmic-wood": "cosmic-wood",
     "cosmic-carbon": "cosmic-carbon",
-    "cosmic-iron": "cosmic-iron"
+    "cosmic-iron": "cosmic-iron",
+    "meteor-shower-radiant": "meteor-shower-radiant",
+    "moon-apparent-size": "moon-apparent-size",
+    "solstice-sunset": "solstice-sunset"
   },
   scenes: {
     "planets": {
@@ -888,6 +891,56 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"text","attrs":{"x":59,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Holz","en":"Wood","fr":"Bois"}},
         {"tag":"text","attrs":{"x":180,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Graphit","en":"Graphite","fr":"Graphite"}},
         {"tag":"text","attrs":{"x":300,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Diamant","en":"Diamond","fr":"Diamant"}}
+      ]
+    },
+    "meteor-shower-radiant": {
+      caption: {"de":"Links kreuzt die Erde eine Staubspur. Rechts zeigen die verlängerten Leuchtspuren zurück zum Radianten. Beide Ansichten sind schematisch.","en":"Left: Earth crosses a trail of dust. Right: tracing the meteor streaks backward leads to the radiant. Both views are schematic.","fr":"À gauche, la Terre traverse une traînée de poussière. À droite, les traces prolongées vers l’arrière convergent vers le radiant. Les deux vues sont schématiques."},
+      shapes: [
+        {"tag":"path","attrs":{"d":"M 40 14 H 84 L 133 127 H 89 Z","fill":"#7f633f","opacity":0.65}},
+        {"tag":"path","attrs":{"d":"M 54 22 L 99 118 M 68 20 L 114 118 M 80 29 L 121 119","fill":"none","stroke":"#ffd36a","stroke-width":3,"stroke-dasharray":"1 7"}},
+        {"tag":"path","attrs":{"d":"M 22 107 Q 92 57 159 56 M 151 51 L 159 56 L 151 61","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"g","attrs":{"transform":"translate(88 72)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":14},
+        {"tag":"text","attrs":{"x":91,"y":149,"text-anchor":"middle"},"text":{"de":"Staubspur","en":"Dust trail","fr":"Traînée de poussière"}},
+        {"tag":"path","attrs":{"d":"M 179 16 V 129","stroke":"#91a2c4","opacity":0.55}},
+        {"tag":"path","attrs":{"d":"M 263 70 L 235 49 M 263 70 L 278 45 M 263 70 L 299 79 M 263 70 L 249 98","fill":"none","stroke":"#91a2c4","stroke-dasharray":"3 4"}},
+        {"tag":"path","attrs":{"d":"M 235 49 L 203 25 M 278 45 L 293 20 M 299 79 L 339 89 M 249 98 L 234 128","fill":"none","stroke":"#ffd36a","stroke-width":2.5}},
+        {"tag":"circle","attrs":{"cx":263,"cy":70,"r":4,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":269,"y":149,"text-anchor":"middle"},"text":{"de":"Radiant","en":"Radiant","fr":"Radiant"}}
+      ]
+    },
+    "moon-apparent-size": {
+      caption: {"de":"Links ist die Mondbahn überzeichnet. Rechts stehen bei gleichem Maßstab typische Extremfälle nebeneinander. In Erdnähe kann der scheinbare Durchmesser etwa 14 % größer sein.","en":"The orbit on the left is exaggerated. The discs on the right compare typical extremes at the same scale. The apparent diameter can be about 14% larger at perigee.","fr":"L’orbite à gauche est exagérée. À droite, les disques comparent deux extrêmes typiques à la même échelle. Le diamètre apparent peut être environ 14 % plus grand au périgée."},
+      shapes: [
+        {"tag":"ellipse","attrs":{"cx":98,"cy":74,"rx":71,"ry":57,"fill":"none","stroke":"#91a2c4"}},
+        {"tag":"path","attrs":{"d":"M 27 74 H 169","stroke":"#91a2c4","stroke-dasharray":"4 4"}},
+        {"tag":"g","attrs":{"transform":"translate(140 74)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":12},
+        {"tag":"g","attrs":{"transform":"translate(27 74)"},"body":"moon","radius":7},
+        {"tag":"g","attrs":{"transform":"translate(169 74)"},"body":"moon","radius":7},
+        {"tag":"path","attrs":{"d":"M 188 16 V 139","stroke":"#91a2c4","opacity":0.55}},
+        {"tag":"g","attrs":{"transform":"translate(230 74)"},"body":"moon","radius":24},
+        {"tag":"g","attrs":{"transform":"translate(315 74)"},"body":"moon","radius":21},
+        {"tag":"text","attrs":{"x":98,"y":150,"text-anchor":"middle"},"text":{"de":"Mondbahn","en":"Lunar orbit","fr":"Orbite lunaire"}},
+        {"tag":"text","attrs":{"x":230,"y":122,"text-anchor":"middle"},"text":{"de":"Erdnähe","en":"Perigee","fr":"Périgée"}},
+        {"tag":"text","attrs":{"x":315,"y":122,"text-anchor":"middle"},"text":{"de":"Erdferne","en":"Apogee","fr":"Apogée"}}
+      ]
+    },
+    "solstice-sunset": {
+      caption: {"de":"Die gelben Balken zeigen die Tageslänge. Der mittlere ist am kürzesten. Der Sonnenmittag rückt gleichzeitig zu einer späteren Uhrzeit. Die Unterschiede sind zur Verdeutlichung überzeichnet.","en":"The yellow bars represent daylight duration. The middle one is shortest. At the same time, solar noon shifts to a later clock time. Differences are exaggerated for clarity.","fr":"Les barres jaunes représentent la durée du jour. Celle du milieu est la plus courte. Le midi solaire se décale en même temps vers une heure plus tardive. Les écarts sont amplifiés."},
+      shapes: [
+        {"tag":"text","attrs":{"x":121,"y":20,"text-anchor":"middle","font-size":13},"text":{"de":"Aufgang","en":"Sunrise","fr":"Lever"}},
+        {"tag":"text","attrs":{"x":221,"y":20,"text-anchor":"middle","font-size":13},"text":{"de":"Sonnenmittag","en":"Solar noon","fr":"Midi solaire"}},
+        {"tag":"text","attrs":{"x":321,"y":20,"text-anchor":"middle","font-size":13},"text":{"de":"Untergang","en":"Sunset","fr":"Coucher"}},
+        {"tag":"path","attrs":{"d":"M 117 45 H 309 M 139 83 H 317 M 146 121 H 334","stroke":"#ffd36a","stroke-width":4}},
+        {"tag":"path","attrs":{"d":"M 213 45 L 228 83 L 240 121","fill":"none","stroke":"#91a2c4","stroke-dasharray":"3 4"}},
+        {"tag":"path","attrs":{"d":"M 117 39 V 51 M 139 77 V 89 M 146 115 V 127 M 309 39 V 51 M 317 77 V 89 M 334 115 V 127","stroke":"#ffd36a","stroke-width":2}},
+        {"tag":"circle","attrs":{"cx":213,"cy":45,"r":5,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":228,"cy":83,"r":5,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":240,"cy":121,"r":5,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":6,"y":49,"font-size":13},"text":{"de":"Davor","en":"Before","fr":"Avant"}},
+        {"tag":"text","attrs":{"x":6,"y":87,"font-size":13},"text":{"de":"Sonnenwende","en":"Solstice","fr":"Solstice"}},
+        {"tag":"text","attrs":{"x":6,"y":125,"font-size":13},"text":{"de":"Danach","en":"After","fr":"Après"}},
+        {"tag":"path","attrs":{"d":"M 117 145 H 334 M 329 141 L 334 145 L 329 149","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"text","attrs":{"x":6,"y":149,"font-size":13},"text":{"de":"Uhrzeit","en":"Clock time","fr":"Heure"}}
       ]
     },
     "cosmic-iron": {

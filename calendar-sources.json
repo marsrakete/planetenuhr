@@ -122,6 +122,16 @@
       "notes": "Peak dates, activity windows and observing context for recurring meteor-shower entries."
     },
     {
+      "key": "nasa-geminids",
+      "label": "NASA · Geminids Meteor Shower",
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+      "usedBy": ["js/data/mnemonics-config.js"],
+      "categories": ["meteor"],
+      "reviewIntervalDays": 365,
+      "lastReviewed": "2026-12-10",
+      "notes": "Geminid radiant, parent body 3200 Phaethon and observing information."
+    },
+    {
       "key": "timeanddate-seasons",
       "label": "timeanddate Seasons Calendar",
       "url": "https://www.timeanddate.com/calendar/seasons.html",
@@ -186,6 +196,46 @@
       "reviewIntervalDays": 365,
       "lastReviewed": "2026-11-17",
       "notes": "Skyfield and DE421 calculation for 50° N, 9° E, including the east-southeast viewing direction on 2027-11-04."
+    },
+    {
+      "key": "pagasa-december-2026",
+      "label": "PAGASA Astronomical Diary",
+      "url": "https://pagasa.dost.gov.ph/astronomy/astronomical-diary",
+      "usedBy": ["js/data/calendar-events.js"],
+      "categories": ["planet", "moon"],
+      "reviewIntervalDays": 365,
+      "lastReviewed": "2026-12-10",
+      "notes": "December 2026 Moon-planet approaches, including the Moon and Saturn on December 18."
+    },
+    {
+      "key": "nasa-supermoons",
+      "label": "NASA · Supermoons",
+      "url": "https://science.nasa.gov/moon/supermoons/",
+      "usedBy": ["js/data/calendar-events.js", "js/data/mnemonics-config.js", "TECHNIK.md"],
+      "categories": ["moon"],
+      "reviewIntervalDays": 365,
+      "lastReviewed": "2026-12-10",
+      "notes": "NASA's listed 2026 supermoon and full Moon time."
+    },
+    {
+      "key": "astropixels-full-perigee",
+      "label": "AstroPixels · Full Moon at Perigee",
+      "url": "https://astropixels.com/ephemeris/moon/fullperigee2001.html",
+      "usedBy": ["js/data/calendar-events.js", "js/data/mnemonics-config.js", "TECHNIK.md"],
+      "categories": ["moon"],
+      "reviewIntervalDays": 365,
+      "lastReviewed": "2026-12-10",
+      "notes": "December 24, 2026 full Moon distance and apparent diameter, with the separate perigee time."
+    },
+    {
+      "key": "usno-seasons",
+      "label": "US Naval Observatory · Earth's Seasons",
+      "url": "https://aa.usno.navy.mil/calculated/seasons?dst=false&submit=Get+Data&tz=1&tz_label=true&tz_sign=1&year=2026",
+      "usedBy": ["js/data/calendar-events.js", "js/data/mnemonics-config.js", "TECHNIK.md"],
+      "categories": ["season"],
+      "reviewIntervalDays": 365,
+      "lastReviewed": "2026-12-10",
+      "notes": "Exact December 2026 solstice time in Central European Time."
     }
   ]
 }

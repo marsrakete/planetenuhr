@@ -1046,6 +1046,36 @@ window.PLANETENUHR_MNEMONICS = {
       "sources": [{"label":"NASA · Spectroscopy 101","url":"https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-types-of-spectra-and-spectroscopy/"}]
     },
     {
+      "id": "meteor-shower-radiant",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Warum gibt es Sternschnuppenschauer?","explanation":"Kreuzt die Erde eine Staubspur, leuchten viele Körnchen beim Eintritt in die Atmosphäre auf. Ihre Bahnen sind fast parallel. Durch die Perspektive scheinen die Leuchtspuren aus einem Punkt zu kommen, dem Radianten. Bei den Geminiden liegt er in den Zwillingen. Die Körnchen stammen vom Asteroiden 3200 Phaethon."},
+        "en": {"title":"Why do meteor showers happen?","explanation":"When Earth crosses a trail of dust, many grains glow as they enter the atmosphere. They travel on nearly parallel paths. Perspective makes the streaks appear to come from a single point, the radiant. The Geminid radiant lies in Gemini. The grains come from asteroid 3200 Phaethon."},
+        "fr": {"title":"Pourquoi y a-t-il des pluies d’étoiles filantes ?","explanation":"Lorsque la Terre traverse une traînée de poussière, de nombreux grains brillent en entrant dans l’atmosphère. Leurs trajectoires sont presque parallèles. Par effet de perspective, les traînées semblent partir d’un même point, le radiant. Celui des Géminides se trouve dans les Gémeaux. Les grains proviennent de l’astéroïde 3200 Phaéton."}
+      },
+      "sources": [{"label":"NASA · Geminids Meteor Shower","url":"https://science.nasa.gov/solar-system/meteors-meteorites/geminids/"}]
+    },
+    {
+      "id": "moon-apparent-size",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Warum ist der Mond manchmal größer?","explanation":"Auf seiner elliptischen Bahn kommt der Mond der Erde unterschiedlich nah. In Erdnähe (Perigäum) nimmt dieselbe Mondscheibe am Himmel einen größeren Winkel ein als in Erdferne (Apogäum). Fällt der Vollmond nahe ans Perigäum, wird er oft Supermond genannt. Ohne direkten Vergleich fällt der Größenunterschied kaum auf."},
+        "en": {"title":"Why does the Moon sometimes look bigger?","explanation":"The Moon’s elliptical orbit takes it nearer to and farther from Earth. At perigee the same lunar disc covers a wider angle in the sky than it does at apogee. A full Moon near perigee is often called a supermoon. The size difference is subtle without a side-by-side comparison."},
+        "fr": {"title":"Pourquoi la Lune paraît-elle parfois plus grande ?","explanation":"Sur son orbite elliptique, la Lune s’approche et s’éloigne de la Terre. Au périgée, le même disque lunaire occupe un angle plus grand dans le ciel qu’à l’apogée. Une pleine lune proche du périgée est souvent appelée super Lune. L’écart de taille est discret sans comparaison directe."}
+      },
+      "sources": [{"label":"NASA · Supermoons","url":"https://science.nasa.gov/moon/supermoons/"}]
+    },
+    {
+      "id": "solstice-sunset",
+      "kind": "solar_system",
+      "texts": {
+        "de": {"title":"Warum liegt der früheste Sonnenuntergang vor dem kürzesten Tag?","explanation":"Zur Wintersonnenwende ist die Zeit zwischen Sonnenauf- und Sonnenuntergang am kürzesten. Rund um die Dezember-Sonnenwende wandert der wahre Sonnenmittag auf der Uhr nach hinten. Diese Verschiebung zieht Aufgang und Untergang gemeinsam mit. In mittleren nördlichen Breiten kommt der früheste Untergang deshalb vor der Sonnenwende und der späteste Aufgang danach."},
+        "en": {"title":"Why does the earliest sunset come before the shortest day?","explanation":"The winter solstice has the shortest interval between sunrise and sunset. Around the December solstice, solar noon gets later by the clock, shifting both sunrise and sunset later. At mid-northern latitudes this puts the earliest sunset before the solstice and the latest sunrise after it."},
+        "fr": {"title":"Pourquoi le Soleil se couche-t-il le plus tôt avant le jour le plus court ?","explanation":"Au solstice d’hiver, l’intervalle entre le lever et le coucher du Soleil est le plus court. Autour du solstice de décembre, le midi solaire se décale vers une heure plus tardive et entraîne avec lui le lever et le coucher. Aux latitudes moyennes de l’hémisphère Nord, le coucher le plus précoce précède donc le solstice et le lever le plus tardif lui succède."}
+      },
+      "sources": [{"label":"USNO · Sunrise and Sunset Times Near the Solstices","url":"https://aa.usno.navy.mil/faq/rs_solstices"}]
+    },
+    {
       "id": "coronagraph",
       "kind": "star",
       "texts": {

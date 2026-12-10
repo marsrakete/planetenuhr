@@ -413,6 +413,8 @@ npm run check:calendar-sources:strict
 
 Enthält die kuratierte Ereignisliste für den Himmelskalender. Aktuell gepflegt für 2026 bis Januar 2028.
 
+Für Dezember 2026 decken die Beobachtungshinweise zu den [Geminiden](https://science.nasa.gov/solar-system/meteors-meteorites/geminids/) und [Ursiden](https://www.imo.net/files/meteor-shower/cal2026.pdf#page=14) auch die Bedingungen durch Mondlicht ab. Der zweitägige Eintrag für [Mond bei Saturn](https://pagasa.dost.gov.ph/astronomy/astronomical-diary) beschreibt das Beobachtungsfenster in Mitteleuropa; der genannte Winkel gilt für die größte Annäherung am 18. Dezember. Die Uhrzeiten für die [Dezember-Sonnenwende](https://aa.usno.navy.mil/calculated/seasons?dst=false&submit=Get+Data&tz=1&tz_label=true&tz_sign=1&year=2026) und den [Weihnachtsvollmond](https://science.nasa.gov/moon/supermoons/) stehen als UTC und mitteleuropäische Zeit in den Hinweisen. Die [Mond-Ephemeride](https://astropixels.com/ephemeris/moon/fullperigee2001.html) unterscheidet den Vollmondzeitpunkt mit Entfernung und scheinbarem Durchmesser vom späteren Perigäum.
+
 Kategorien:
 
 - `eclipse`

@@ -9,6 +9,15 @@ const mercuryMorning2027 = Object.freeze({
   endDate: "2027-11-19",
   category: "planet"
 });
+const moonNearSaturnDecember2026 = Object.freeze({
+  date: "2026-12-17",
+  endDate: "2026-12-18",
+  category: "planet"
+});
+const christmasFullMoon2026 = Object.freeze({
+  date: "2026-12-24",
+  category: "moon"
+});
 
 window.PLANETENUHR_EVENTS = {
   en: [
@@ -191,22 +200,34 @@ window.PLANETENUHR_EVENTS = {
       date: "2026-12-14",
       category: "meteor",
       title: "Geminids meteor shower maximum",
-      visibility: "Very good from Europe",
-      note: "Often the strongest annual meteor shower, best late evening to dawn."
+      visibility: "Central Europe: night of 13–14 December, especially after midnight",
+      note: "The thin waxing crescent sets in the evening, leaving a dark sky. Actual counts depend on sky darkness and clear weather."
+    },
+    {
+      ...moonNearSaturnDecember2026,
+      title: "Moon near Saturn",
+      visibility: "Central Europe: look after dark on either evening",
+      note: "On 18 December the Moon passes about 6.2° from Saturn at its closest. Look for Saturn as a steady yellowish point near the waxing Moon."
     },
     {
       date: "2026-12-21",
       category: "season",
       title: "December solstice",
       visibility: "Worldwide",
-      note: "Shortest day of the year in the northern hemisphere."
+      note: "The solstice occurs at 20:50 UTC (21:50 CET). It marks the shortest day of the year in the northern hemisphere. See the daylight panel for the day length at the selected location."
     },
     {
       date: "2026-12-22",
       category: "meteor",
       title: "Ursids meteor shower maximum",
-      visibility: "Visible from Europe all night",
-      note: "A modest northern shower near the December solstice."
+      visibility: "Central Europe: poor conditions due to moonlight",
+      note: "The nearly full Moon outshines many of the fainter meteors from this modest northern shower."
+    },
+    {
+      ...christmasFullMoon2026,
+      title: "Christmas Eve full Moon near perigee",
+      visibility: "Visible with the naked eye under clear skies",
+      note: "Full at 01:28 UTC (02:28 CET), about 356,740 km from Earth's centre and 33.5 arcminutes across. The Moon reaches its closest point to Earth around 08:30 UTC (09:30 CET)."
     },
     {
       date: "2027-01-03",
@@ -590,22 +611,34 @@ window.PLANETENUHR_EVENTS = {
       date: "2026-12-14",
       category: "meteor",
       title: "Maximum der Geminiden",
-      visibility: "Sehr gut in Europa sichtbar",
-      note: "Oft der stärkste jährliche Meteorstrom, am besten vom späten Abend bis zur Dämmerung."
+      visibility: "Mitteleuropa: Nacht vom 13. auf den 14. Dezember, besonders nach Mitternacht",
+      note: "Die schmale zunehmende Mondsichel geht abends unter. Wie viele Sternschnuppen man tatsächlich sieht, hängt von der Dunkelheit und der Bewölkung ab."
+    },
+    {
+      ...moonNearSaturnDecember2026,
+      title: "Mond bei Saturn",
+      visibility: "In Mitteleuropa an beiden Abenden nach Einbruch der Dunkelheit",
+      note: "Am 18. Dezember beträgt der kleinste Winkelabstand rund 6,2°. Saturn erscheint als ruhiger, gelblicher Lichtpunkt neben dem zunehmenden Mond."
     },
     {
       date: "2026-12-21",
       category: "season",
       title: "Dezember-Sonnenwende",
       visibility: "Weltweit",
-      note: "Kürzester Tag des Jahres auf der Nordhalbkugel."
+      note: "Die Sonnenwende findet um 21:50 Uhr MEZ (20:50 UTC) statt. Auf der Nordhalbkugel ist es der kürzeste Tag des Jahres. Die Tageslichtanzeige zeigt die Tageslänge für den gewählten Ort."
     },
     {
       date: "2026-12-22",
       category: "meteor",
       title: "Maximum der Ursiden",
-      visibility: "In Europa die ganze Nacht sichtbar",
-      note: "Ein eher mäßiger nördlicher Meteorstrom nahe der Dezember-Sonnenwende."
+      visibility: "In Mitteleuropa durch Mondlicht erschwert",
+      note: "Der fast volle Mond überstrahlt viele schwächere Sternschnuppen dieses eher mäßigen nördlichen Meteorstroms."
+    },
+    {
+      ...christmasFullMoon2026,
+      title: "Weihnachtsvollmond nahe Erdnähe",
+      visibility: "Bei freiem Himmel mit bloßem Auge sichtbar",
+      note: "Um 02:28 Uhr MEZ (01:28 UTC) ist der Mond voll. Er ist dann rund 356.740 km vom Erdmittelpunkt entfernt und erscheint 33,5 Bogenminuten groß. Die größte Erdnähe erreicht er gegen 09:30 Uhr MEZ (08:30 UTC)."
     },
     {
       date: "2027-01-03",
@@ -989,22 +1022,34 @@ window.PLANETENUHR_EVENTS = {
       date: "2026-12-14",
       category: "meteor",
       title: "Maximum des Géminides",
-      visibility: "Très bon depuis l'Europe",
-      note: "Souvent la plus forte pluie de météores annuelle, meilleure de la fin de soirée à l'aube."
+      visibility: "Europe centrale : nuit du 13 au 14 décembre, surtout après minuit",
+      note: "Le fin croissant de Lune se couche en soirée. Le nombre de météores visibles dépend de l’obscurité du ciel et de la couverture nuageuse."
+    },
+    {
+      ...moonNearSaturnDecember2026,
+      title: "La Lune près de Saturne",
+      visibility: "En Europe centrale, les deux soirs après la tombée de la nuit",
+      note: "Le 18 décembre, la Lune passe à environ 6,2° de Saturne au plus près. Saturne apparaît comme un point jaunâtre et stable près de la Lune croissante."
     },
     {
       date: "2026-12-21",
       category: "season",
       title: "Solstice de décembre",
       visibility: "Monde entier",
-      note: "Jour le plus court de l'année dans l'hémisphère nord."
+      note: "Le solstice a lieu à 20 h 50 UTC (21 h 50 en France métropolitaine). C’est le jour le plus court de l’année dans l’hémisphère Nord. Le panneau de lumière du jour indique la durée du jour pour le lieu choisi."
     },
     {
       date: "2026-12-22",
       category: "meteor",
       title: "Maximum des Ursides",
-      visibility: "Visible depuis l'Europe toute la nuit",
-      note: "Pluie de météores nordique modeste, proche du solstice de décembre."
+      visibility: "Observation difficile en Europe centrale à cause de la Lune",
+      note: "La Lune presque pleine masque de nombreux météores peu lumineux de ce modeste essaim du ciel boréal."
+    },
+    {
+      ...christmasFullMoon2026,
+      title: "Pleine lune de Noël proche du périgée",
+      visibility: "Visible à l’œil nu par ciel dégagé",
+      note: "La Lune est pleine à 1 h 28 UTC (2 h 28 en France métropolitaine), à environ 356 740 km du centre de la Terre. Son diamètre apparent est de 33,5 minutes d’arc. Elle atteint le périgée vers 8 h 30 UTC (9 h 30 en France métropolitaine)."
     },
     {
       date: "2027-01-03",
