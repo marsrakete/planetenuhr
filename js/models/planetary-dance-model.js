@@ -56,22 +56,44 @@ window.PLANETENUHR_PLANETARY_DANCE_MODEL = (() => {
     return Number.isFinite(position.x) && Number.isFinite(position.y);
   }
 
-  /** Calculates the display interval between historical heliocentric connector lines.
-   * @param {object} firstPlanet J2000 orbital elements for planet A, including semimajor axis.
-   * @param {object} secondPlanet J2000 orbital elements for planet B, including semimajor axis.
-   * @param {number} durationDays Total animation window in days.
-   * @param {number} samplesPerSynodicCycle Desired line samples per relative cycle.
-   * @param {number} maximumLines Maximum number of historical lines across the full window.
-   * @returns {number} Positive interval in days, or 0 for invalid inputs.
+  /** Selects historical orbit snapshots with a dense recent cadence and a bounded, thinned older history.
+   * @param {number} currentDay Current elapsed animation day, rounded down to the regular trace cadence.
+   * @param {number} intervalDays Day spacing for the newest retained traces.
+   * @param {number} recentTraceCount Number of newest traces to retain at the regular cadence.
+   * @param {number} maximumLines Maximum number of traces returned.
+   * @param {number} sampleStepDays Day spacing between available orbital samples.
+   * @returns {number[]} Sorted sample indices, capped at maximumLines, or an empty array for invalid input.
    */
-  function getTraceIntervalDays(firstPlanet, secondPlanet, durationDays, samplesPerSynodicCycle, maximumLines){
-    if (!isOrbitingPlanet(firstPlanet) || !isOrbitingPlanet(secondPlanet)) return 0;
-    if (!Number.isFinite(durationDays) || durationDays < 1) return 0;
-    if (!Number.isFinite(samplesPerSynodicCycle) || samplesPerSynodicCycle < 1) return 0;
-    if (!Number.isFinite(maximumLines) || maximumLines < 1) return 0;
-    const synodicPeriod = getSynodicPeriodDays(firstPlanet,secondPlanet);
-    if (synodicPeriod <= 0) return 0;
-    return Math.max(synodicPeriod / samplesPerSynodicCycle, durationDays / maximumLines);
+  function getTraceSampleIndices(currentDay, intervalDays, recentTraceCount, maximumLines, sampleStepDays){
+    if (!Number.isFinite(currentDay) || currentDay < 0) return [];
+    if (!Number.isFinite(intervalDays) || intervalDays <= 0) return [];
+    if (!Number.isInteger(recentTraceCount) || recentTraceCount < 1) return [];
+    if (!Number.isInteger(maximumLines) || maximumLines < 1) return [];
+    if (!Number.isFinite(sampleStepDays) || sampleStepDays <= 0) return [];
+
+    const traceCount = Math.floor(currentDay / intervalDays);
+    if (traceCount <= 0) return [];
+    const recentCount = Math.min(traceCount, recentTraceCount, maximumLines);
+    const indices = [];
+    const recentStart = traceCount - recentCount;
+    const olderCount = recentStart;
+    const olderSlots = Math.min(olderCount, maximumLines - recentCount);
+
+    if (olderSlots > 0) {
+      for (let slot = 0; slot < olderSlots; slot += 1) {
+        const progress = (slot + 1) / olderSlots;
+        const traceNumber = Math.max(1, Math.floor(Math.pow(progress, 0.65) * olderCount));
+        const day = traceNumber * intervalDays;
+        const sampleIndex = Math.round(day / sampleStepDays);
+        if (indices[indices.length - 1] !== sampleIndex) indices.push(sampleIndex);
+      }
+    }
+
+    for (let traceNumber = recentStart + 1; traceNumber <= traceCount; traceNumber += 1) {
+      const sampleIndex = Math.round(traceNumber * intervalDays / sampleStepDays);
+      if (indices[indices.length - 1] !== sampleIndex) indices.push(sampleIndex);
+    }
+    return indices.slice(-maximumLines);
   }
 
   /** Estimates the synodic period of two planets from their semimajor axes and Kepler's third law.
@@ -113,5 +135,5 @@ window.PLANETENUHR_PLANETARY_DANCE_MODEL = (() => {
     return Number.isFinite(planet.a[0]) && planet.a[0] > 0;
   }
 
-  return {samplePair,getTraceIntervalDays,getSynodicPeriodDays,getDurationThroughYear};
+  return {samplePair,getTraceSampleIndices,getSynodicPeriodDays,getDurationThroughYear};
 })();

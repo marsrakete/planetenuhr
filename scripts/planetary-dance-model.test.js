@@ -49,20 +49,22 @@ test('returns no samples for invalid pairs, ranges, positions, or adapters', () 
   assert.deepEqual(Array.from(model.samplePair('earth','mars',start,4,2,null)),[]);
 });
 
-test('adapts historical connector spacing to synodic period and caps line density', () => {
-  const earth = {a:[1,0]};
-  const venus = {a:[0.723,0]};
-  const jupiter = {a:[5.203,0]};
-  const saturn = {a:[9.537,0]};
-  const duration = 173124;
-  const venusInterval = model.getTraceIntervalDays(earth,venus,duration,24,600);
-  const jupiterInterval = model.getTraceIntervalDays(earth,jupiter,duration,24,600);
-  const saturnInterval = model.getTraceIntervalDays(jupiter,saturn,duration,24,600);
-  assert.equal(venusInterval,duration / 600);
-  assert.equal(jupiterInterval,duration / 600);
-  assert.ok(saturnInterval > 300 && saturnInterval < 305);
-  assert.equal(model.getTraceIntervalDays(earth,venus,duration,0,600),0);
-  assert.equal(model.getTraceIntervalDays({a:[0]},venus,duration,24,600),0);
+test('keeps recent connector snapshots 30 days apart and thins older history under the cap', () => {
+  const recent = model.getTraceSampleIndices(6000,30,200,600,2);
+  assert.equal(recent.length,200);
+  assert.ok(recent.every((index,position) => position === 0 || index - recent[position - 1] === 15));
+
+  const longHistory = model.getTraceSampleIndices(173138,30,200,600,2);
+  assert.equal(longHistory.length,600);
+  assert.ok(longHistory.every((index,position) => position === 0 || index > longHistory[position - 1]));
+  assert.ok(longHistory.slice(-200).every((index,position,indices) =>
+    position === 0 || index - indices[position - 1] === 15));
+  assert.ok(longHistory[1] - longHistory[0] > 15);
+  assert.deepEqual(Array.from(model.getTraceSampleIndices(-1,30,200,600,2)),[]);
+  assert.deepEqual(Array.from(model.getTraceSampleIndices(100,0,200,600,2)),[]);
+  assert.deepEqual(Array.from(model.getTraceSampleIndices(100,30,0,600,2)),[]);
+  assert.deepEqual(Array.from(model.getTraceSampleIndices(100,30,200,0,2)),[]);
+  assert.deepEqual(Array.from(model.getTraceSampleIndices(100,30,200,600,0)),[]);
 });
 
 test('calculates synodic periods for inner and outer planet pairs', () => {

@@ -25,7 +25,7 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
     let timelineDurationDays = 0;
     let orbitTraceIndices = [];
     let renderedOrbitTraceCount = -1;
-    let traceIntervalDays = 0;
+    let traceIntervalDays = configuration.orbitTraceIntervalDays;
     let relativeTrailWindowSamples = 0;
     let relativeScale = 1;
     let orbitalScale = 1;
@@ -79,8 +79,7 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
       document.querySelector('[data-dance-pair-label]').textContent = translations.dance_pair_label;
       document.querySelector('[data-dance-timeline-label]').textContent = translations.dance_timeline_label;
       document.querySelector('[data-dance-orbit-caption]').textContent = translations.dance_orbit_caption;
-      document.querySelector('[data-dance-trace-interval]').textContent =
-        translations.dance_trace_interval.replace('{days}', String(Math.round(traceIntervalDays)));
+      document.querySelector('[data-dance-trace-interval]').textContent = translations.dance_trace_interval;
       document.querySelector('[data-dance-relative-caption]').textContent = translations.dance_relative_caption
         .replace('{planet}', firstName);
       document.querySelector('[data-dance-note]').textContent = translations.dance_note;
@@ -123,12 +122,11 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
       const secondPlanet = options.planets.find(planet => planet.key === activePair.b);
       const largestOrbit = Math.max(firstPlanet.a[0], secondPlanet.a[0]);
       orbitalScale = 100 / largestOrbit;
-      traceIntervalDays = model.getTraceIntervalDays(firstPlanet, secondPlanet,
-        timelineDurationDays, configuration.traceSamplesPerSynodicCycle, configuration.maximumOrbitTraces);
+      traceIntervalDays = configuration.orbitTraceIntervalDays;
       const synodicPeriods = getRelativeTrailSynodicPeriods(activePair);
       relativeTrailWindowSamples = Math.ceil(model.getSynodicPeriodDays(firstPlanet,secondPlanet)
         * synodicPeriods / configuration.stepDays);
-      orbitTraceIndices = buildOrbitTraceIndices(traceIntervalDays);
+      orbitTraceIndices = [];
       renderedOrbitTraceCount = -1;
       range.min = '0';
       range.max = String(timelineDurationDays);
@@ -153,22 +151,6 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
         return configuration.relativeTrailGiantSynodicPeriods;
       }
       return configuration.relativeTrailSynodicPeriods;
-    }
-
-    /** Selects historical connection samples at the configured interval.
-     * @param {number} intervalDays Days between retained connector lines.
-     * @returns {number[]} Sample indices for the selected timeline.
-     */
-    function buildOrbitTraceIndices(intervalDays){
-      const indices = [];
-      if (!Number.isFinite(intervalDays) || intervalDays <= 0) return indices;
-      let nextTraceDay = intervalDays;
-      for (let index = 0; index < samples.length - 1; index += 1) {
-        if (samples[index].elapsedDays < nextTraceDay) continue;
-        indices.push(index);
-        nextTraceDay += intervalDays;
-      }
-      return indices;
     }
 
     /** Moves both planet pairs and refreshes the date readout for one simulated day.
@@ -211,17 +193,18 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
      * @returns {void}
      */
     function updateOrbitTraceLines(sampleIndex){
-      let visibleCount = 0;
-      while (visibleCount < orbitTraceIndices.length && orbitTraceIndices[visibleCount] < sampleIndex) {
-        visibleCount += 1;
-      }
-      if (visibleCount === renderedOrbitTraceCount) return;
+      const currentTraceDay = Math.floor(samples[sampleIndex].elapsedDays / traceIntervalDays) * traceIntervalDays;
+      const visibleIndices = model.getTraceSampleIndices(currentTraceDay, traceIntervalDays,
+        configuration.recentOrbitTraceCount, configuration.maximumOrbitTraces, configuration.stepDays)
+        .filter(index => index < sampleIndex);
+      if (visibleIndices.length === renderedOrbitTraceCount
+        && visibleIndices.every((index, lineIndex) => index === orbitTraceIndices[lineIndex])) return;
 
       const traceGroup = document.querySelector('[data-orbit-traces]');
       const template = document.getElementById('planetaryDanceOrbitTraceTemplate');
       if (!traceGroup || !template) return;
       traceGroup.replaceChildren();
-      const visibleIndices = orbitTraceIndices.slice(0,visibleCount);
+      orbitTraceIndices = visibleIndices;
       visibleIndices.forEach((traceIndex, lineIndex) => {
         const line = template.content.querySelector('svg line').cloneNode(true);
         const sample = samples[traceIndex];
@@ -233,7 +216,7 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
         line.setAttribute('opacity',String(0.10 + relativeAge * 0.28));
         traceGroup.appendChild(line);
       });
-      renderedOrbitTraceCount = visibleCount;
+      renderedOrbitTraceCount = visibleIndices.length;
     }
 
     /** Builds the active relative trail through the exact sample shown by the moving marker.
