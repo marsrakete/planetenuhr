@@ -2381,3 +2381,40 @@ window.PLANETENUHR_CARD_HELP.fr.cards.about = {
     ...aboutConstellationSources
   ]
 };
+
+window.PLANETENUHR_CARD_HELP.en.cards.planetary_dances = {
+  intro:["Choose a pair and watch the heliocentric positions and their changing relative geometry. The slider runs from the selected dashboard date through the end of 2500. The second view records the second planet as seen from the first."],
+  formulas:[
+    {expr:"T = (JD - 2451545.0) / 36525",note:"Julian centuries since J2000.0, used to advance the existing approximate orbital elements."},
+    {expr:"M = L - &varpi;, &nbsp; M = E - e sin E",note:"Mean anomaly M from longitude L and perihelion &varpi;; solve Kepler’s equation for eccentric anomaly E."},
+    {expr:"x' = a(cos E - e), &nbsp; y' = a&radic;(1-e<sup>2</sup>) sin E",note:"Position in the orbital plane, rotated into heliocentric ecliptic coordinates."},
+    {expr:"&Delta; r(t) = r<sub>B</sub>(t) - r<sub>A</sub>(t)",note:"The relative view plots planet B’s heliocentric vector minus planet A’s vector. The animation samples this vector every two days."},
+    {expr:"&Delta;t = max(T<sub>syn</sub>/24, &nbsp; duration/600)",note:"Historical heliocentric connector lines use a spacing based on one twenty-fourth of the pair's synodic period, or a wider spacing when needed to keep the total below 600 lines."}
+  ],
+  details:["The relative trail keeps the latest 16 synodic periods ending at the slider position, or 32 periods for pairs with Jupiter or Saturn. Older loops do not accumulate. The displayed path is capped at 3,000 points to keep slider updates responsive; long windows are sampled more sparsely. Orbit distances and planet sizes are compressed for readability. The trail is a viewing-frame trace, not a physical orbit or a gravitational path. The familiar Venus flower is a related but distinct construction: it connects successive inferior conjunction directions over about eight years."],
+  links:[{label:"JPL: approximate positions of the planets",url:"https://ssd.jpl.nasa.gov/planets/approx_pos.html"},{label:"JPL Horizons ephemeris system",url:"https://ssd.jpl.nasa.gov/horizons/"}]
+};
+window.PLANETENUHR_CARD_HELP.de.cards.planetary_dances = {
+  intro:["Wähle ein Planetenpaar und beobachte die heliozentrischen Positionen sowie ihre wechselnde relative Geometrie. Der Regler reicht vom gewählten Dashboarddatum bis Ende 2500. Die zweite Ansicht zeichnet den zweiten Planeten aus Sicht des ersten auf."],
+  formulas:[
+    {expr:"T = (JD - 2451545.0) / 36525",note:"Julianische Jahrhunderte seit J2000.0; damit werden die vorhandenen Näherungs-Bahnelemente fortgeschrieben."},
+    {expr:"M = L - &varpi;, &nbsp; M = E - e sin E",note:"Mittlere Anomalie M aus Länge L und Perihellänge &varpi;; die Kepler-Gleichung wird nach der exzentrischen Anomalie E gelöst."},
+    {expr:"x' = a(cos E - e), &nbsp; y' = a&radic;(1-e<sup>2</sup>) sin E",note:"Position in der Bahnebene, gedreht in heliozentrische ekliptikale Koordinaten."},
+    {expr:"&Delta; r(t) = r<sub>B</sub>(t) - r<sub>A</sub>(t)",note:"Die Relativansicht zeigt die Position von Planet B minus der Position von Planet A, in ekliptikalen Achsen. Dieser Vektor wird alle zwei Tage abgetastet."},
+    {expr:"&Delta;t = max(T<sub>syn</sub>/24, &nbsp; duration/600)",note:"Historische Verbindungslinien im heliozentrischen Bild werden in Abständen von einem Vierundzwanzigstel der synodischen Umlaufzeit gezeichnet. Bei langen Zeitfenstern wird der Abstand so weit erhöht, dass höchstens 600 Linien entstehen."}
+  ],
+  details:["Die Relativspur zeigt die jüngsten 16 synodischen Umlaufperioden bis zur Reglerposition, bei Paaren mit Jupiter oder Saturn 32 Perioden. Ältere Schleifen sammeln sich nicht an. Der Pfad ist zur flüssigen Aktualisierung des Reglers auf 3.000 Punkte begrenzt; lange Fenster werden gröber abgetastet. Bahnabstände und Planetengrößen sind zur besseren Lesbarkeit komprimiert. Die Spur ist eine Ansicht im Bezugssystem des Betrachters, keine tatsächliche Bahn und kein Gravitationspfad. Die bekannte Venusblume entsteht durch eine verwandte, aber andere Konstruktion: Sie verbindet die Richtungen aufeinanderfolgender unterer Konjunktionen über etwa acht Jahre."],
+  links:[{label:"JPL: Näherungspositionen der Planeten",url:"https://ssd.jpl.nasa.gov/planets/approx_pos.html"},{label:"JPL-Horizons-Ephemeridensystem",url:"https://ssd.jpl.nasa.gov/horizons/"}]
+};
+window.PLANETENUHR_CARD_HELP.fr.cards.planetary_dances = {
+  intro:["Choisissez une paire et observez les positions héliocentriques ainsi que leur géométrie relative. Le curseur va de la date choisie sur le tableau de bord jusqu’à la fin de l’année 2500. La seconde vue trace la seconde planète depuis la première."],
+  formulas:[
+    {expr:"T = (JD - 2451545.0) / 36525",note:"Siècles juliens depuis J2000.0, utilisés pour faire évoluer les éléments orbitaux approchés existants."},
+    {expr:"M = L - &varpi;, &nbsp; M = E - e sin E",note:"Anomalie moyenne M calculée à partir de la longitude L et du périhélie &varpi; ; résoudre l’équation de Kepler pour l’anomalie excentrique E."},
+    {expr:"x' = a(cos E - e), &nbsp; y' = a&radic;(1-e<sup>2</sup>) sin E",note:"Position dans le plan orbital, tournée vers les coordonnées écliptiques héliocentriques."},
+    {expr:"&Delta; r(t) = r<sub>B</sub>(t) - r<sub>A</sub>(t)",note:"La vue relative trace le vecteur héliocentrique de la planète B moins celui de la planète A. L’animation échantillonne ce vecteur tous les deux jours."},
+    {expr:"&Delta;t = max(T<sub>syn</sub>/24, &nbsp; duration/600)",note:"Les lignes historiques de liaison héliocentriques sont espacées d’un vingt-quatrième de la période synodique. Pour les longues durées, l’intervalle augmente afin de limiter le total à 600 lignes."}
+  ],
+  details:["La trace relative conserve les 16 dernières périodes synodiques jusqu’à la position du curseur, ou 32 périodes pour les paires avec Jupiter ou Saturne. Les boucles plus anciennes ne s’accumulent pas. Le tracé est limité à 3 000 points pour garder le curseur fluide ; les longues fenêtres sont échantillonnées plus grossièrement. Les distances orbitales et la taille des planètes sont réduites pour faciliter la lecture. Cette trace est une vue dans le repère d’observation, et non une orbite physique ni une trajectoire gravitationnelle. La fleur de Vénus est une construction apparentée mais différente : elle relie les directions des conjonctions inférieures successives sur environ huit ans."],
+  links:[{label:"JPL : positions approchées des planètes",url:"https://ssd.jpl.nasa.gov/planets/approx_pos.html"},{label:"Éphémérides JPL Horizons",url:"https://ssd.jpl.nasa.gov/horizons/"}]
+};

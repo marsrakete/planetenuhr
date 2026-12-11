@@ -58,6 +58,8 @@ Im Reiter **„Äußeres Sonnensystem“** sind Voyager 1 und 2, Pioneer 10 und 
 
 **Fiktive Raumfahrtmissionen** erzählt vier Reisen mit eigenen SVG-Animationen. „Schritte auf dem Mond“ führt vom Erdstart über die Mondlandung, Fußspuren und den Mondpanzer zurück zur Erde. „2001: Odyssee im Weltraum“ beginnt an der Raumstation V, führt zur Mondlandung auf der Clavius-Basis und folgt der Discovery One zum Jupiter. „Interstellar“ führt von Millers Planet und den beiden Uhren über Manns Eisplaneten und Gargantua zur Cooper Station und zu Brands Lager. „Project Hail Mary“ zeigt die Begegnung mit Rocky, den Atmosphärenflug bei Adrian und die Umkehr nach der Trennung. Jede Mission hat einen eigenen Zeitregler und anklickbare Missionsschritte. Die Datumsangaben sind für die Kachel festgelegt, die Flugbahnen sind schematisch. Die Werkquellen stehen im ?-Popup.
 
+**Planetentänze** lässt Planetenpaare auf ihren heliozentrischen Bahnen laufen und zeichnet zusätzlich die Relativspur der zweiten Welt aus Sicht der ersten. Der Zeitregler folgt einer Zweitages-Auflösung; die Venusblume wird im ?-Popup als verwandte, aber eigenständige Konstruktion erklärt.
+
 ## Zentrale Bedienung
 
 Das Dashboard startet mit einer kurzen **Übersicht**. Die Themenleiste gruppiert weitere Kacheln unter Himmel, Sonnensystem, Raumfahrt und Kalender. **Alle Kacheln** zeigt das vollständige Dashboard. Die Themen sind in die oben fixierte Zeit-Leiste integriert. Auf dem Handy öffnet der Button **Themen** ein Menü mit markierter Auswahl.

@@ -17,7 +17,7 @@ test('the global date refresh updates both Moon displays immediately with the sa
   const calls = [];
   const adapters = {dailyHighlights:null,idefixMission:null};
   for (const name of ['updateControlDateReadout',
-    'renderSolarSystem','renderBarycenter','renderLagrangePoints','renderAnalemma','renderExoplanetComparison',
+    'renderSolarSystem','renderPlanetaryDances','renderBarycenter','renderLagrangePoints','renderAnalemma','renderExoplanetComparison',
     'renderPolarisNorth','renderMoonNodes','renderConstellationOfMonth','renderMilkyWaySky',
     'renderConstellationYear','renderSeasonAxis','renderRetrogradePhases','renderInnerPlanetPhases','renderSunlight',
     'renderVisibility','renderNightVisibility','renderSatellites','renderEclipseGeometry','renderCalendar']) {
@@ -50,6 +50,7 @@ test('the global date refresh updates both Moon displays immediately with the sa
   adapters.moonNodesController = {render:selection => adapters.renderMoonNodes(selection.date)};
   adapters.eclipseGeometryController = {render:selection => adapters.renderEclipseGeometry(selection.date)};
   adapters.solarSystemController = {render:selection => adapters.renderSolarSystem(selection.date)};
+  adapters.planetaryDancesController = {render:selection => adapters.renderPlanetaryDances(selection.date)};
   adapters.window = {};
   adapters.calendarController = {render:() => adapters.renderCalendar()};
   adapters.dateLocationControls = {updateControlDateReadout:() => adapters.updateControlDateReadout()};
@@ -60,7 +61,7 @@ test('the global date refresh updates both Moon displays immediately with the sa
   vm.runInContext('const dashboardRefresh = createDashboardRefresh();', realm);
   loadDashboardFunction('refreshDateDrivenTiles', realm);
   vm.runInContext('refreshDateDrivenTiles()', realm);
-  for (const name of ['renderMoon','renderEarthMoon','renderMoonNodes']) {
+  for (const name of ['renderMoon','renderEarthMoon','renderMoonNodes','renderPlanetaryDances']) {
     const renders = calls.filter(call => call.name === name);
     assert.equal(renders.length,1);
     assert.equal(renders[0].date,selected);

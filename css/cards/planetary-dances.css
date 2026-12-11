@@ -1,0 +1,50 @@
+.planetary-dances-card{order:22;}
+.planetary-dance-controls{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  margin:12px 0 8px;
+}
+.planetary-dance-controls label,
+.planetary-dance-timeline>span{
+  color:#465268;
+  font-size:.88rem;
+  font-weight:600;
+}
+.planetary-dance-controls select,
+.planetary-dance-play{
+  min-height:38px;
+  border:1px solid #c8d6e8;
+  border-radius:9px;
+  background:#fff;
+  color:#243b5a;
+  font:inherit;
+}
+.planetary-dance-controls select{padding:6px 10px;}
+.planetary-dance-play{padding:6px 14px;cursor:pointer;font-weight:650;}
+.planetary-dance-play:hover{background:#edf5ff;}
+.planetary-dance-timeline{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;}
+.planetary-dance-timeline input{grid-column:1 / -1;width:100%;accent-color:#496fc1;}
+.planetary-dance-timeline output{color:#536175;font-size:.84rem;text-align:right;white-space:nowrap;}
+.planetary-dance-views{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+.planetary-dance-figure{min-width:0;margin:0;padding:8px;border:1px solid #dce6f2;border-radius:12px;background:linear-gradient(145deg,#fbfdff,#f1f6fc);}
+.planetary-dance-figure figcaption{min-height:2.4em;color:#3e5069;font-size:.84rem;font-weight:650;text-align:center;}
+.planetary-dance-trace-interval{display:block;min-height:1.4em;color:#68778d;font-size:.72rem;text-align:center;}
+.planetary-dance-figure svg{display:block;width:100%;height:auto;overflow:visible;}
+.planetary-dance-orbit{fill:none;stroke:#cbd7e6;stroke-width:1.5;stroke-dasharray:3 4;}
+.planetary-dance-connection{stroke:#d8973f;stroke-width:1.6;stroke-opacity:.8;}
+.planetary-dance-history-line{stroke:#d8973f;stroke-width:1.1;stroke-opacity:.9;}
+.planetary-dance-sun{fill:#ffbd45;stroke:#df922b;stroke-width:1;}
+.planetary-dance-axis{stroke:#d8e0ea;stroke-width:1;stroke-dasharray:3 5;}
+.planetary-dance-trail{fill:none;stroke:#637fd1;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.95;}
+.planetary-dance-label{fill:#34435a;font-size:10px;font-weight:600;paint-order:stroke;stroke:#f8fbff;stroke-width:3px;stroke-linejoin:round;}
+.planetary-dance-note{margin-top:8px;}
+@media(max-width:620px){
+  .planetary-dance-views{grid-template-columns:1fr;}
+  .planetary-dance-controls{grid-template-columns:1fr auto;}
+  .planetary-dance-pair-label{grid-column:1 / -1;}
+  .planetary-dance-controls select{min-width:0;width:100%;}
+  .planetary-dance-figure svg{max-height:260px;}
+}
+@media(prefers-reduced-motion:reduce){.planetary-dance-play{scroll-behavior:auto;}}

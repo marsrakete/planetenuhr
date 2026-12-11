@@ -136,6 +136,13 @@ async function initializeDashboard(){
       getTranslations:() => t, getDisplayTimeZone,
       formatDateTime:fmtTZ
     });
+    const planetaryDancesController = window.PLANETENUHR_PLANETARY_DANCES_CARD.create({
+      document, window, configuration:window.PLANETENUHR_PLANETARY_DANCES,
+      model:window.PLANETENUHR_PLANETARY_DANCE_MODEL,
+      planetPosition:window.PLANETENUHR_PLANET_MODEL.heliocentricPosition,
+      planets:window.PLANETENUHR_PLANET_ELEMENTS, artwork:window.PLANETENUHR_BODY_VISUALS,
+      getTranslations:() => t, getLanguage:() => lang
+    });
     const moonObserver = window.PLANETENUHR_MOON_MODEL.createObserver({
       coordinates:window.PLANETENUHR_COORDINATES, eclipse:window.PLANETENUHR_ECLIPSE_MODEL,
       dateTime:window.PLANETENUHR_DATE_TIME, eclipseLocation:window.PLANETENUHR_ECLIPSE_LOCATION,
@@ -762,6 +769,7 @@ async function initializeDashboard(){
           {key:'milky-way-sky', changes, render:renderMilkyWaySky},
           {key:'idefix', changes, render:context => { if (idefixMission) { idefixMission.render(context.date); } }},
           {key:'renderSolarSystem', changes, render:context => solarSystemController.render(context)},
+          {key:'renderPlanetaryDances', changes, render:context => planetaryDancesController.render(context)},
           {key:'renderBarycenter', changes, render:context => barycenterController.render(context)},
           {key:'renderLagrangePoints', changes, render:context => lagrangeController.render(context)},
           {key:'renderAnalemma', changes, render:context => analemmaController.render(context)},

@@ -28,6 +28,7 @@ window.PLANETENUHR_DASHBOARD_I18N = (() => {
       window.PLANETENUHR_APP_UPDATES.render();
       milkyWayCard.render(t);
       document.getElementById('titleSolarSystem').textContent = t.title_solar_system;
+      document.getElementById('titlePlanetaryDances').textContent = t.title_planetary_dances;
       document.getElementById('solarLegend').textContent      = t.legend_solar;
       const titleDateLocation = document.getElementById('titleDateLocation');
       if (titleDateLocation) titleDateLocation.textContent = t.title_date_location;

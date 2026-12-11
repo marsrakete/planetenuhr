@@ -931,3 +931,13 @@ Azimut und Höhe werden anschließend mit der gemeinsamen Horizonttransformation
 Positive Höhen werden zusätzlich mit `PLANETENUHR_OBSERVATION_FORMAT.altitudeThumbEstimate` als Daumen-, Finger-, Faust-, Handspannen- oder Ellenhöhe beschrieben. Die Gradzahl bleibt der berechnete Wert; der Vergleich ist eine leicht verständliche Schätzung.
 
 Die Tabellenmittelpunkte sind Näherungen, nicht die Lage jedes Sterns oder die genaue geometrische Mitte der IAU-Fläche. Refraktion, Dämmerungshelligkeit, Sternhelligkeit, Wetter, Gelände und Gebäude bleiben unberücksichtigt. Die Linienfiguren aller 49 Sternbilder werden aus den Stellarium-Modern-Linien und den HIP-Koordinaten des HYG-Katalogs erzeugt. Für die Darstellung wird eine gnomonische Projektion auf den Mittelpunkt der jeweiligen Figur verwendet; Norden liegt oben, Osten links. Die Projektion ändert nicht die berechnete Blickrichtung zum ungefähren Mittelpunkt.
+
+### Planetentänze: heliozentrische und relative Bewegung
+
+`js/models/planet-model.js` berechnet für jeden Zeitpunkt die heliozentrischen ekliptikalen Positionen aus den JPL-Näherungselementen. Für ein ausgewähltes Paar A und B zeichnet `js/cards/planetary-dances.js` diese Positionen in einer komprimierten Draufsicht. Die zweite Ansicht verwendet den Differenzvektor:
+
+`Δr(t) = r_B(t) − r_A(t)`
+
+Die Komponente B wird dabei aus Sicht von A dargestellt und alle zwei Tage abgetastet. Der Regler beginnt am gemeinsamen Dashboard-Datum und reicht für alle Planetenpaare bis zum letzten Zweitages-Schritt des Jahres 2500; das Ende wird passend zum gewählten Startzeitpunkt berechnet. Im heliozentrischen Bild bleiben Verbindungslinien aus früheren Zeitpunkten stehen. Ihr Intervall beträgt `max(T_syn / 24, Dauer / 600)`, wobei `T_syn = 1 / |1/T_A − 1/T_B|` aus den Kepler-Umlaufzeiten `T = a^(3/2)` Jahren geschätzt wird. Dadurch passen bis zu 600 Linien in das gewählte Zeitfenster. Bei einem Zeitsprung werden nur Linien bis zum neuen Zeitpunkt gezeigt. Die relative Spur zeigt gleitend 16 synodische Perioden rückwärts vom aktuellen Stichprobenpunkt, bei Paaren mit Jupiter oder Saturn 32 Perioden; ältere Umläufe werden nicht weiter angesammelt. Bis zum aktuellen Punkt werden höchstens 3000 Pfadpunkte gerendert; bei langen Fenstern wird gröber abgetastet. Größen und Entfernungen der Planeten sind nicht maßstäblich. Die Relativspur ist weder eine physische Bahn noch eine gravitative Wechselwirkung.
+
+Die Venusblume entsteht aus einer anderen Darstellung: Man verbindet die Richtungen aufeinanderfolgender unterer Konjunktionen von Erde und Venus. Sie ist daher nicht mit der allgemeinen Relativspur in der Kachel gleichzusetzen.
