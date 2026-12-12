@@ -9,11 +9,11 @@ for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphi
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), realm, {filename:file});
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
-const shuffledIds = realm.window.PLANETENUHR_KNOWLEDGE.shuffledIds;
-test('53 reviewed entries have unique ids, supported categories and complete language packs', () => {
-  assert.equal(entries.length, 53);
+const cyclicIndex = realm.window.PLANETENUHR_KNOWLEDGE.cyclicIndex;
+test('69 reviewed entries have unique ids, supported categories and complete language packs', () => {
+  assert.equal(entries.length, 69);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
-  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',10],['star',14],['extreme',4],['material',3]]) {
+  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',10],['star',14],['extreme',4],['material',3],['life',6],['cosmology',8],['physics',2]]) {
     assert.equal(entries.filter(entry => entry.kind === kind).length, count);
   }
   for (const entry of entries) {
@@ -21,9 +21,17 @@ test('53 reviewed entries have unique ids, supported categories and complete lan
     for (const language of ['de','en','fr']) {
       const copy = entry.texts[language];
       assert.ok(copy.title && copy.explanation, entry.id + ' ' + language);
-      for (const value of Object.values(copy)) {
-        assert.ok(typeof value === 'string' && value.trim());
-        assert.ok(!/undefined|NaN|\{\w+\}/.test(value));
+      for (const [key,value] of Object.entries(copy)) {
+        if (key === 'facts') {
+          assert.ok(Array.isArray(value) && value.length > 0);
+          for (const pair of value) {
+            assert.equal(pair.length, 2);
+            assert.ok(pair.every(part => typeof part === 'string' && part.trim()));
+          }
+        } else {
+          assert.ok(typeof value === 'string' && value.trim());
+          assert.ok(!/undefined|NaN|\{\w+\}/.test(value));
+        }
       }
       if (entry.original && entry.original.language !== language) {
         assert.ok(copy.subtitle, entry.id + ' needs a translated subtitle in ' + language);
@@ -48,24 +56,23 @@ test('all moon orientation rules carry visible caveats and own wording is marked
   assert.equal(entries.find(entry => entry.id === 'planet-order-fr').original.language, 'fr');
   assert.equal(entries.find(entry => entry.id === 'galilean-moons').original.text, 'I Eat Green Carrots.');
 });
-test('shuffle deals every item exactly once and prevents immediate repeats across rounds', () => {
-  const expected = Array.from(entries, entry => entry.id).sort();
-  for (const random of [() => 0, () => 0.5, () => 0.999999]) {
-    let previous = null;
-    for (let round = 0; round < 4; round += 1) {
-      const ids = Array.from(shuffledIds(entries, previous, random));
-      assert.deepEqual([...ids].sort(), expected);
-      assert.notEqual(ids[0], previous);
-      previous = ids[ids.length - 1];
-    }
+test('fixed sequence wraps in both directions and rejects invalid input', () => {
+  assert.equal(cyclicIndex(3, 1, 69), 4);
+  assert.equal(cyclicIndex(3, -1, 69), 2);
+  assert.equal(cyclicIndex(0, -1, 69), 68);
+  assert.equal(cyclicIndex(68, 1, 69), 0);
+  assert.equal(cyclicIndex(0, -139, 69), 68);
+  assert.equal(cyclicIndex(68, 139, 69), 0);
+  assert.equal(cyclicIndex(0, -1, 1), 0);
+  assert.equal(cyclicIndex(0, 1, 1), 0);
+  for (const args of [[0, 1, 0], [0, 1, -1], [0, 1, 1.5], [NaN, 1, 69], [0, 0.5, 69], ['0', 1, 69]]) {
+    assert.equal(cyclicIndex(...args), -1);
   }
-  assert.equal(shuffledIds([], null).length, 0);
-  assert.deepEqual(Array.from(shuffledIds([{id:'only'}], 'only')), ['only']);
 });
 test('card labels and help are available in all three languages', () => {
   for (const language of ['de','en','fr']) {
     const labels = realm.window.PLANETENUHR_TRANSLATIONS[language];
-    for (const key of ['title_sky_knowledge','knowledge_next','knowledge_counter','knowledge_kind_mnemonic','knowledge_kind_planet','knowledge_kind_solar_system','knowledge_kind_star','knowledge_kind_extreme','knowledge_kind_material','knowledge_sources','knowledge_own_wording']) {
+    for (const key of ['title_sky_knowledge','knowledge_next','knowledge_counter','knowledge_kind_mnemonic','knowledge_kind_planet','knowledge_kind_solar_system','knowledge_kind_star','knowledge_kind_extreme','knowledge_kind_material','knowledge_kind_life','knowledge_related','knowledge_sources','knowledge_own_wording']) {
       assert.ok(labels[key], language + ' ' + key);
     }
     assert.ok(labels.knowledge_counter.includes('{current}') && labels.knowledge_counter.includes('{total}'));
@@ -84,7 +91,12 @@ test('every entry has a template-supported teaching diagram and complete localiz
     for (const language of ['de','en','fr']) {
       assert.ok(scene.caption[language].trim());
     }
-    assert.ok(scene.shapes.length);
+    if (scene.templateId) {
+      assert.ok(html.includes('id="' + scene.templateId + '"'));
+      assert.ok(scene.stages.length > 0);
+    } else {
+      assert.ok(scene.shapes.length);
+    }
     for (const shape of scene.shapes) {
       assert.ok(allowedTags.includes(shape.tag));
       assert.ok(html.includes('id="knowledgeGraphic-' + shape.tag + '"'));
@@ -114,6 +126,30 @@ test('every entry has a template-supported teaching diagram and complete localiz
   for (const sceneId of Object.values(config.entries)) assert.ok(config.scenes[sceneId], sceneId);
 });
 
+test('cosmic history uses six illustrated, fully localized stages with retained time markers and shared planets', () => {
+  const scene = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes['cosmic-history'];
+  const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.equal(scene.templateId,'knowledgeCosmicHistoryTemplate');
+  assert.equal(scene.viewBox,'0 0 360 1270');
+  assert.deepEqual(Array.from(scene.stages, stage => stage.id),['hot','gas','stars','galaxies','solar-system','today']);
+  assert.ok(html.includes('id="knowledgeHistoryStageTemplate"'));
+  for (const stage of scene.stages) {
+    assert.ok(html.includes('id="' + stage.symbol + '"'));
+    for (const language of ['de','en','fr']) {
+      assert.ok(stage.title[language].trim());
+      assert.equal(stage.time[language].length,2);
+      assert.ok(stage.time[language][0].trim());
+    }
+  }
+  assert.ok(scene.stages[0].time.en[1].includes('minutes'));
+  assert.ok(scene.stages[1].time.en[0].includes('380,000'));
+  assert.ok(scene.stages[4].time.en[0].includes('4.6'));
+  for (const body of ['mercury','earth','mars','jupiter']) {
+    assert.ok(html.includes('data-history-body="' + body + '"'));
+  }
+  assert.ok((scene.stages.length - 1) * scene.stageStep + 196 < 1270,'All illustrations remain inside the viewBox');
+});
+
 test('quantitative comparisons preserve their stated scales and localized compass directions', () => {
   const scenes = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes;
   const [earth, jupiter] = scenes['jupiter-size'].shapes.filter(shape => shape.body);
@@ -128,4 +164,107 @@ test('quantitative comparisons preserve their stated scales and localized compas
   const directions = scenes.compass.shapes.filter(shape => shape.tag === 'text');
   assert.equal(directions.find(shape => shape.attrs.x === 252).text.de, 'O');
   assert.equal(directions.find(shape => shape.attrs.x === 108).text.fr, 'O');
+});
+
+test('all knowledge entries offer two or three distinct, existing and localized related targets', () => {
+  const byId = new Map(entries.map(entry => [entry.id, entry]));
+  for (const entry of entries) {
+    assert.ok(entry.related.length >= 2 && entry.related.length <= 3, entry.id);
+    assert.equal(new Set(entry.related).size, entry.related.length, entry.id);
+    for (const id of entry.related) {
+      assert.notEqual(id, entry.id);
+      assert.ok(byId.has(id), entry.id + ' -> ' + id);
+      for (const language of ['de','en','fr']) assert.ok(byId.get(id).texts[language].title.trim());
+    }
+  }
+});
+
+test('eight cosmology entries explain their assumptions, sources and quantities in every language', () => {
+  const cosmology = entries.filter(entry => entry.kind === 'cosmology');
+  assert.deepEqual(Array.from(cosmology, entry => entry.id).sort(),
+    ['cosmic-history','cosmological-redshift','dark-energy','dark-matter','gravitational-lensing','hubble-constant','hubble-tension','universe-age']);
+  for (const entry of cosmology) {
+    assert.equal(entry.reviewedOn,'2026-12-12');
+    assert.ok(entry.sources.length >= 2);
+    for (const language of ['de','en','fr']) {
+      assert.ok(entry.texts[language].note.length > 60);
+      assert.ok(realm.window.PLANETENUHR_TRANSLATIONS[language].knowledge_kind_cosmology);
+    }
+  }
+  const scenes = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes;
+  assert.equal(scenes['cosmic-history'].portrait,true);
+  const early = scenes['hubble-constant'].shapes.filter(shape => shape.tag === 'circle' && shape.attrs.cy === 54);
+  const late = scenes['hubble-constant'].shapes.filter(shape => shape.tag === 'circle' && shape.attrs.cy === 110);
+  for (let index = 1; index < early.length; index += 1) {
+    assert.equal(late[index].attrs.cx - 45,2 * (early[index].attrs.cx - 45));
+  }
+  const estimates = scenes['hubble-tension'].shapes.filter(shape => shape.tag === 'circle');
+  assert.deepEqual(Array.from(estimates, shape => 60 + (shape.attrs.cx - 180) / 7.5),[67.5,73]);
+});
+
+test('life entries remain interconnected while also linking to the wider knowledge collection', () => {
+  const life = entries.filter(entry => entry.kind === 'life');
+  const ids = new Set(life.map(entry => entry.id));
+  assert.deepEqual([...ids].sort(), ['dark-forest','drake-equation','fermi-paradox','radio-reach','seti-search','wow-signal']);
+  for (const entry of life) {
+    assert.equal(entry.reviewedOn, '2026-12-12');
+    assert.ok(entry.related.length >= 2);
+    assert.equal(new Set(entry.related).size, entry.related.length);
+    for (const language of ['de','en','fr']) assert.ok(entry.texts[language].note.length > 60);
+    const reached = new Set([entry.id]);
+    const queue = [entry];
+    while (queue.length) {
+      for (const id of queue.shift().related) {
+        if (!ids.has(id)) continue;
+        if (reached.has(id)) continue;
+        reached.add(id);
+        queue.push(life.find(item => item.id === id));
+      }
+    }
+    assert.equal(reached.size, 6, entry.id + ': every topic reachable');
+  }
+  const drake = life.find(entry => entry.id === 'drake-equation');
+  for (const language of ['de','en','fr']) {
+    assert.equal(drake.texts[language].facts.length, 7);
+    assert.ok(drake.texts[language].closing.includes('20'));
+  }
+  const bars = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes['wow-signal'].shapes.filter(shape => shape.tag === 'rect');
+  assert.deepEqual(Array.from(bars, bar => bar.attrs.height / 2.5), [6,14,26,30,19,5]);
+  for (const bar of bars) assert.equal(bar.attrs.y + bar.attrs.height, 120);
+  const radioCircles = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes['radio-reach'].shapes.filter(shape => shape.tag === 'circle');
+  const galaxy = radioCircles.find(shape => shape.attrs.r === 65);
+  const signal = radioCircles.find(shape => shape.attrs.r < 1);
+  assert.equal(signal.attrs.r / galaxy.attrs.r, 100 / 50000);
+});
+
+test('gravity examples separate mass, force and scale reading with explicit planetary references', () => {
+  const law = entries.find(entry => entry.id === 'gravitational-constant');
+  const comparison = entries.find(entry => entry.id === 'weight-on-worlds');
+  assert.equal(law.constantValueSI,6.67430e-11);
+  assert.equal(comparison.comparison.massKg,70);
+  assert.equal(comparison.comparison.earthReferenceMps2,9.82);
+  assert.deepEqual(Array.from(comparison.comparison.bodies,body => body.key),['earth','moon','mars','jupiter','sun']);
+  const scene = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes['weight-on-worlds'];
+  assert.equal(scene.portrait,true);
+  const scaleValues = scene.shapes.filter(shape => shape.tag === 'text' && shape.attrs.fill === '#7dc9ff');
+  const forceValues = scene.shapes.filter(shape => shape.tag === 'text' && shape.attrs.x === 300 && shape.attrs.y > 60);
+  assert.equal(scaleValues.length,5);
+  assert.equal(forceValues.length,5);
+  for (const language of ['de','en','fr']) {
+    assert.ok(realm.window.PLANETENUHR_TRANSLATIONS[language].knowledge_kind_physics);
+    assert.ok(comparison.texts[language].note.includes('1 bar') || comparison.texts[language].note.includes('1-bar'));
+    assert.ok(comparison.texts[language].note.toLowerCase().includes('photosph'));
+    comparison.comparison.bodies.forEach((body,index) => {
+      assert.ok(Number.isFinite(body.gravityMps2) && body.gravityMps2 > 0);
+      const force = comparison.comparison.massKg * body.gravityMps2;
+      const reading = force / comparison.comparison.earthReferenceMps2;
+      const expectedScale = new Intl.NumberFormat(language,{minimumFractionDigits:1,maximumFractionDigits:1}).format(reading) + ' kg';
+      const expectedForce = new Intl.NumberFormat(language,{maximumFractionDigits:0}).format(force) + ' N';
+      const actualForce = forceValues[index].text;
+      let actual = actualForce;
+      if (typeof actualForce !== 'string') actual = actualForce[language];
+      assert.equal(scaleValues[index].text[language].replace(/[\u00a0\u202f]/g,' '),expectedScale.replace(/[\u00a0\u202f]/g,' '));
+      assert.equal(actual.replace(/[\u00a0\u202f]/g,' '),expectedForce.replace(/[\u00a0\u202f]/g,' '));
+    });
+  }
 });

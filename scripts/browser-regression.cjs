@@ -599,6 +599,45 @@ async function checkRetrogradeCalculation(browser, url){
   }
 }
 
+/** Checks OG metadata, the generated JPEG and the editable SVG in an initialized dashboard.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} url Dashboard origin.
+ * @returns {Promise<void>} Resolves when previews load and SVG labels stay within their canvas.
+ */
+async function checkOgPreview(browser, url){
+  const page = await browser.newPage({viewport:{width:1280,height:800}});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => serveDashboard(route, url));
+  try {
+    await page.goto(url + '/?lang=de', {waitUntil:'domcontentloaded'});
+    await page.locator('#knowledgeNext').waitFor({state:'attached'});
+    assert.equal(await page.locator('meta[property="og:image:width"]').getAttribute('content'), '1200');
+    assert.equal(await page.locator('meta[property="og:image:height"]').getAttribute('content'), '630');
+    assert.match(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), /Goldene Sonne/);
+    const dimensions = await page.evaluate(async () => {
+      const preview = new Image();
+      preview.src = '/image_og.jpg';
+      await preview.decode();
+      return {width:preview.naturalWidth, height:preview.naturalHeight};
+    });
+    assert.deepEqual(dimensions, {width:1200,height:630});
+    await page.goto(url + '/assets/images/planetenuhr-og.svg', {waitUntil:'load'});
+    const labels = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.querySelectorAll('text')].map(label => {
+        const box = label.getBBox();
+        return {text:label.textContent, fits:box.width > 0 && box.x >= 40 && box.x + box.width < 600 && box.y > 50 && box.y + box.height < 580};
+      });
+    });
+    assert.equal(labels.length, 11);
+    assert.ok(labels.every(label => label.fits), JSON.stringify(labels));
+    assert.deepEqual(errors, [], 'OG/dashboard initialization errors');
+  } finally {
+    await page.close();
+  }
+}
+
 /** Checks material and extreme-object diagrams and Voyager artwork in the knowledge rotation.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} url Dashboard origin.
@@ -616,10 +655,16 @@ async function checkKnowledgeDiagrams(browser, url){
       await card.locator('svg.knowledge-drawing').waitFor({state:'visible'});
       const previous = card.locator('#knowledgePrevious');
       const next = card.locator('#knowledgeNext');
-      assert.equal(await previous.isDisabled(), true, language);
+      assert.equal(await previous.isDisabled(), false, language);
+      const configuredIds = await page.evaluate(() => window.PLANETENUHR_MNEMONICS.entries.map(entry => entry.id));
       const firstId = await card.getAttribute('data-knowledge-id');
+      assert.equal(firstId, configuredIds[0], language);
+      await previous.click();
+      assert.equal(await card.getAttribute('data-knowledge-id'), configuredIds[configuredIds.length - 1], language);
       await next.click();
-      assert.notEqual(await card.getAttribute('data-knowledge-id'), firstId, language);
+      assert.equal(await card.getAttribute('data-knowledge-id'), firstId, language);
+      await next.click();
+      assert.equal(await card.getAttribute('data-knowledge-id'), configuredIds[1], language);
       const previousBox = await previous.boundingBox();
       const nextBox = await next.boundingBox();
       const metaBox = await card.locator('.knowledge-meta').boundingBox();
@@ -630,16 +675,18 @@ async function checkKnowledgeDiagrams(browser, url){
       assert.ok(previousBox.x >= cardBox.x && nextBox.x + nextBox.width <= cardBox.x + cardBox.width, language);
       await previous.click();
       assert.equal(await card.getAttribute('data-knowledge-id'), firstId, language);
-      assert.equal(await previous.isDisabled(), true, language);
+      assert.equal(await previous.isDisabled(), false, language);
       const shown = await card.evaluate(node => {
         const entries = window.PLANETENUHR_MNEMONICS.entries;
         const labels = window.PLANETENUHR_TRANSLATIONS[document.documentElement.lang];
         const diagramEntries = new Map(entries.filter(entry => ['extreme', 'material'].includes(entry.kind)).map(entry => [entry.id, entry]));
         const rendered = [];
+        const seenIds = [];
         let voyagerArtwork = [];
         const next = node.querySelector('#knowledgeNext');
         for (let index = 0; index < entries.length; index++) {
           const {knowledgeId} = node.dataset;
+          seenIds.push(knowledgeId);
           if (knowledgeId === 'voyager-heliopause') {
             voyagerArtwork = [...node.querySelectorAll('.knowledge-drawing .spacecraft-artwork use')]
               .map(symbol => symbol.getAttribute('href'));
@@ -667,8 +714,10 @@ async function checkKnowledgeDiagrams(browser, url){
           }
           next.click();
         }
-        return {rendered,voyagerArtwork};
+        return {rendered,voyagerArtwork,seenIds};
       });
+      assert.deepEqual(shown.seenIds, configuredIds, language + ' fixed configuration order');
+      assert.equal(await card.getAttribute('data-knowledge-id'), firstId, language + ' wraps after a full cycle');
       assert.deepEqual(shown.rendered.map(entry => entry.id).sort(), ['black-holes','cosmic-carbon','cosmic-iron','cosmic-wood','gravitational-waves','neutron-stars-pulsars','supernovae']);
       for (const entry of shown.rendered) {
         assert.ok(entry.category && entry.caption && entry.sources && entry.fits, language + ' ' + entry.id);
@@ -678,9 +727,258 @@ async function checkKnowledgeDiagrams(browser, url){
       }
       assert.equal(shown.voyagerArtwork.length,2,language);
       assert.ok(shown.voyagerArtwork.every(href => href.startsWith('assets/images/spacecraft.svg?') && href.endsWith('#voyager')), language);
-      assert.equal(await previous.isDisabled(), true, language);
+      assert.equal(await previous.isDisabled(), false, language);
     }
     assert.deepEqual(errors, [], 'Browser initialization/runtime errors');
+  } finally {
+    await page.close();
+  }
+}
+
+/** Checks linked life/search and cosmology entries, optional factors and diagrams across languages and viewports.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} url Dashboard origin.
+ * @returns {Promise<void>} Resolves when rotation, links, focus and mobile/desktop geometry pass without page errors.
+ */
+async function checkLifeKnowledge(browser, url){
+  const page = await browser.newPage({viewport:{width:320,height:900}});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => serveDashboard(route, url));
+  try {
+    for (const language of ['de','en','fr']) {
+      for (const width of [320,1280]) {
+        await page.setViewportSize({width,height:900});
+        await page.goto(url + '/?topic=all&lang=' + language, {waitUntil:'domcontentloaded'});
+        const card = page.locator('[data-help-key="sky_knowledge"]');
+        try {
+          await card.locator('svg.knowledge-drawing').waitFor({state:'visible'});
+        } catch (error) {
+          error.message += '\nLife/search initialization: ' + language + '/' + width + '; page errors: ' + JSON.stringify(errors);
+          throw error;
+        }
+        const results = await card.evaluate((node, language) => {
+          const entries = window.PLANETENUHR_MNEMONICS.entries;
+          const labels = window.PLANETENUHR_TRANSLATIONS[language];
+          const seen = [];
+          const life = [];
+          for (let index = 0; index < entries.length; index += 1) {
+            const id = node.dataset.knowledgeId;
+            seen.push(id);
+            const entry = entries.find(item => item.id === id);
+            if (['life','cosmology','physics'].includes(entry.kind)) {
+              const plot = node.querySelector('.knowledge-drawing');
+              const viewBox = plot.viewBox.baseVal;
+              const textFits = [...plot.querySelectorAll('text')].every(label => {
+                const bounds = label.getBBox();
+                return bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= viewBox.width
+                  && bounds.y + bounds.height <= viewBox.height;
+              });
+              life.push({id,textFits, category:node.querySelector('#knowledgeCategory').textContent,
+                expectedCategory:labels['knowledge_kind_' + entry.kind], note:!node.querySelector('[data-knowledge-note]').hidden,
+                facts:node.querySelectorAll('[data-knowledge-facts] dt').length,
+                related:[...node.querySelectorAll('[data-knowledge-target]')].map(button => button.dataset.knowledgeTarget),
+                sources:[...node.querySelectorAll('.knowledge-sources a')].map(link => link.href),
+                articleFits:node.scrollWidth <= node.clientWidth + 1});
+            }
+            node.querySelector('#knowledgeNext').click();
+          }
+          return {seen,life};
+        }, language);
+        assert.equal(new Set(results.seen).size,results.seen.length,language + '/' + width + ' complete cycle');
+        assert.equal(results.life.length,16);
+        for (const item of results.life) {
+          assert.ok(item.textFits,language + '/' + width + '/' + item.id + ' labels fit');
+          assert.ok(item.articleFits,item.id + ' no horizontal overflow');
+          assert.ok(item.note,item.id + ' visible context');
+          assert.equal(item.category,item.expectedCategory);
+          assert.ok(item.related.length >= 2 && item.sources.length > 0);
+          let expectedFacts = 0;
+          if (item.id === 'drake-equation') expectedFacts = 7;
+          assert.equal(item.facts,expectedFacts,item.id + ' optional factors cleared');
+        }
+        await card.evaluate(node => {
+          const count = window.PLANETENUHR_MNEMONICS.entries.length;
+          for (let index = 0; index < count && node.dataset.knowledgeId !== 'fermi-paradox'; index += 1) {
+            node.querySelector('#knowledgeNext').click();
+          }
+        });
+        const relatedButton = card.locator('[data-knowledge-target="drake-equation"]');
+        await relatedButton.click();
+        assert.equal(await card.getAttribute('data-knowledge-id'),'drake-equation');
+        assert.equal(await card.locator('[data-knowledge-facts] dt').count(),7);
+        assert.ok(await card.locator('[data-knowledge-title]').evaluate(node => document.activeElement === node), 'New article takes focus');
+        const idBeforeInvalid = await card.getAttribute('data-knowledge-id');
+        await card.locator('[data-knowledge-target]').first().evaluate(button => {
+          button.dataset.knowledgeTarget = 'not-an-entry';
+          button.click();
+        });
+        assert.equal(await card.getAttribute('data-knowledge-id'),idBeforeInvalid,'Unknown ids do not change selection');
+        await card.locator('#knowledgeNext').click();
+        if (process.env.PLANETENUHR_TEST_SCREENSHOTS && language === 'de') {
+          const directory = process.env.PLANETENUHR_TEST_SCREENSHOTS;
+          fs.mkdirSync(directory,{recursive:true});
+          for (const id of ['gravitational-constant','weight-on-worlds']) {
+            await card.evaluate((node,id) => {
+              const count = window.PLANETENUHR_MNEMONICS.entries.length;
+              // The fixed circular order reaches every target within one full cycle.
+              for (let index = 0; index < 2 * count && node.dataset.knowledgeId !== id; index += 1) node.querySelector('#knowledgeNext').click();
+            },id);
+            assert.equal(await card.getAttribute('data-knowledge-id'),id,'Screenshot captures the requested knowledge entry');
+            await card.screenshot({path:path.join(directory,'knowledge-' + id + '-' + width + '-' + browser.browserType().name() + '.png')});
+          }
+        }
+      }
+    }
+    assert.deepEqual(errors,[],'Life/search entries initialize and navigate without browser errors');
+  } finally {
+    await page.close();
+  }
+}
+
+/** Checks related reading for all knowledge entries and compact link styling on touch and desktop surfaces.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} url Dashboard origin.
+ * @returns {Promise<void>} Resolves when translated targets, keyboard activation, focus and spacing pass without page errors.
+ */
+async function checkKnowledgeReadingLinks(browser, url){
+  for (const mobile of [true,false]) {
+    let width = 1280;
+    if (mobile) width = 320;
+    const page = await browser.newPage({viewport:{width,height:900},isMobile:mobile,hasTouch:mobile});
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/*', route => serveDashboard(route,url));
+    try {
+      for (const language of ['de','en','fr']) {
+        await page.goto(url + '/?topic=all&lang=' + language,{waitUntil:'domcontentloaded'});
+        const card = page.locator('[data-help-key="sky_knowledge"]');
+        await card.locator('[data-knowledge-target]').first().waitFor({state:'visible'});
+        const results = await card.evaluate((node,language) => {
+          const entries = window.PLANETENUHR_MNEMONICS.entries;
+          const records = [];
+          for (let index = 0; index < entries.length; index += 1) {
+            const entry = entries.find(item => item.id === node.dataset.knowledgeId);
+            const links = [...node.querySelectorAll('[data-knowledge-target]')];
+            const boxes = links.map(link => link.getBoundingClientRect());
+            records.push({id:entry.id,
+              translated:links.every((link,index) => link.dataset.knowledgeTarget === entry.related[index]
+                && link.textContent === entries.find(item => item.id === entry.related[index]).texts[language].title),
+              count:links.length,
+              plain:links.every(link => {
+                const style = getComputedStyle(link);
+                return parseFloat(style.borderTopWidth) === 0 && parseFloat(style.borderBottomWidth) === 0
+                  && style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.textDecorationLine.includes('underline')
+                  && parseFloat(style.marginTop) === 0 && parseFloat(style.marginBottom) === 0;
+              }),
+              fits:boxes.every(box => box.width > 0 && box.height >= 24 && box.left >= 0 && box.right <= innerWidth),
+              compact:boxes.every((box,index) => index === 0 || Math.abs(box.top - boxes[index-1].bottom - 2) <= 1),
+              noOverflow:node.scrollWidth <= node.clientWidth + 1});
+            node.querySelector('#knowledgeNext').click();
+          }
+          return records;
+        },language);
+        assert.equal(new Set(results.map(item => item.id)).size,results.length);
+        for (const item of results) {
+          assert.ok(item.count >= 2 && item.count <= 3,item.id + ' curated reading links');
+          assert.ok(item.translated,language + '/' + item.id + ' correct localized targets');
+          assert.ok(item.plain,item.id + ' no button frame or external spacing');
+          assert.ok(item.fits && item.compact && item.noOverflow,language + '/' + width + '/' + item.id + ' compact readable links');
+        }
+        await card.evaluate(node => {
+          const count = window.PLANETENUHR_MNEMONICS.entries.length;
+          for (let index = 0; index < count && node.dataset.knowledgeId !== 'stellar-temperature'; index += 1) node.querySelector('#knowledgeNext').click();
+        });
+        const target = card.locator('[data-knowledge-target="spectral-classes"]');
+        await target.focus();
+        await target.press('Enter');
+        assert.equal(await card.getAttribute('data-knowledge-id'),'spectral-classes');
+        assert.ok(await card.locator('[data-knowledge-title]').evaluate(node => document.activeElement === node),'Related article retains keyboard focus');
+        const noteBefore = await card.getAttribute('data-knowledge-id');
+        await card.locator('[data-knowledge-target]').first().evaluate(button => {
+          button.dataset.knowledgeTarget = 'invalid-reading-target';
+          button.click();
+        });
+        assert.equal(await card.getAttribute('data-knowledge-id'),noteBefore,'Unknown related id leaves selection intact');
+        await card.locator('#knowledgeNext').click();
+        if (process.env.PLANETENUHR_TEST_SCREENSHOTS && language === 'de') {
+          const directory = process.env.PLANETENUHR_TEST_SCREENSHOTS;
+          fs.mkdirSync(directory,{recursive:true});
+          await card.screenshot({path:path.join(directory,'knowledge-reading-' + width + '-' + browser.browserType().name() + '.png')});
+        }
+      }
+      assert.deepEqual(errors,[],'Related knowledge navigation has no browser errors');
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+/** Checks the illustrated cosmic history, shared planet assets and enlarged SVG snapshots.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} url Dashboard origin.
+ * @returns {Promise<void>} Resolves when all translated stages fit and SVG references survive enlargement.
+ */
+async function checkCosmicHistoryIllustration(browser, url){
+  const page = await browser.newPage({viewport:{width:320,height:900}});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', route => serveDashboard(route,url));
+  try {
+    for (const language of ['de','en','fr']) {
+      for (const width of [320,1280]) {
+        await page.setViewportSize({width,height:900});
+        await page.goto(url + '/?topic=all&lang=' + language,{waitUntil:'domcontentloaded'});
+        const card = page.locator('[data-help-key="sky_knowledge"]');
+        await card.locator('.knowledge-drawing').waitFor({state:'visible'});
+        await card.evaluate(node => {
+          const count = window.PLANETENUHR_MNEMONICS.entries.length;
+          for (let index = 0; index < 2 * count && node.dataset.knowledgeId !== 'cosmic-history'; index += 1) node.querySelector('#knowledgeNext').click();
+        });
+        assert.equal(await card.getAttribute('data-knowledge-id'),'cosmic-history');
+        const svg = card.locator('.knowledge-drawing-history');
+        const geometry = await svg.evaluate(svg => {
+          const bounds = svg.getBoundingClientRect();
+          const stages = [...svg.querySelectorAll('[data-history-stage]')];
+          const labels = [...svg.querySelectorAll('[data-history-title], [data-history-time]')].filter(node => node.textContent.trim());
+          const boxes = labels.map(node => node.getBoundingClientRect());
+          const references = [...svg.querySelectorAll('use[href^="#"]')].every(node => {
+            const id = node.getAttribute('href').slice(1);
+            return [...svg.querySelectorAll('[id]')].some(element => element.id === id) || Boolean(document.getElementById(id));
+          });
+          return {stages:stages.map(stage => stage.dataset.historyStage),
+            vertical:stages.every((stage,index) => index === 0 || stage.getBoundingClientRect().top > stages[index-1].getBoundingClientRect().top),
+            labelsFit:boxes.every(box => box.left >= bounds.left - 1 && box.right <= bounds.right + 1 && box.top >= bounds.top - 1 && box.bottom <= bounds.bottom + 1),
+            labelsApart:boxes.every((box,index) => boxes.slice(index+1).every(other => box.right <= other.left || other.right <= box.left || box.bottom <= other.top || other.bottom <= box.top)),
+            planets:[...svg.querySelectorAll('[data-history-body]')].every(node => node.firstElementChild.childElementCount > 0),
+            refs:references, portrait:svg.viewBox.baseVal.height > svg.viewBox.baseVal.width,
+            noOverflow:svg.closest('.knowledge-card').scrollWidth <= svg.closest('.knowledge-card').clientWidth + 1};
+        });
+        assert.deepEqual(geometry.stages,['hot','gas','stars','galaxies','solar-system','today']);
+        assert.ok(geometry.vertical && geometry.portrait,language + '/' + width + ' vertical history');
+        assert.ok(geometry.labelsFit && geometry.labelsApart,language + '/' + width + ' readable labels');
+        assert.ok(geometry.planets && geometry.refs && geometry.noOverflow,language + '/' + width + ' valid artwork and layout');
+        if (process.env.PLANETENUHR_TEST_SCREENSHOTS && language === 'de') {
+          const directory = process.env.PLANETENUHR_TEST_SCREENSHOTS;
+          fs.mkdirSync(directory,{recursive:true});
+          await svg.screenshot({path:path.join(directory,'illustrated-history-' + width + '-' + browser.browserType().name() + '.png')});
+        }
+        if (width === 320) {
+          const open = card.locator('.diagram-open');
+          await open.click();
+          const dialog = page.locator('#diagramDetailDialog');
+          const enlarged = dialog.locator('.knowledge-drawing-history');
+          await enlarged.waitFor({state:'visible'});
+          assert.equal(await enlarged.locator('[data-history-stage]').count(),6);
+          assert.ok(await enlarged.evaluate(svg => [...svg.querySelectorAll('use[href^="#"]')].every(node => {
+            const id = node.getAttribute('href').slice(1);
+            return [...svg.querySelectorAll('[id]')].some(element => element.id === id) || Boolean(document.getElementById(id));
+          })),'Enlarged snapshot retains symbol and paint references');
+          await dialog.press('Escape');
+        }
+      }
+    }
+    assert.deepEqual(errors,[],'Illustrated history initializes without browser errors');
   } finally {
     await page.close();
   }
@@ -2806,8 +3104,16 @@ async function main(){
       console.log(engine + ': horizon calculation passed');
       await checkRetrogradeCalculation(browser, url);
       console.log(engine + ': retrograde calculation passed');
+      await checkOgPreview(browser, url);
+      console.log(engine + ': SVG and JPEG social preview passed');
       await checkKnowledgeDiagrams(browser, url);
       console.log(engine + ': sky knowledge diagrams passed');
+      await checkLifeKnowledge(browser, url);
+      console.log(engine + ': life and SETI knowledge entries passed');
+      await checkKnowledgeReadingLinks(browser, url);
+      console.log(engine + ': all knowledge reading links passed');
+      await checkCosmicHistoryIllustration(browser, url);
+      console.log(engine + ': illustrated cosmic history passed');
       await checkMercuryObservingWindow(browser, url, {
         period:'Merkur am Abendhimmel', peak:'Merkur in größter östlicher Elongation',
         rangeLabel:'10.05.2027 – 03.06.2027', firstDate:'20270510', peakDate:'20270528',

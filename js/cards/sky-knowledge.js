@@ -2,32 +2,30 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
   'use strict';
 
   /**
-   * Shuffles stable entry ids with Fisher–Yates and avoids an immediate repeat between rounds.
-   * @param {object[]} entries Configured entries, each with an id.
-   * @param {string|null} previousId Last id shown in the previous round.
-   * @param {Function} [random=Math.random] Random source returning a number in [0, 1).
-   * @returns {string[]} Every id exactly once in shuffled order.
+   * Moves an index through a fixed sequence, wrapping at both ends.
+   * @param {number} index Current integer index.
+   * @param {number} offset Signed integer movement.
+   * @param {number} count Number of entries, a positive integer.
+   * @returns {number} Wrapped index, or -1 for invalid input or an empty sequence.
    */
-  function shuffledIds(entries, previousId, random = Math.random){
-    const ids = entries.map(entry => entry.id);
-    for (let index = ids.length - 1; index > 0; index -= 1) {
-      const other = Math.floor(random() * (index + 1));
-      const saved = ids[index];
-      ids[index] = ids[other];
-      ids[other] = saved;
+  function cyclicIndex(index, offset, count){
+    if (!Number.isInteger(index) || !Number.isInteger(offset) || !Number.isInteger(count) || count <= 0) {
+      return -1;
     }
-    if (ids.length > 1 && ids[0] === previousId) {
-      const first = ids[0];
-      ids[0] = ids[1];
-      ids[1] = first;
+    let result = (index + offset) % count;
+    if (result < 0) {
+      result += count;
     }
-    return ids;
+    if (result === 0) {
+      return 0;
+    }
+    return result;
   }
 
   /**
-   * Wires a persistent knowledge card and shows one randomly chosen entry at startup.
+   * Wires a persistent knowledge card and starts with the first configured entry.
    * @param {object} dependencies Language, translations, shared planet and spacecraft artwork, layout adapters.
-   * @returns {{render:Function}} Controller that translates the current entry without changing it.
+   * @returns {{render:Function,selectEntry:Function}} Controller preserving configured order while translating or selecting a related entry.
    */
   function create(dependencies){
     const entries = window.PLANETENUHR_MNEMONICS.entries;
@@ -43,12 +41,16 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
     const note = fragment.querySelector('[data-knowledge-note]');
     const own = fragment.querySelector('[data-knowledge-own]');
     const sourceList = fragment.querySelector('[data-knowledge-sources]');
+    const facts = fragment.querySelector('[data-knowledge-facts]');
+    const related = fragment.querySelector('[data-knowledge-related]');
+    const relatedLabel = fragment.querySelector('[data-knowledge-related-label]');
+    const relatedLinks = fragment.querySelector('[data-knowledge-related-links]');
     const previousButton = document.getElementById('knowledgePrevious');
     const nextButton = document.getElementById('knowledgeNext');
     const graphics = window.PLANETENUHR_KNOWLEDGE_GRAPHICS.create(
       fragment.querySelector('[data-knowledge-graphic]'), dependencies.artwork, dependencies.spacecraftArtwork
     );
-    let order = shuffledIds(entries, null);
+    const order = entries.map(entry => entry.id);
     let cursor = 0;
     let renderedId = '';
     document.getElementById('knowledgeContent').appendChild(fragment);
@@ -74,6 +76,42 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
       renderedId = entry.id;
     }
 
+    /** Fills optional factor definitions using the shared fact template.
+     * @param {object} copy Localized content with optional label/value facts.
+     * @returns {void} Hides and clears the list when the entry has no facts.
+     */
+    function renderFacts(copy){
+      const definitions = document.createDocumentFragment();
+      for (const [label, value] of copy.facts || []) {
+        const definition = document.getElementById('knowledgeFactTemplate').content.cloneNode(true);
+        definition.querySelector('dt').textContent = label;
+        definition.querySelector('dd').textContent = value;
+        definitions.appendChild(definition);
+      }
+      facts.replaceChildren(definitions);
+      facts.hidden = !facts.childElementCount;
+    }
+
+    /** Renders localized links to existing entries without duplicating articles or changing their order.
+     * @param {object} entry Current entry with optional related ids.
+     * @param {string} language Supported app language.
+     * @returns {void} Replaces only the related-entry buttons.
+     */
+    function renderRelated(entry, language){
+      const links = document.createDocumentFragment();
+      for (const id of entry.related || []) {
+        const target = byId.get(id);
+        if (!target || target.id === entry.id) continue;
+        const link = document.getElementById('knowledgeRelatedTemplate').content.cloneNode(true);
+        const button = link.querySelector('button');
+        button.dataset.knowledgeTarget = id;
+        button.textContent = target.texts[language].title;
+        links.appendChild(link);
+      }
+      relatedLinks.replaceChildren(links);
+      related.hidden = !relatedLinks.childElementCount;
+    }
+
     /** Translates and displays the retained entry without replacing controls or changing the order. No parameters. @returns {void} */
     function render(){
       let language = dependencies.getLanguage();
@@ -91,7 +129,7 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
         .replace('{current}', String(cursor + 1)).replace('{total}', String(entries.length));
       previousButton.textContent = '‹ ' + labels.knowledge_previous;
       previousButton.setAttribute('aria-label', labels.knowledge_previous);
-      previousButton.disabled = cursor === 0;
+      previousButton.disabled = false;
       nextButton.textContent = labels.knowledge_next + ' ›';
       nextButton.setAttribute('aria-label', labels.knowledge_next);
       document.getElementById('knowledgeSourceLabel').textContent = labels.knowledge_sources;
@@ -104,6 +142,9 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
         quote.lang = entry.original.language;
       }
       explanation.textContent = copy.explanation;
+      renderFacts(copy);
+      relatedLabel.textContent = labels.knowledge_related;
+      renderRelated(entry, language);
       closing.hidden = !copy.closing;
       closing.textContent = copy.closing || '';
       note.hidden = !copy.note;
@@ -115,26 +156,41 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
       dependencies.updateCardLayout(card);
     }
 
-    /** Shows the next entry; reshuffles only after all entries have appeared. No parameters. @returns {void} */
+    /** Shows the next entry, wrapping from the last to the first. No parameters. @returns {void} */
     function next(){
-      cursor += 1;
-      if (cursor >= order.length) {
-        const previousId = order[order.length - 1];
-        order = shuffledIds(entries, previousId);
-        cursor = 0;
-      }
+      cursor = cyclicIndex(cursor, 1, order.length);
       render();
     }
 
+    /** Selects an existing entry in configured order, keeping counters and subsequent navigation consistent.
+     * @param {string} id Stable entry id.
+     * @returns {boolean} True if found and displayed, false for unknown ids.
+     */
+    function selectEntry(id){
+      const index = order.indexOf(id);
+      if (index < 0) return false;
+      cursor = index;
+      render();
+      return true;
+    }
+
+    relatedLinks.addEventListener('click', event => {
+      const button = event.target.closest('[data-knowledge-target]');
+      if (!button || !relatedLinks.contains(button)) return;
+      if (selectEntry(button.dataset.knowledgeTarget)) {
+        title.setAttribute('tabindex', '-1');
+        title.focus({preventScroll:true});
+      }
+    });
+
     previousButton.addEventListener('click', () => {
-      if (cursor === 0) return;
-      cursor -= 1;
+      cursor = cyclicIndex(cursor, -1, order.length);
       render();
     });
     nextButton.addEventListener('click', next);
     render();
-    return { render };
+    return { render, selectEntry };
   }
 
-  return { create, shuffledIds };
+  return { create, cyclicIndex };
 })();

@@ -4183,6 +4183,37 @@ input[type="range"]::-moz-range-thumb {
   border: none;
 }
 
+input.card-range-slider {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--accent);
+}
+
+input.card-range-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+}
+
+input.card-range-slider::-webkit-slider-thumb {
+  margin-top: -9px;
+}
+
+input.card-range-slider::-moz-range-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+}
+
+input.card-range-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 select {
   min-height: 48px;
   padding: 12px 16px;
@@ -4266,6 +4297,9 @@ select {
   .solar-slider-row input[type="range"] {
     width: 100%;
     margin: 8px 0;
+  }
+  input.card-range-slider {
+    min-height: 44px;
   }
 
   .date-toolbar-actions {

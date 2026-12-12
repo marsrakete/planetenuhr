@@ -70,6 +70,11 @@ function getRequiredFiles() {
     "js/models/planet-model.js",
     "js/data/planetary-dances-config.js",
     "js/models/planetary-dance-model.js",
+    "js/data/three-body-config.js",
+    "js/models/three-body-model.js",
+    "js/cards/three-body-card.js",
+    "templates/three-body.html",
+    "css/cards/three-body.css",
     "js/models/moon-model.js",
     "js/models/solar-visibility-model.js",
     "js/models/eclipse-model.js",
@@ -183,7 +188,10 @@ function getRequiredFiles() {
     "js/cards/external-content-consent.js",
     "site.webmanifest",
     "favicon.svg",
-    "image_og.jpg"
+    "image_og.jpg",
+    "assets/images/planetenuhr-og.svg",
+    "config/og-image.config.json",
+    "scripts/build-og-images.js"
   ];
 }
 

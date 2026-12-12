@@ -1,7 +1,7 @@
 {
   "name": "planetenuhr",
   "private": true,
-  "version": "1.75.116",
+  "version": "1.75.148",
   "description": "Static astronomy dashboard with build-time validation checks.",
   "scripts": {
     "test": "node --test scripts/*.test.js",
@@ -19,7 +19,8 @@
     "validate:calendar-artifacts": "npm run check:ics",
     "refresh:calendar-artifacts": "npm run generate:calendar-artifacts && npm run validate:calendar-artifacts",
     "prebuild": "npm run check:encoding",
-    "build": "node scripts/build.js",
+    "build:og-image": "node scripts/build-og-images.js",
+    "build": "npm run build:og-image && node scripts/build.js",
     "validate:repo": "npm run build",
     "test:knowledge": "node --test scripts/sky-knowledge.test.js",
     "test:idefix": "node --test scripts/idefix.test.js",
@@ -30,5 +31,9 @@
     "test:daily": "node --test scripts/daily-highlights.test.js",
     "test:bodies": "node --test scripts/celestial-bodies.test.js",
     "test:milky-way": "node --test scripts/milky-way.test.js"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "sharp": "0.35.6"
   }
 }

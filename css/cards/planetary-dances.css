@@ -24,9 +24,10 @@
 .planetary-dance-controls select{padding:6px 10px;}
 .planetary-dance-play{padding:6px 14px;cursor:pointer;font-weight:650;}
 .planetary-dance-play:hover{background:#edf5ff;}
-.planetary-dance-timeline{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;}
-.planetary-dance-timeline input{grid-column:1 / -1;width:100%;accent-color:#496fc1;}
-.planetary-dance-timeline output{color:#536175;font-size:.84rem;text-align:right;white-space:nowrap;}
+.planetary-dance-timeline{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:100%;}
+.planetary-dance-timeline-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-height:2.8em;}
+.planetary-dance-timeline-meta label{color:#465268;font-size:.88rem;font-weight:600;}
+.planetary-dance-timeline-meta output{display:block;width:100%;min-height:1.4em;color:#536175;font-size:.82rem;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
 .planetary-dance-views{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
 .planetary-dance-figure{min-width:0;margin:0;padding:8px;border:1px solid #dce6f2;border-radius:12px;background:linear-gradient(145deg,#fbfdff,#f1f6fc);}
 .planetary-dance-figure figcaption{min-height:2.4em;color:#3e5069;font-size:.84rem;font-weight:650;text-align:center;}

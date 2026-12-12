@@ -1173,6 +1173,22 @@ async function initializeDashboard(){
       language:lang, copy:window.PLANETENUHR_ROCKET_LAUNCH_COPY[lang],
       updateLayout:dashboardLayout.updateSingleCardMasonryLayout
     }).then(registerLoadedCard).catch(error => console.warn('Rocket launches unavailable:',error));
+    const threeBodyCardReady = window.PLANETENUHR_THREE_BODY_CARD.mount({
+      slot:document.getElementById('threeBodyCardSlot'),
+      configuration:window.PLANETENUHR_THREE_BODY_CONFIG,
+      model:window.PLANETENUHR_THREE_BODY_MODEL,
+      language:lang, copy:t,
+      updateLayout:dashboardLayout.updateSingleCardMasonryLayout
+    }).then(card => {
+      if (card && cardNavigation.getRequestedCardKey() === 'three_body') {
+        dashboardTopics.revealCard(card);
+      }
+      registerLoadedCard(card);
+      if (card && cardNavigation.getRequestedCardKey() === 'three_body') {
+        cardNavigation.scrollToRequestedCard('three_body');
+      }
+      return card;
+    }).catch(error => console.warn('Three-body card unavailable:',error));
     cardNavigation.applyCardAnchorIds();
     applyInitialUrlState();
     dateLocationControls.populateLocationSelector();

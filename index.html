@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="planetenuhr-version" content="1.75.116" />
+  <meta name="planetenuhr-version" content="1.75.148" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Planetenuhr – Astronomie-Dashboard für Sonne, Mond und Planeten</title>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -28,7 +28,9 @@
   <meta property="og:locale" content="de_DE" />
   <meta property="og:image" content="https://marsrakete.github.io/planetenuhr/image_og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:alt" content="Vorschau der Planetenuhr mit Sonnensystem, Mondphase und Planetenmonden" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Planetenuhr – Dein Blick ins Universum. Goldene Sonne, Planetenbahnen und blaue Sternbildlinien auf dunklem Sternenhimmel." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Planetenuhr – Astronomie-Dashboard für Sonne, Mond und Planeten" />
   <meta
@@ -36,34 +38,36 @@
     content="Mondphase, Sonnensystem, Sichtbarkeit, Finsternisse und astronomische Ereignisse in einer interaktiven Übersicht."
   />
   <meta name="twitter:image" content="https://marsrakete.github.io/planetenuhr/image_og.jpg" />
-  <link rel="stylesheet" href="assets/vendor/katex-0.18.0/katex.min.css?v=1.75.116" integrity="sha384-KfwFj/Q/jGrY4ijtfzWyW5NXzT5irvfnTq6aRnH2xPvLzLdi1XyVr7w4l2uwTq0V" />
-  <script defer src="assets/vendor/katex-0.18.0/katex.min.js?v=1.75.116" integrity="sha384-OE4SMRr5gMJQzKSD08J46vKsKgY8NxVtO1LW+/q3NJ0WHsGsdN4oebgEjwwWuyvG"></script>
-  <script defer src="assets/vendor/katex-0.18.0/contrib/auto-render.min.js?v=1.75.116" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" onload="window.renderPlanetenuhrHelpMath && window.renderPlanetenuhrHelpMath()"></script>
-  <link rel="stylesheet" href="css/base/styles.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/dashboard-topics.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/astronomy-explorer.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/sky-knowledge.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/galactic-band.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/idefix.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/space-mission-3d.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/fictional-missions.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/rocket-launches.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/earth-moon-visuals.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/meteor-labels.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/diagram-details.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/app-updates.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/direction-compass.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/celestial-bodies.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/daily-highlight-graphics.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/daily-highlights.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/milky-way.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/conjunctions.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/planetary-dances.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/constellation-visibility.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/constellation-details.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/constellation-illustrations.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/shared/constellation-illustrations.css?v=1.75.116" />
-  <link rel="stylesheet" href="css/cards/retrograde.css?v=1.75.116" />
+  <meta name="twitter:image:alt" content="Planetenuhr – Dein Blick ins Universum. Goldene Sonne, Planetenbahnen und blaue Sternbildlinien auf dunklem Sternenhimmel." />
+  <link rel="stylesheet" href="assets/vendor/katex-0.18.0/katex.min.css?v=1.75.148" integrity="sha384-KfwFj/Q/jGrY4ijtfzWyW5NXzT5irvfnTq6aRnH2xPvLzLdi1XyVr7w4l2uwTq0V" />
+  <script defer src="assets/vendor/katex-0.18.0/katex.min.js?v=1.75.148" integrity="sha384-OE4SMRr5gMJQzKSD08J46vKsKgY8NxVtO1LW+/q3NJ0WHsGsdN4oebgEjwwWuyvG"></script>
+  <script defer src="assets/vendor/katex-0.18.0/contrib/auto-render.min.js?v=1.75.148" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" onload="window.renderPlanetenuhrHelpMath && window.renderPlanetenuhrHelpMath()"></script>
+  <link rel="stylesheet" href="css/base/styles.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/dashboard-topics.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/astronomy-explorer.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/sky-knowledge.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/galactic-band.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/idefix.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/space-mission-3d.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/fictional-missions.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/rocket-launches.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/earth-moon-visuals.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/meteor-labels.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/diagram-details.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/app-updates.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/direction-compass.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/celestial-bodies.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/daily-highlight-graphics.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/daily-highlights.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/milky-way.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/conjunctions.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/planetary-dances.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/three-body.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/constellation-visibility.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/constellation-details.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/constellation-illustrations.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/shared/constellation-illustrations.css?v=1.75.148" />
+  <link rel="stylesheet" href="css/cards/retrograde.css?v=1.75.148" />
 </head>
 <body>
   <div class="overlay-controls">
@@ -248,11 +252,13 @@
         <select id="planetaryDancePair" data-dance-pair></select>
         <button type="button" class="planetary-dance-play" data-dance-play aria-pressed="false"></button>
       </div>
-      <label class="planetary-dance-timeline">
-        <span data-dance-timeline-label></span>
-        <input type="range" min="0" max="173000" step="2" value="0" data-dance-range />
-        <output data-dance-date></output>
-      </label>
+      <div class="planetary-dance-timeline">
+        <div class="planetary-dance-timeline-meta">
+          <label for="planetaryDanceRange" data-dance-timeline-label></label>
+          <output for="planetaryDanceRange" data-dance-date></output>
+        </div>
+        <input id="planetaryDanceRange" class="card-range-slider" type="range" min="0" max="173000" step="2" value="0" data-dance-range />
+      </div>
       <div class="planetary-dance-views">
         <figure class="planetary-dance-figure">
           <figcaption data-dance-orbit-caption></figcaption>
@@ -288,6 +294,7 @@
       <template id="planetaryDancePairOptionTemplate"><option></option></template>
       <template id="planetaryDanceOrbitTraceTemplate"><svg xmlns="http://www.w3.org/2000/svg"><line class="planetary-dance-history-line"></line></svg></template>
     </section>
+    <template id="threeBodyCardSlot" data-template-url="templates/three-body.html?v=1.75.148"></template>
 
     <div class="display-container barycenter-card astro-visual-card wide-card" data-help-key="barycenter">
       <div class="group-title" id="titleBarycenter">Solar barycenter</div>
@@ -647,7 +654,7 @@
         <div class="mission-animation-controls">
           <button id="idefixPlay" type="button" class="mission-play"></button>
           <label for="idefixTime" class="mission-time-label" data-idefix-text="idefix_explore"></label>
-          <input id="idefixTime" class="explorer-slider" type="range" min="0" max="1900" step="any" value="0" />
+          <input id="idefixTime" class="card-range-slider" type="range" min="0" max="1900" step="any" value="0" />
           <output id="idefixDate" class="mission-time-readout" for="idefixTime"></output>
         </div>
         <p id="idefixPosition" class="idefix-position"></p>
@@ -660,11 +667,11 @@
       </div>
     </section>
     <template id="rocketLaunchSlot"
-      data-template-url="templates/rocket-launches.html?v=1.75.116"
+      data-template-url="templates/rocket-launches.html?v=1.75.148"
       data-feed-url="assets/rocket-launches/week.json"></template>
     <template id="fictionalMissionSlot"
-      data-template-url="templates/fictional-missions.html?v=1.75.116"
-      data-scene-url="assets/fictional-missions/scenes.svg?v=1.75.116"></template>
+      data-template-url="templates/fictional-missions.html?v=1.75.148"
+      data-scene-url="assets/fictional-missions/scenes.svg?v=1.75.148"></template>
     <template id="spaceMissionPanelTemplate">
       <div class="space-mission-panel" role="tabpanel" hidden>
         <h3 class="space-mission-title"><span data-mission-title-artwork></span><span data-mission-title-text></span></h3>
@@ -707,7 +714,7 @@
         <div class="mission-animation-controls">
           <button type="button" class="mission-play"></button>
           <label class="mission-time-label"></label>
-          <input class="mission-time explorer-slider" type="range" min="0" value="0" />
+          <input class="mission-time card-range-slider" type="range" min="0" value="0" />
           <output class="mission-time-readout"></output>
           <p class="mission-photo-countdown" role="timer" hidden></p>
           <button type="button" class="mission-photo-jump" data-mission-photo-jump hidden></button>
@@ -796,9 +803,19 @@
           <figcaption></figcaption>
         </figure>
         <p class="knowledge-explanation" data-knowledge-explanation></p>
+        <dl class="knowledge-facts" data-knowledge-facts hidden></dl>
+        <dl class="knowledge-facts" data-knowledge-facts hidden></dl>
         <p class="knowledge-closing" data-knowledge-closing hidden></p>
         <p class="knowledge-note" data-knowledge-note hidden></p>
         <p class="knowledge-own" data-knowledge-own hidden></p>
+        <nav class="knowledge-related" data-knowledge-related hidden aria-labelledby="knowledgeRelatedLabel">
+          <strong id="knowledgeRelatedLabel" data-knowledge-related-label></strong>
+          <div class="knowledge-related-links" data-knowledge-related-links></div>
+        </nav>
+        <nav class="knowledge-related" data-knowledge-related hidden aria-labelledby="knowledgeRelatedLabel">
+          <strong id="knowledgeRelatedLabel" data-knowledge-related-label></strong>
+          <div class="knowledge-related-links" data-knowledge-related-links></div>
+        </nav>
         <div class="knowledge-source-label"><span id="knowledgeSourceLabel"></span></div>
         <div class="knowledge-sources" data-knowledge-sources></div>
       </article>
@@ -844,6 +861,15 @@
       <div id="diagramDetailContent" class="diagram-detail-content" tabindex="0"></div>
     </dialog>
     <template id="diagramOpenTemplate"><button class="diagram-open" type="button" aria-haspopup="dialog" aria-controls="diagramDetailDialog"></button></template>
+    <template id="diagramLiveTemplate">
+      <div class="diagram-live-view">
+        <div class="diagram-live-graphics"></div>
+        <div class="diagram-live-controls">
+          <button type="button" data-live-play></button>
+          <input type="range" data-live-range />
+        </div>
+      </div>
+    </template>
     <template id="spaceMission3DButtonTemplate">
       <button type="button" class="mission-3d-launch" aria-haspopup="dialog" aria-controls="spaceMission3DDialog">3D</button>
     </template>
@@ -885,6 +911,98 @@
       </div>
     </template>
     <template id="diagramSolarStageTemplate"><div class="diagram-solar-stage"></div></template>
+    <template id="knowledgeHistoryStageTemplate">
+      <svg><g>
+        <circle cx="23" cy="25" r="4" fill="#8ed8ff" />
+        <text x="46" y="29" data-history-title></text>
+        <text x="46" y="53" data-history-time></text>
+        <text x="46" y="76" data-history-time></text>
+        <use x="46" y="86" width="300" height="110" data-history-art aria-hidden="true" />
+      </g></svg>
+    </template>
+    <template id="knowledgeCosmicHistoryTemplate">
+      <svg class="knowledge-drawing knowledge-drawing-history" viewBox="0 0 360 1270" role="img" focusable="false">
+        <defs>
+          <radialGradient id="history-heat"><stop stop-color="#fffbe5" /><stop offset=".22" stop-color="#ffd87d" /><stop offset=".52" stop-color="#e77e42" stop-opacity=".85" /><stop offset="1" stop-color="#b73654" stop-opacity="0" /></radialGradient>
+          <radialGradient id="history-mist"><stop stop-color="#8d8fe9" stop-opacity=".75" /><stop offset=".45" stop-color="#5e63b3" stop-opacity=".4" /><stop offset="1" stop-color="#263e6f" stop-opacity="0" /></radialGradient>
+          <radialGradient id="history-blue-glow"><stop stop-color="#f4fbff" /><stop offset=".15" stop-color="#b5e3ff" stop-opacity=".85" /><stop offset=".5" stop-color="#557db8" stop-opacity=".3" /><stop offset="1" stop-color="#203656" stop-opacity="0" /></radialGradient>
+          <radialGradient id="history-gold-glow"><stop stop-color="#fffbe7" /><stop offset=".25" stop-color="#ffdc8a" stop-opacity=".8" /><stop offset="1" stop-color="#bd764d" stop-opacity="0" /></radialGradient>
+          <linearGradient id="history-spine" gradientUnits="userSpaceOnUse" x1="23" y1="25" x2="23" y2="1075"><stop stop-color="#ffba75" /><stop offset=".4" stop-color="#a2b3f2" /><stop offset="1" stop-color="#71c9eb" /></linearGradient>
+          <symbol id="history-star" viewBox="-20 -20 40 40">
+            <circle r="20" fill="url(#history-blue-glow)" />
+            <path d="M -11 0 H 11 M 0 -11 V 11" stroke="#d7efff" stroke-width=".7" />
+            <circle r="1.7" fill="#fff9e8" />
+          </symbol>
+          <symbol id="history-galaxy" viewBox="-60 -35 120 70">
+            <ellipse rx="56" ry="28" fill="url(#history-blue-glow)" opacity=".55" />
+            <path d="M 2.94 0.27 L 3.56 0.56 L 4.06 0.93 L 4.39 1.36 L 4.54 1.85 L 4.47 2.37 L 4.18 2.92 L 3.65 3.46 L 2.88 3.98 L 1.86 4.47 L 0.62 4.89 L -0.83 5.24 L -2.47 5.49 L -4.26 5.63 L -6.17 5.64 L -8.15 5.51 L -10.16 5.23 L -12.14 4.80 L -14.05 4.22 L -15.82 3.50 L -17.40 2.62 L -18.75 1.62 L -19.81 0.49 L -20.55 -0.73 L -20.91 -2.03 L -20.88 -3.39 L -20.41 -4.78 L -19.51 -6.17 L -18.15 -7.52 L -16.35 -8.82 L -14.12 -10.03 L -11.48 -11.11 L -8.45 -12.04 L -5.09 -12.79 L -1.45 -13.34 L 2.42 -13.66 L 6.45 -13.74 L 10.56 -13.57 L 14.68 -13.13 L 18.73 -12.42 L 22.61 -11.45 L 26.26 -10.21 L 29.59 -8.74 L 32.51 -7.03 L 34.96 -5.12 L 36.87 -3.03 L 38.18 -0.80 L 38.84 1.53 L 38.82 3.93 L 38.09 6.36 L 36.63 8.76 L 34.45 11.09 L 31.56 13.31 L 28.00 15.36 L 23.80 17.21 L 19.02 18.82 L 13.73 20.13 L 8.02 21.14 L 1.97 21.79 L -4.32 22.07 L -10.73 21.96 L -17.15 21.46 L -23.46 20.55 L -29.55 19.25 L -35.29 17.57 M -2.94 -0.27 L -3.56 -0.56 L -4.06 -0.93 L -4.39 -1.36 L -4.54 -1.85 L -4.47 -2.37 L -4.18 -2.92 L -3.65 -3.46 L -2.88 -3.98 L -1.86 -4.47 L -0.62 -4.89 L 0.83 -5.24 L 2.47 -5.49 L 4.26 -5.63 L 6.17 -5.64 L 8.15 -5.51 L 10.16 -5.23 L 12.14 -4.80 L 14.05 -4.22 L 15.82 -3.50 L 17.40 -2.62 L 18.75 -1.62 L 19.81 -0.49 L 20.55 0.73 L 20.91 2.03 L 20.88 3.39 L 20.41 4.78 L 19.51 6.17 L 18.15 7.52 L 16.35 8.82 L 14.12 10.03 L 11.48 11.11 L 8.45 12.04 L 5.09 12.79 L 1.45 13.34 L -2.42 13.66 L -6.45 13.74 L -10.56 13.57 L -14.68 13.13 L -18.73 12.42 L -22.61 11.45 L -26.26 10.21 L -29.59 8.74 L -32.51 7.03 L -34.96 5.12 L -36.87 3.03 L -38.18 0.80 L -38.84 -1.53 L -38.82 -3.93 L -38.09 -6.36 L -36.63 -8.76 L -34.45 -11.09 L -31.56 -13.31 L -28.00 -15.36 L -23.80 -17.21 L -19.02 -18.82 L -13.73 -20.13 L -8.02 -21.14 L -1.97 -21.79 L 4.32 -22.07 L 10.73 -21.96 L 17.15 -21.46 L 23.46 -20.55 L 29.55 -19.25 L 35.29 -17.57" fill="none" stroke="#718fca" stroke-opacity=".2" stroke-width="5" />
+            <path d="M 2.94 0.27 L 3.56 0.56 L 4.06 0.93 L 4.39 1.36 L 4.54 1.85 L 4.47 2.37 L 4.18 2.92 L 3.65 3.46 L 2.88 3.98 L 1.86 4.47 L 0.62 4.89 L -0.83 5.24 L -2.47 5.49 L -4.26 5.63 L -6.17 5.64 L -8.15 5.51 L -10.16 5.23 L -12.14 4.80 L -14.05 4.22 L -15.82 3.50 L -17.40 2.62 L -18.75 1.62 L -19.81 0.49 L -20.55 -0.73 L -20.91 -2.03 L -20.88 -3.39 L -20.41 -4.78 L -19.51 -6.17 L -18.15 -7.52 L -16.35 -8.82 L -14.12 -10.03 L -11.48 -11.11 L -8.45 -12.04 L -5.09 -12.79 L -1.45 -13.34 L 2.42 -13.66 L 6.45 -13.74 L 10.56 -13.57 L 14.68 -13.13 L 18.73 -12.42 L 22.61 -11.45 L 26.26 -10.21 L 29.59 -8.74 L 32.51 -7.03 L 34.96 -5.12 L 36.87 -3.03 L 38.18 -0.80 L 38.84 1.53 L 38.82 3.93 L 38.09 6.36 L 36.63 8.76 L 34.45 11.09 L 31.56 13.31 L 28.00 15.36 L 23.80 17.21 L 19.02 18.82 L 13.73 20.13 L 8.02 21.14 L 1.97 21.79 L -4.32 22.07 L -10.73 21.96 L -17.15 21.46 L -23.46 20.55 L -29.55 19.25 L -35.29 17.57 M -2.94 -0.27 L -3.56 -0.56 L -4.06 -0.93 L -4.39 -1.36 L -4.54 -1.85 L -4.47 -2.37 L -4.18 -2.92 L -3.65 -3.46 L -2.88 -3.98 L -1.86 -4.47 L -0.62 -4.89 L 0.83 -5.24 L 2.47 -5.49 L 4.26 -5.63 L 6.17 -5.64 L 8.15 -5.51 L 10.16 -5.23 L 12.14 -4.80 L 14.05 -4.22 L 15.82 -3.50 L 17.40 -2.62 L 18.75 -1.62 L 19.81 -0.49 L 20.55 0.73 L 20.91 2.03 L 20.88 3.39 L 20.41 4.78 L 19.51 6.17 L 18.15 7.52 L 16.35 8.82 L 14.12 10.03 L 11.48 11.11 L 8.45 12.04 L 5.09 12.79 L 1.45 13.34 L -2.42 13.66 L -6.45 13.74 L -10.56 13.57 L -14.68 13.13 L -18.73 12.42 L -22.61 11.45 L -26.26 10.21 L -29.59 8.74 L -32.51 7.03 L -34.96 5.12 L -36.87 3.03 L -38.18 0.80 L -38.84 -1.53 L -38.82 -3.93 L -38.09 -6.36 L -36.63 -8.76 L -34.45 -11.09 L -31.56 -13.31 L -28.00 -15.36 L -23.80 -17.21 L -19.02 -18.82 L -13.73 -20.13 L -8.02 -21.14 L -1.97 -21.79 L 4.32 -22.07 L 10.73 -21.96 L 17.15 -21.46 L 23.46 -20.55 L 29.55 -19.25 L 35.29 -17.57" fill="none" stroke="#a8c6f5" stroke-opacity=".75" stroke-width="1.3" />
+            <circle cx="-18.75" cy="1.62" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="-18.15" cy="-7.52" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="2.42" cy="-13.66" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="29.59" cy="-8.74" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="38.09" cy="6.36" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="13.73" cy="20.13" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="-29.55" cy="19.25" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="18.75" cy="-1.62" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="18.15" cy="7.52" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="-2.42" cy="13.66" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="-29.59" cy="8.74" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="-38.09" cy="-6.36" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="-13.73" cy="-20.13" r=".8" fill="#d5e8ff" opacity=".8" />
+            <circle cx="29.55" cy="-19.25" r=".8" fill="#d5e8ff" opacity=".8" />
+            <ellipse rx="18" ry="10" fill="url(#history-gold-glow)" /><ellipse rx="4" ry="2.5" fill="#ffe5ae" />
+          </symbol>
+          <symbol id="history-hot" viewBox="0 0 300 110">
+            <ellipse cx="150" cy="55" rx="147" ry="54" fill="url(#history-heat)" />
+            <ellipse cx="153" cy="55" rx="76" ry="39" fill="url(#history-heat)" />
+            <path d="M 18 61 C 51 9 104 91 143 37 S 232 11 281 53 M 29 82 C 83 105 93 23 153 68 S 236 103 274 34" fill="none" stroke="#ffd5a1" stroke-opacity=".4" stroke-width="1.2" />
+            <path d="M 152 51 L 92 12 M 155 57 L 228 100 M 143 59 L 52 72 M 158 51 L 248 30 M 149 64 L 121 103 M 154 44 L 180 9" fill="none" stroke="#ffe2a6" stroke-opacity=".45" />
+            <ellipse cx="151" cy="55" rx="24" ry="19" fill="url(#history-gold-glow)" />
+            <circle cx="62" cy="35" r="1.5" fill="#ffdeaa" /><circle cx="224" cy="69" r="1.3" fill="#ffd2aa" /><circle cx="93" cy="85" r="1" fill="#ffefbb" />
+          </symbol>
+          <symbol id="history-gas" viewBox="0 0 300 110">
+            <ellipse cx="88" cy="58" rx="84" ry="48" fill="url(#history-mist)" />
+            <ellipse cx="174" cy="53" rx="102" ry="51" fill="url(#history-mist)" opacity=".8" />
+            <ellipse cx="231" cy="70" rx="63" ry="38" fill="url(#history-blue-glow)" opacity=".25" />
+            <path d="M 10 69 C 56 24 88 93 122 47 S 201 37 285 24 M 26 89 C 80 37 109 85 149 71 S 228 20 279 63 M 39 40 C 84 8 104 47 143 36 S 217 50 265 90" fill="none" stroke="#b6c7f1" stroke-opacity=".25" stroke-width="1.4" />
+            <path d="M 176 91 H 249 M 240 86 L 249 91 L 240 96" fill="none" stroke="#f2d5a4" stroke-opacity=".55" />
+          </symbol>
+          <symbol id="history-first-stars" viewBox="0 0 300 110">
+            <ellipse cx="130" cy="64" rx="115" ry="46" fill="url(#history-mist)" opacity=".5" />
+            <ellipse cx="213" cy="48" rx="75" ry="45" fill="url(#history-mist)" opacity=".4" />
+            <use href="#history-star" x="50" y="33" width="44" height="44" /><use href="#history-star" x="149" y="9" width="58" height="58" /><use href="#history-star" x="220" y="58" width="35" height="35" />
+            <circle cx="112" cy="86" r="1.4" fill="#bddeff" /><circle cx="267" cy="27" r="1" fill="#cce8ff" /><circle cx="25" cy="23" r="1" fill="#b1c8ed" />
+          </symbol>
+          <symbol id="history-galaxies" viewBox="0 0 300 110">
+            <use href="#history-galaxy" x="6" y="9" width="161" height="93" />
+            <g transform="translate(220 46) rotate(-23)"><use href="#history-galaxy" x="-61" y="-35" width="122" height="70" /></g>
+            <ellipse cx="199" cy="88" rx="25" ry="11" fill="url(#history-gold-glow)" />
+            <circle cx="152" cy="16" r="1.2" fill="#c1d9fa" /><circle cx="278" cy="85" r="1" fill="#cedcfa" /><circle cx="15" cy="103" r="1" fill="#b1c8ed" />
+          </symbol>
+          <symbol id="history-solar-system" viewBox="0 0 300 110">
+            <ellipse cx="139" cy="57" rx="130" ry="46" fill="none" stroke="#385270" stroke-width=".7" />
+            <ellipse cx="139" cy="57" rx="97" ry="34" fill="none" stroke="#385270" stroke-width=".7" />
+            <ellipse cx="139" cy="57" rx="65" ry="22" fill="none" stroke="#385270" stroke-width=".7" />
+            <ellipse cx="139" cy="57" rx="36" ry="12" fill="none" stroke="#385270" stroke-width=".7" />
+            <circle cx="139" cy="57" r="43" fill="url(#history-gold-glow)" /><circle cx="139" cy="57" r="10" fill="#ffdb86" />
+            <g transform="translate(109 64)" data-history-body="mercury" data-history-radius="3"><g /></g>
+            <g transform="translate(193 45)" data-history-body="earth" data-history-radius="6" class="knowledge-earth-unshadowed"><g /></g>
+            <g transform="translate(67 80)" data-history-body="mars" data-history-radius="4"><g /></g>
+            <g transform="translate(246 81)" data-history-body="jupiter" data-history-radius="10"><g /></g>
+          </symbol>
+          <symbol id="history-today" viewBox="0 0 300 110">
+            <path d="M 12 21 L 68 48 L 110 17 L 166 57 L 219 22 L 288 44 M 68 48 L 43 97 L 119 83 L 166 57 L 220 99 L 267 78 L 288 44 M 110 17 L 119 83 M 219 22 L 267 78" fill="none" stroke="#4e739f" stroke-opacity=".55" stroke-width="1.5" />
+            <ellipse cx="68" cy="48" rx="30" ry="21" fill="url(#history-mist)" /><ellipse cx="166" cy="57" rx="40" ry="24" fill="url(#history-mist)" /><ellipse cx="267" cy="78" rx="30" ry="23" fill="url(#history-mist)" />
+            <use href="#history-galaxy" x="47" y="35" width="42" height="26" /><use href="#history-galaxy" x="139" y="40" width="55" height="33" /><use href="#history-galaxy" x="245" y="65" width="44" height="26" />
+            <use href="#history-galaxy" x="93" y="7" width="32" height="19" /><use href="#history-galaxy" x="101" y="72" width="36" height="22" /><use href="#history-galaxy" x="200" y="9" width="37" height="22" />
+            <circle cx="12" cy="21" r="2" fill="#bedbff" /><circle cx="43" cy="97" r="2" fill="#bedbff" /><circle cx="220" cy="99" r="2" fill="#bedbff" /><circle cx="288" cy="44" r="2" fill="#bedbff" />
+          </symbol>
+        </defs>
+        <line x1="23" y1="25" x2="23" y2="1075" stroke="url(#history-spine)" stroke-width="1.5" opacity=".7" />
+        <g data-history-stages></g>
+      </svg>
+    </template>
     <template id="knowledgeGraphicTemplate"><svg class="knowledge-drawing" viewBox="0 0 360 158" role="img" focusable="false"></svg></template>
     <template id="knowledgeGraphic-circle"><svg><circle /></svg></template>
     <template id="knowledgeGraphic-line"><svg><line /></svg></template>
@@ -893,6 +1011,10 @@
     <template id="knowledgeGraphic-rect"><svg><rect /></svg></template>
     <template id="knowledgeGraphic-ellipse"><svg><ellipse /></svg></template>
     <template id="knowledgeGraphic-g"><svg><g><g></g></g></svg></template>
+    <template id="knowledgeFactTemplate"><div><dt></dt><dd></dd></div></template>
+    <template id="knowledgeRelatedTemplate"><button type="button" data-knowledge-target></button></template>
+    <template id="knowledgeFactTemplate"><div><dt></dt><dd></dd></div></template>
+    <template id="knowledgeRelatedTemplate"><button type="button" data-knowledge-target></button></template>
     <template id="knowledgeSourceTemplate"><a target="_blank" rel="noopener noreferrer"></a></template>
     <section class="display-container horizon-card wide-card" data-help-key="planet_horizon">
       <h2 class="group-title" data-explorer-text="title_planet_horizon"></h2>
@@ -920,7 +1042,7 @@
         <label for="horizonTimeOffset" data-explorer-text="horizon_explore_time"></label>
         <output id="horizonTimeValue" for="horizonTimeOffset"></output>
       </div>
-      <input id="horizonTimeOffset" class="explorer-slider" type="range" min="-12" max="12" step="0.5" value="0" />
+      <input id="horizonTimeOffset" class="card-range-slider" type="range" min="-12" max="12" step="0.5" value="0" />
       <div class="explorer-range-ends"><span>−12 h</span><button id="horizonReset" class="explorer-reset" type="button" data-explorer-text="horizon_reset"></button><span>+12 h</span></div>
       <div id="horizonPlanetList" class="horizon-planet-list"></div>
       <div id="horizonSelection" class="explorer-detail horizon-selection">
@@ -970,7 +1092,7 @@
         <div class="light-travel-end light-travel-destination"><span id="lightTravelTargetOrb" class="light-travel-orb"></span><span id="lightTravelTargetName"></span></div>
       </div>
       <div class="explorer-slider-heading"><label for="lightTravelProgress" data-explorer-text="light_follow"></label><output id="lightTravelElapsed" for="lightTravelProgress"></output></div>
-      <input id="lightTravelProgress" class="explorer-slider" type="range" min="0" max="100" step="any" value="0" />
+      <input id="lightTravelProgress" class="card-range-slider" type="range" min="0" max="100" step="any" value="0" />
       <div class="explorer-range-ends"><button id="lightTravelStart" type="button" class="explorer-reset" data-explorer-text="light_start"></button><button id="lightTravelReset" type="button" class="explorer-reset" data-explorer-text="light_reset"></button></div>
       <div id="lightTravelState" class="explorer-note" role="status"></div>
       <div id="lightTravelRemaining" class="explorer-detail"></div>
@@ -1048,7 +1170,7 @@
             <button type="button" aria-pressed="false" data-retro-jump="after" data-retro-label="retrograde_calc_after"></button>
           </div>
           <label for="retrogradeDay" data-retro-label="retrograde_calc_day"></label>
-          <input id="retrogradeDay" type="range" class="explorer-slider" min="0" step="1" />
+          <input id="retrogradeDay" type="range" class="card-range-slider" min="0" step="1" />
           <div class="retro-calculation-formula">
             <code>Δλ/Δt = (λ₂ − λ₁) / 10&nbsp;d</code>
             <code id="retrogradeFormulaValues"></code>
@@ -1718,145 +1840,148 @@
     </div>
   </template>
 
-  <script src="js/data/translations.js?v=1.75.116"></script>
-  <script src="js/data/milky-way-config.js?v=1.75.116"></script>
-  <script src="js/core/app-updates.js?v=1.75.116"></script>
-  <script src="js/data/card-help-config.js?v=1.75.116"></script>
-  <script src="js/data/calendar-events.js?v=1.75.116"></script>
-  <script src="js/data/eclipse-calendar-config.js?v=1.75.116"></script>
-  <script src="js/data/small-bodies-config.js?v=1.75.116"></script>
-  <script src="js/data/phenomena-config.js?v=1.75.116"></script>
-  <script src="js/data/constellation-illustrations-config.js?v=1.75.116"></script>
-  <script src="js/data/constellation-illustrations-config.js?v=1.75.116"></script>
-  <script src="js/data/constellation-descriptions.js?v=1.75.116"></script>
-  <script src="js/data/constellation-visibility-config.js?v=1.75.116"></script>
-  <script src="js/data/bsky-feed-config.js?v=1.75.116"></script>
-  <script src="js/data/external-content-config.js?v=1.75.116"></script>
-  <script src="js/data/extended-calendar-config.js?v=1.75.116"></script>
-  <script src="js/data/locations-config.js?v=1.75.116"></script>
-  <script src="js/data/eclipse-visibility-config.js?v=1.75.116"></script>
-  <script src="js/data/eclipse-phase-config.js?v=1.75.116"></script>
-  <script src="js/data/astronomy-explorer-config.js?v=1.75.116"></script>
-  <script src="js/data/voyager-data.js?v=1.75.116"></script>
-  <script src="js/models/conjunction-model.js?v=1.75.116"></script>
-  <script src="js/models/astronomy-explorer-model.js?v=1.75.116"></script>
-  <script src="js/cards/astronomy-explorer.js?v=1.75.116"></script>
-  <script src="js/data/daily-highlights-config.js?v=1.75.116"></script>
-  <script src="js/models/daily-highlights-model.js?v=1.75.116"></script>
-  <script src="js/shared/direction-compass.js?v=1.75.116"></script>
-  <script src="js/data/celestial-bodies-config.js?v=1.75.116"></script>
-  <script src="js/shared/celestial-bodies.js?v=1.75.116"></script>
-  <script src="js/shared/spacecraft-visuals.js?v=1.75.116"></script>
-  <script src="js/shared/solar-system-labels.js?v=1.75.116"></script>
-  <script src="js/data/solar-system-config.js?v=1.75.116"></script>
-  <script src="js/shared/daily-highlight-graphics.js?v=1.75.116"></script>
-  <script src="js/cards/daily-highlights.js?v=1.75.116"></script>
-  <script src="js/models/milky-way-sky-model.js?v=1.75.116"></script>
-  <script src="js/cards/milky-way.js?v=1.75.116"></script>
-  <script src="js/data/mnemonics-config.js?v=1.75.116"></script>
-  <script src="js/data/sky-knowledge-graphics-config.js?v=1.75.116"></script>
-  <script src="js/shared/sky-knowledge-graphics.js?v=1.75.116"></script>
-  <script src="js/cards/sky-knowledge.js?v=1.75.116"></script>
-  <script src="js/shared/diagram-details.js?v=1.75.116"></script>
-  <script src="js/shared/constellation-details.js?v=1.75.116"></script>
-  <script src="js/shared/constellation-illustrations.js?v=1.75.116"></script>
-  <script src="js/shared/constellation-illustrations.js?v=1.75.116"></script>
-  <script src="js/shared/earth-moon-visuals.js?v=1.75.116"></script>
-  <script src="js/shared/meteor-labels.js?v=1.75.116"></script>
-  <script src="js/data/idefix-config.js?v=1.75.116"></script>
-  <script src="js/data/idefix-ephemeris.js?v=1.75.116"></script>
-  <script src="js/models/idefix-model.js?v=1.75.116"></script>
-  <script src="js/cards/idefix.js?v=1.75.116"></script>
-  <script src="js/data/space-missions.js?v=1.75.116"></script>
-  <script src="js/data/space-mission-trajectories.js?v=1.75.116"></script>
-  <script src="js/data/voyager-trajectories.js?v=1.75.116"></script>
-  <script src="js/data/pioneer-trajectories.js?v=1.75.116"></script>
-  <script src="js/data/new-horizons-trajectories.js?v=1.75.116"></script>
-  <script src="js/data/escapade-trajectories.js?v=1.75.116"></script>
-  <script src="js/cards/space-mission-flybys.js?v=1.75.116"></script>
-  <script src="js/cards/space-mission-camera.js?v=1.75.116"></script>
-  <script src="js/cards/space-mission-3d.js?v=1.75.116"></script>
-  <script src="js/cards/space-mission-animation.js?v=1.75.116"></script>
-  <script src="js/cards/space-missions.js?v=1.75.116"></script>
-  <script src="js/data/fictional-missions.js?v=1.75.116"></script>
-  <script src="js/data/fictional-mission-copy.js?v=1.75.116"></script>
-  <script src="js/models/fictional-missions-model.js?v=1.75.116"></script>
-  <script src="js/cards/fictional-mission-graphics.js?v=1.75.116"></script>
-  <script src="js/cards/fictional-missions.js?v=1.75.116"></script>
-  <script src="js/data/rocket-launches-copy.js?v=1.75.116"></script>
-  <script src="js/services/rocket-launch-feed.js?v=1.75.116"></script>
-  <script src="js/cards/rocket-launches.js?v=1.75.116"></script>
-  <script src="js/core/date-time.js?v=1.75.116"></script>
-  <script src="js/core/observation-format.js?v=1.75.116"></script>
-  <script src="js/models/astronomy-coordinates.js?v=1.75.116"></script>
-  <script src="js/models/constellation-visibility-model.js?v=1.75.116"></script>
-  <script src="js/data/planet-elements-config.js?v=1.75.116"></script>
-  <script src="js/models/planet-model.js?v=1.75.116"></script>
-  <script src="js/data/planetary-dances-config.js?v=1.75.116"></script>
-  <script src="js/models/planetary-dance-model.js?v=1.75.116"></script>
-  <script src="js/models/moon-model.js?v=1.75.116"></script>
-  <script src="js/models/solar-visibility-model.js?v=1.75.116"></script>
-  <script src="js/models/eclipse-model.js?v=1.75.116"></script>
-  <script src="js/models/eclipse-location-model.js?v=1.75.116"></script>
-  <script src="js/core/dashboard-context.js?v=1.75.116"></script>
-  <script src="js/core/dashboard-errors.js?v=1.75.116"></script>
-  <script src="js/core/dashboard-refresh.js?v=1.75.116"></script>
-  <script src="js/core/date-location-controls.js?v=1.75.116"></script>
-  <script src="js/cards/solar-system.js?v=1.75.116"></script>
-  <script src="js/cards/planetary-dances.js?v=1.75.116"></script>
-  <script src="js/cards/earth-moon.js?v=1.75.116"></script>
-  <script src="js/core/dashboard-layout.js?v=1.75.116"></script>
-  <script src="js/data/card-sizes-config.js?v=1.75.116"></script>
-  <script src="js/core/card-sizes.js?v=1.75.116"></script>
-  <script src="js/core/card-help.js?v=1.75.116"></script>
-  <script src="js/core/card-navigation.js?v=1.75.116"></script>
-  <script src="js/data/dashboard-topics-config.js?v=1.75.116"></script>
-  <script src="js/core/dashboard-topics.js?v=1.75.116"></script>
-  <script src="js/cards/conjunctions.js?v=1.75.116"></script>
-  <script src="js/cards/meteor-streams.js?v=1.75.116"></script>
-  <script src="js/cards/constellation-month.js?v=1.75.116"></script>
-  <script src="js/cards/constellation-year.js?v=1.75.116"></script>
-  <script src="js/cards/constellation-visibility.js?v=1.75.116"></script>
-  <script src="js/cards/seasons.js?v=1.75.116"></script>
-  <script src="js/models/retrograde-model.js?v=1.75.116"></script>
-  <script src="js/cards/retrograde.js?v=1.75.116"></script>
-  <script src="js/models/inner-planets-model.js?v=1.75.116"></script>
-  <script src="js/cards/inner-planets.js?v=1.75.116"></script>
-  <script src="js/data/barycenter-config.js?v=1.75.116"></script>
-  <script src="js/models/barycenter-model.js?v=1.75.116"></script>
-  <script src="js/cards/barycenter.js?v=1.75.116"></script>
-  <script src="js/models/lagrange-model.js?v=1.75.116"></script>
-  <script src="js/cards/lagrange.js?v=1.75.116"></script>
-  <script src="js/models/analemma-model.js?v=1.75.116"></script>
-  <script src="js/cards/analemma.js?v=1.75.116"></script>
-  <script src="js/models/exoplanets-model.js?v=1.75.116"></script>
-  <script src="js/cards/exoplanets.js?v=1.75.116"></script>
-  <script src="js/models/satellites-model.js?v=1.75.116"></script>
-  <script src="js/cards/satellites.js?v=1.75.116"></script>
-  <script src="js/models/small-bodies-model.js?v=1.75.116"></script>
-  <script src="js/cards/small-bodies.js?v=1.75.116"></script>
-  <script src="js/models/spacecraft-model.js?v=1.75.116"></script>
-  <script src="js/cards/spacecraft.js?v=1.75.116"></script>
-  <script src="js/data/aurora-data-config.js?v=1.75.116"></script>
-  <script src="js/services/aurora-data.js?v=1.75.116"></script>
-  <script src="js/cards/aurora-card.js?v=1.75.116"></script>
-  <script src="js/services/bsky-feed-data.js?v=1.75.116"></script>
-  <script src="js/cards/bsky-feed-card.js?v=1.75.116"></script>
-  <script src="js/services/external-content-preferences.js?v=1.75.116"></script>
-  <script src="js/cards/external-content-consent.js?v=1.75.116"></script>
-  <script src="js/models/calendar-model.js?v=1.75.116"></script>
-  <script src="js/cards/calendar.js?v=1.75.116"></script>
-  <script src="js/cards/sunlight-card.js?v=1.75.116"></script>
-  <script src="js/cards/planet-visibility.js?v=1.75.116"></script>
-  <script src="js/cards/polaris-card.js?v=1.75.116"></script>
-  <script src="js/cards/eclipse-geometry.js?v=1.75.116"></script>
-  <script src="js/cards/moon-nodes-card.js?v=1.75.116"></script>
-  <script src="js/data/jupiter-moons-config.js?v=1.75.116"></script>
-  <script src="js/cards/jupiter-card.js?v=1.75.116"></script>
-  <script src="js/data/planetary-systems-config.js?v=1.75.116"></script>
-  <script src="js/cards/planetary-systems-card.js?v=1.75.116"></script>
-  <script src="js/core/dashboard-i18n.js?v=1.75.116"></script>
-  <template id="celestialBodyTemplates" data-template-url="templates/celestial-bodies.html?v=1.75.116"></template>
-  <script src="js/core/app.js?v=1.75.116"></script>
+  <script src="js/data/translations.js?v=1.75.148"></script>
+  <script src="js/data/milky-way-config.js?v=1.75.148"></script>
+  <script src="js/core/app-updates.js?v=1.75.148"></script>
+  <script src="js/data/card-help-config.js?v=1.75.148"></script>
+  <script src="js/data/calendar-events.js?v=1.75.148"></script>
+  <script src="js/data/eclipse-calendar-config.js?v=1.75.148"></script>
+  <script src="js/data/small-bodies-config.js?v=1.75.148"></script>
+  <script src="js/data/phenomena-config.js?v=1.75.148"></script>
+  <script src="js/data/constellation-illustrations-config.js?v=1.75.148"></script>
+  <script src="js/data/constellation-illustrations-config.js?v=1.75.148"></script>
+  <script src="js/data/constellation-descriptions.js?v=1.75.148"></script>
+  <script src="js/data/constellation-visibility-config.js?v=1.75.148"></script>
+  <script src="js/data/bsky-feed-config.js?v=1.75.148"></script>
+  <script src="js/data/external-content-config.js?v=1.75.148"></script>
+  <script src="js/data/extended-calendar-config.js?v=1.75.148"></script>
+  <script src="js/data/locations-config.js?v=1.75.148"></script>
+  <script src="js/data/eclipse-visibility-config.js?v=1.75.148"></script>
+  <script src="js/data/eclipse-phase-config.js?v=1.75.148"></script>
+  <script src="js/data/astronomy-explorer-config.js?v=1.75.148"></script>
+  <script src="js/data/voyager-data.js?v=1.75.148"></script>
+  <script src="js/models/conjunction-model.js?v=1.75.148"></script>
+  <script src="js/models/astronomy-explorer-model.js?v=1.75.148"></script>
+  <script src="js/cards/astronomy-explorer.js?v=1.75.148"></script>
+  <script src="js/data/daily-highlights-config.js?v=1.75.148"></script>
+  <script src="js/models/daily-highlights-model.js?v=1.75.148"></script>
+  <script src="js/shared/direction-compass.js?v=1.75.148"></script>
+  <script src="js/data/celestial-bodies-config.js?v=1.75.148"></script>
+  <script src="js/shared/celestial-bodies.js?v=1.75.148"></script>
+  <script src="js/shared/spacecraft-visuals.js?v=1.75.148"></script>
+  <script src="js/shared/solar-system-labels.js?v=1.75.148"></script>
+  <script src="js/data/solar-system-config.js?v=1.75.148"></script>
+  <script src="js/shared/daily-highlight-graphics.js?v=1.75.148"></script>
+  <script src="js/cards/daily-highlights.js?v=1.75.148"></script>
+  <script src="js/models/milky-way-sky-model.js?v=1.75.148"></script>
+  <script src="js/cards/milky-way.js?v=1.75.148"></script>
+  <script src="js/data/mnemonics-config.js?v=1.75.148"></script>
+  <script src="js/data/sky-knowledge-graphics-config.js?v=1.75.148"></script>
+  <script src="js/shared/sky-knowledge-graphics.js?v=1.75.148"></script>
+  <script src="js/cards/sky-knowledge.js?v=1.75.148"></script>
+  <script src="js/shared/diagram-details.js?v=1.75.148"></script>
+  <script src="js/shared/constellation-details.js?v=1.75.148"></script>
+  <script src="js/shared/constellation-illustrations.js?v=1.75.148"></script>
+  <script src="js/shared/constellation-illustrations.js?v=1.75.148"></script>
+  <script src="js/shared/earth-moon-visuals.js?v=1.75.148"></script>
+  <script src="js/shared/meteor-labels.js?v=1.75.148"></script>
+  <script src="js/data/idefix-config.js?v=1.75.148"></script>
+  <script src="js/data/idefix-ephemeris.js?v=1.75.148"></script>
+  <script src="js/models/idefix-model.js?v=1.75.148"></script>
+  <script src="js/cards/idefix.js?v=1.75.148"></script>
+  <script src="js/data/space-missions.js?v=1.75.148"></script>
+  <script src="js/data/space-mission-trajectories.js?v=1.75.148"></script>
+  <script src="js/data/voyager-trajectories.js?v=1.75.148"></script>
+  <script src="js/data/pioneer-trajectories.js?v=1.75.148"></script>
+  <script src="js/data/new-horizons-trajectories.js?v=1.75.148"></script>
+  <script src="js/data/escapade-trajectories.js?v=1.75.148"></script>
+  <script src="js/cards/space-mission-flybys.js?v=1.75.148"></script>
+  <script src="js/cards/space-mission-camera.js?v=1.75.148"></script>
+  <script src="js/cards/space-mission-3d.js?v=1.75.148"></script>
+  <script src="js/cards/space-mission-animation.js?v=1.75.148"></script>
+  <script src="js/cards/space-missions.js?v=1.75.148"></script>
+  <script src="js/data/fictional-missions.js?v=1.75.148"></script>
+  <script src="js/data/fictional-mission-copy.js?v=1.75.148"></script>
+  <script src="js/models/fictional-missions-model.js?v=1.75.148"></script>
+  <script src="js/cards/fictional-mission-graphics.js?v=1.75.148"></script>
+  <script src="js/cards/fictional-missions.js?v=1.75.148"></script>
+  <script src="js/data/rocket-launches-copy.js?v=1.75.148"></script>
+  <script src="js/services/rocket-launch-feed.js?v=1.75.148"></script>
+  <script src="js/cards/rocket-launches.js?v=1.75.148"></script>
+  <script src="js/core/date-time.js?v=1.75.148"></script>
+  <script src="js/core/observation-format.js?v=1.75.148"></script>
+  <script src="js/models/astronomy-coordinates.js?v=1.75.148"></script>
+  <script src="js/models/constellation-visibility-model.js?v=1.75.148"></script>
+  <script src="js/data/planet-elements-config.js?v=1.75.148"></script>
+  <script src="js/models/planet-model.js?v=1.75.148"></script>
+  <script src="js/data/planetary-dances-config.js?v=1.75.148"></script>
+  <script src="js/models/planetary-dance-model.js?v=1.75.148"></script>
+  <script src="js/data/three-body-config.js?v=1.75.148"></script>
+  <script src="js/models/three-body-model.js?v=1.75.148"></script>
+  <script src="js/cards/three-body-card.js?v=1.75.148"></script>
+  <script src="js/models/moon-model.js?v=1.75.148"></script>
+  <script src="js/models/solar-visibility-model.js?v=1.75.148"></script>
+  <script src="js/models/eclipse-model.js?v=1.75.148"></script>
+  <script src="js/models/eclipse-location-model.js?v=1.75.148"></script>
+  <script src="js/core/dashboard-context.js?v=1.75.148"></script>
+  <script src="js/core/dashboard-errors.js?v=1.75.148"></script>
+  <script src="js/core/dashboard-refresh.js?v=1.75.148"></script>
+  <script src="js/core/date-location-controls.js?v=1.75.148"></script>
+  <script src="js/cards/solar-system.js?v=1.75.148"></script>
+  <script src="js/cards/planetary-dances.js?v=1.75.148"></script>
+  <script src="js/cards/earth-moon.js?v=1.75.148"></script>
+  <script src="js/core/dashboard-layout.js?v=1.75.148"></script>
+  <script src="js/data/card-sizes-config.js?v=1.75.148"></script>
+  <script src="js/core/card-sizes.js?v=1.75.148"></script>
+  <script src="js/core/card-help.js?v=1.75.148"></script>
+  <script src="js/core/card-navigation.js?v=1.75.148"></script>
+  <script src="js/data/dashboard-topics-config.js?v=1.75.148"></script>
+  <script src="js/core/dashboard-topics.js?v=1.75.148"></script>
+  <script src="js/cards/conjunctions.js?v=1.75.148"></script>
+  <script src="js/cards/meteor-streams.js?v=1.75.148"></script>
+  <script src="js/cards/constellation-month.js?v=1.75.148"></script>
+  <script src="js/cards/constellation-year.js?v=1.75.148"></script>
+  <script src="js/cards/constellation-visibility.js?v=1.75.148"></script>
+  <script src="js/cards/seasons.js?v=1.75.148"></script>
+  <script src="js/models/retrograde-model.js?v=1.75.148"></script>
+  <script src="js/cards/retrograde.js?v=1.75.148"></script>
+  <script src="js/models/inner-planets-model.js?v=1.75.148"></script>
+  <script src="js/cards/inner-planets.js?v=1.75.148"></script>
+  <script src="js/data/barycenter-config.js?v=1.75.148"></script>
+  <script src="js/models/barycenter-model.js?v=1.75.148"></script>
+  <script src="js/cards/barycenter.js?v=1.75.148"></script>
+  <script src="js/models/lagrange-model.js?v=1.75.148"></script>
+  <script src="js/cards/lagrange.js?v=1.75.148"></script>
+  <script src="js/models/analemma-model.js?v=1.75.148"></script>
+  <script src="js/cards/analemma.js?v=1.75.148"></script>
+  <script src="js/models/exoplanets-model.js?v=1.75.148"></script>
+  <script src="js/cards/exoplanets.js?v=1.75.148"></script>
+  <script src="js/models/satellites-model.js?v=1.75.148"></script>
+  <script src="js/cards/satellites.js?v=1.75.148"></script>
+  <script src="js/models/small-bodies-model.js?v=1.75.148"></script>
+  <script src="js/cards/small-bodies.js?v=1.75.148"></script>
+  <script src="js/models/spacecraft-model.js?v=1.75.148"></script>
+  <script src="js/cards/spacecraft.js?v=1.75.148"></script>
+  <script src="js/data/aurora-data-config.js?v=1.75.148"></script>
+  <script src="js/services/aurora-data.js?v=1.75.148"></script>
+  <script src="js/cards/aurora-card.js?v=1.75.148"></script>
+  <script src="js/services/bsky-feed-data.js?v=1.75.148"></script>
+  <script src="js/cards/bsky-feed-card.js?v=1.75.148"></script>
+  <script src="js/services/external-content-preferences.js?v=1.75.148"></script>
+  <script src="js/cards/external-content-consent.js?v=1.75.148"></script>
+  <script src="js/models/calendar-model.js?v=1.75.148"></script>
+  <script src="js/cards/calendar.js?v=1.75.148"></script>
+  <script src="js/cards/sunlight-card.js?v=1.75.148"></script>
+  <script src="js/cards/planet-visibility.js?v=1.75.148"></script>
+  <script src="js/cards/polaris-card.js?v=1.75.148"></script>
+  <script src="js/cards/eclipse-geometry.js?v=1.75.148"></script>
+  <script src="js/cards/moon-nodes-card.js?v=1.75.148"></script>
+  <script src="js/data/jupiter-moons-config.js?v=1.75.148"></script>
+  <script src="js/cards/jupiter-card.js?v=1.75.148"></script>
+  <script src="js/data/planetary-systems-config.js?v=1.75.148"></script>
+  <script src="js/cards/planetary-systems-card.js?v=1.75.148"></script>
+  <script src="js/core/dashboard-i18n.js?v=1.75.148"></script>
+  <template id="celestialBodyTemplates" data-template-url="templates/celestial-bodies.html?v=1.75.148"></template>
+  <script src="js/core/app.js?v=1.75.148"></script>
 </body>
 </html>

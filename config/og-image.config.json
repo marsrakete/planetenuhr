@@ -1,0 +1,16 @@
+{
+  "source": "assets/images/planetenuhr-og.svg",
+  "render": {
+    "width": 1200,
+    "height": 630,
+    "loadSystemFonts": false,
+    "fontFiles": [
+      "assets/vendor/katex-0.18.0/fonts/KaTeX_SansSerif-Regular.ttf",
+      "assets/vendor/katex-0.18.0/fonts/KaTeX_SansSerif-Bold.ttf"
+    ],
+    "background": "#071222"
+  },
+  "outputs": [
+    { "format": "jpeg", "path": "image_og.jpg", "quality": 92 }
+  ]
+}

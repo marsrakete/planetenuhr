@@ -46,6 +46,15 @@
 .diagram-detail-figure { width:max-content; min-width:100%; margin:0; padding:16px; }
 .diagram-detail-figure + .diagram-detail-figure { border-top:1px solid var(--border); }
 .diagram-detail-figure svg { display:block; max-width:none; max-height:none; }
+.diagram-live-view { width:100%; padding:4px; box-sizing:border-box; }
+.diagram-live-graphics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.diagram-live-graphics figure { min-width:0; margin:0; padding:6px; border:1px solid var(--border); border-radius:8px; background:var(--card); }
+.diagram-live-graphics figure:only-child { grid-column:1 / -1; }
+.diagram-live-graphics figcaption { min-height:2.5em; margin:0 0 6px; text-align:center; font-size:var(--font-note); }
+.diagram-live-svg { display:block; width:100%; height:auto; max-width:100%; max-height:44dvh; }
+.diagram-live-controls { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:12px; margin-top:8px; }
+.diagram-live-controls button { min-height:38px; padding:6px 12px; background:var(--card); color:var(--accent); border:1px solid var(--border); }
+.diagram-live-controls input { width:100%; }
 .diagram-solar-stage { position:relative; }
 .diagram-constellation-content {
   display:grid;
@@ -81,6 +90,9 @@
   text-align:left;
 }
 @media (max-width:700px) {
+  .diagram-live-graphics { grid-template-columns:minmax(0,1fr); }
+  .diagram-live-graphics figcaption { min-height:0; }
+  .diagram-live-svg { max-height:34dvh; }
   .diagram-constellation-content {
     grid-template-columns:460px;
   }

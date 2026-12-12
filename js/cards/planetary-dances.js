@@ -184,7 +184,6 @@ window.PLANETENUHR_PLANETARY_DANCES_CARD = (() => {
       const dateOutput = document.querySelector('[data-dance-date]');
       const formatter = new Intl.DateTimeFormat(getLanguage(),{year:'numeric',month:'short',day:'numeric'});
       dateOutput.value = formatter.format(sample.date) + ' · +' + Math.round(sample.elapsedDays) + ' ' + getTranslations().dance_days;
-      dateOutput.textContent = dateOutput.value;
       range.value = String(Math.round(sample.elapsedDays));
     }
 

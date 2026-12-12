@@ -1,0 +1,115 @@
+<template id="threeBodyCardTemplate">
+  <section class="display-container three-body-card wide-card" data-help-key="three_body" aria-labelledby="titleThreeBody">
+    <h2 class="group-title" id="titleThreeBody" data-three-body-title></h2>
+    <div class="three-body-scenarios" data-three-body-scenarios role="group" aria-label="Choose a simulation">
+      <button type="button" class="three-body-scenario" data-scenario="figure-eight" aria-pressed="false">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><path d="M5 18 C7 3 22 3 26 18 C30 33 45 33 47 18 C45 3 30 3 26 18 C22 33 7 33 5 18Z" /></svg>
+        <span data-copy-key="three_body_scenario_figure_eight"></span>
+      </button>
+      <button type="button" class="three-body-scenario" data-scenario="pythagorean" aria-pressed="false">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><path d="M10 6 L10 29 L39 29 Z" /><circle cx="10" cy="6" r="3" /><circle cx="10" cy="29" r="3.5" /><circle cx="39" cy="29" r="4" /></svg>
+        <span data-copy-key="three_body_scenario_pythagorean"></span>
+      </button>
+      <button type="button" class="three-body-scenario" data-scenario="solar-system" aria-pressed="false">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><ellipse cx="26" cy="18" rx="20" ry="13" /><ellipse cx="26" cy="18" rx="12" ry="8" /><circle cx="26" cy="18" r="3" /><circle cx="45" cy="18" r="2" /><circle cx="36" cy="11" r="1.5" /></svg>
+        <span data-copy-key="three_body_scenario_solar"></span>
+      </button>
+      <button type="button" class="three-body-scenario" data-scenario="near-collision" aria-pressed="false">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><path d="M5 8 C18 10 18 26 30 25 S41 14 47 8 M5 28 C18 26 19 11 30 12 S41 22 47 28" /><circle cx="30" cy="18" r="2.5" /></svg>
+        <span data-copy-key="three_body_scenario_encounter"></span>
+      </button>
+      <button type="button" class="three-body-scenario" data-scenario="sensitive-start" aria-pressed="false">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><path d="M4 20 C13 6 22 10 29 18 S40 29 48 9 M4 20 C13 6 22 10 29 18 S40 22 48 28" /><circle cx="4" cy="20" r="2" /><circle cx="48" cy="9" r="2" /><circle cx="48" cy="28" r="2" /></svg>
+        <span data-copy-key="three_body_scenario_sensitive"></span>
+      </button>
+      <button type="button" class="three-body-scenario" data-scenario="trisolaris" aria-pressed="false">
+        <svg viewBox="0 0 52 36" aria-hidden="true"><path d="M8 7 L43 8 L25 29 Z M25 29 C36 20 41 18 47 18" /><circle cx="8" cy="7" r="3" /><circle cx="43" cy="8" r="3" /><circle cx="25" cy="29" r="3" /><circle cx="47" cy="18" r="1.8" /></svg>
+        <span data-copy-key="three_body_scenario_trisolaris"></span>
+      </button>
+    </div>
+    <p class="three-body-description" data-three-body-description></p>
+    <div class="three-body-editor">
+      <label for="threeBodyDisturberType" data-three-body-disturber-label></label>
+      <select id="threeBodyDisturberType" data-three-body-disturber-type>
+        <option value="moon" data-disturber-copy="three_body_disturber_moon"></option>
+        <option value="earth" data-disturber-copy="three_body_disturber_earth"></option>
+        <option value="jupiter" data-disturber-copy="three_body_disturber_jupiter"></option>
+      </select>
+      <button type="button" data-three-body-disturber-add></button>
+      <button type="button" data-three-body-disturber-reset></button>
+      <button type="button" data-three-body-zero-momentum></button>
+      <p data-three-body-disturber-note></p>
+      <ul data-three-body-disturber-list aria-live="polite"></ul>
+    </div>
+    <div class="three-body-readout" data-three-body-readout></div>
+    <p class="three-body-velocity-note" data-three-body-velocity-note></p>
+    <p class="three-body-focus-note" data-three-body-focus-note hidden aria-live="polite"></p>
+    <figure class="three-body-figure" data-three-body-main-figure>
+      <figcaption data-three-body-main-caption></figcaption>
+      <div class="three-body-scene" data-three-body-main-scene></div>
+    </figure>
+    <div class="three-body-comparison" data-three-body-comparison hidden>
+      <figure class="three-body-figure">
+        <figcaption data-three-body-original-caption></figcaption>
+        <div class="three-body-scene" data-three-body-original-scene></div>
+      </figure>
+      <figure class="three-body-figure">
+        <figcaption data-three-body-perturbed-caption></figcaption>
+        <div class="three-body-scene" data-three-body-perturbed-scene></div>
+      </figure>
+    </div>
+    <p class="three-body-view-note" data-three-body-view-note></p>
+    <div class="three-body-controls">
+      <button type="button" class="three-body-control-button" data-three-body-step-back></button>
+      <button type="button" class="three-body-play" data-three-body-play aria-pressed="false"></button>
+      <button type="button" class="three-body-control-button" data-three-body-step-forward></button>
+      <button type="button" class="three-body-control-button" data-three-body-reset></button>
+    </div>
+    <div class="three-body-timeline">
+      <div class="three-body-timeline-meta">
+        <label for="threeBodyRange" data-three-body-timeline-label></label>
+        <output for="threeBodyRange" data-three-body-time></output>
+      </div>
+      <input id="threeBodyRange" class="card-range-slider" type="range" min="0" max="100" step="1" value="0" data-three-body-range />
+    </div>
+  </section>
+</template>
+
+<template id="threeBodyAddedBodyTemplate">
+  <li class="three-body-added-body">
+    <span data-added-body-name></span>
+    <button type="button" data-added-body-remove></button>
+  </li>
+</template>
+
+<template id="threeBodySceneTemplate">
+  <svg viewBox="0 0 420 310" role="img" focusable="false">
+    <line class="three-body-axis" data-three-body-horizontal-axis x1="24" y1="155" x2="396" y2="155"></line>
+    <line class="three-body-axis" data-three-body-vertical-axis x1="210" y1="22" x2="210" y2="288"></line>
+    <circle class="three-body-origin" data-three-body-origin cx="210" cy="155" r="2"></circle>
+    <g data-three-body-trails></g>
+    <g data-three-body-particles></g>
+    <g data-three-body-velocities></g>
+  </svg>
+</template>
+
+<template id="threeBodyVelocityTemplate">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <g class="three-body-velocity" data-velocity-arrow>
+      <path class="three-body-velocity-shaft" data-velocity-shaft></path>
+      <path class="three-body-velocity-handle" data-velocity-handle tabindex="0" role="button" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"></path>
+      <path class="three-body-velocity-head" data-velocity-head aria-hidden="true"></path>
+    </g>
+  </svg>
+</template>
+
+<template id="threeBodyParticleTemplate">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <g class="three-body-particle">
+      <path class="three-body-path" data-particle-path></path>
+      <circle class="three-body-disc" data-particle-disc></circle>
+      <circle class="three-body-highlight" data-particle-highlight></circle>
+      <text class="three-body-letter" data-particle-letter text-anchor="middle" dominant-baseline="central"></text>
+    </g>
+  </svg>
+</template>

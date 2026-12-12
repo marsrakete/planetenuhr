@@ -32,7 +32,9 @@ jobs:
       - name: Set up Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Validate the static site
+      - name: Install build dependencies
+        run: npm ci
+      - name: Build and validate the static site
         run: npm run build
         env:
           TZ: Europe/Berlin
@@ -40,6 +42,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+          cp image_og.jpg "$RUNNER_TEMP/site/image_og.jpg"
       - name: Fetch the next seven days
         if: github.event_name != 'push'
         run: node scripts/update-rocket-launches.js "$RUNNER_TEMP/site/assets/rocket-launches/week.json"

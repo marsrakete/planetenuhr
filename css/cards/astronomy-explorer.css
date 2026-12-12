@@ -106,11 +106,6 @@
 .horizon-marker.is-below circle { fill:var(--muted); }
 .explorer-slider-heading { width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 12px; font-size:var(--font-note); line-height:var(--line-note); }
 .explorer-slider-heading output { font-variant-numeric:tabular-nums; }
-input.explorer-slider { width:100%; min-height:32px; margin:0; padding:0; border:0; background:transparent; accent-color:var(--accent); }
-input.explorer-slider::-webkit-slider-runnable-track { height:6px; background:var(--border); border-radius:3px; }
-input.explorer-slider::-webkit-slider-thumb { margin-top:-9px; }
-input.explorer-slider::-moz-range-track { height:6px; background:var(--border); border-radius:3px; }
-input.explorer-slider:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .explorer-range-ends { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:var(--font-note); color:var(--muted); line-height:var(--line-note); }
 .explorer-reset { background:transparent; color:var(--accent); border:1px solid var(--border); padding:7px 10px; margin:0; font-size:var(--font-control); border-radius:8px; line-height:var(--line-control); }
 .horizon-planet-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:6px; width:100%; }
@@ -147,9 +142,8 @@ input.explorer-slider:focus-visible { outline:2px solid var(--accent); outline-o
   .horizon-planet,
   .light-travel-target,
   .explorer-reset { min-height:44px; }
-  input.explorer-slider { min-height:44px; }
   .horizon-planet-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
 .light-travel-card button:disabled { opacity:.55; cursor:default; }
-.light-travel-card input.explorer-slider:disabled { opacity:1; }
+.light-travel-card input.card-range-slider:disabled { opacity:1; }

@@ -1,6 +1,6 @@
 window.PLANETENUHR_PLANETARY_DANCES = {
   stepDays:2,
-  orbitTraceIntervalDays:30,
+  orbitTraceIntervalDays:15,
   recentOrbitTraceCount:200,
   maximumOrbitTraces:600,
   relativeTrailSynodicPeriods:16,

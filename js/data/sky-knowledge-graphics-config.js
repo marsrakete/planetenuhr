@@ -1,10 +1,26 @@
 /** Static teaching diagrams: localized copy and SVG geometry, independent of date and place.
- * Coordinates use a 360 × 158 viewBox, or 320 × 372 for portrait scenes.
+ * Coordinates use 360 × 158, 320 × 372 for portraits, or an explicit scene.viewBox for staged illustrations.
  * Captions explain the scientific meaning and scale limits.
  * Sources live with the matching entries in mnemonics-config.js. No live sky positions.
  */
 window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
   entries: {
+    "gravitational-constant":"gravitational-constant",
+    "weight-on-worlds":"weight-on-worlds",
+    "hubble-constant":"hubble-constant",
+    "hubble-tension":"hubble-tension",
+    "cosmological-redshift":"cosmological-redshift",
+    "universe-age":"universe-age",
+    "cosmic-history":"cosmic-history",
+    "dark-matter":"dark-matter",
+    "dark-energy":"dark-energy",
+    "gravitational-lensing":"gravitational-lensing",
+    "drake-equation": "drake-equation",
+    "fermi-paradox": "fermi-paradox",
+    "dark-forest": "dark-forest",
+    "seti-search": "seti-search",
+    "radio-reach": "radio-reach",
+    "wow-signal": "wow-signal",
     "planet-order-de": "planets",
     "compass": "compass",
     "moon-brackets": "moon",
@@ -60,6 +76,382 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "solstice-sunset": "solstice-sunset"
   },
   scenes: {
+    "gravitational-constant": {
+      caption:{"de":"Zwei Massen ziehen gleich stark aneinander: Die Pfeile zeigen die Kraftrichtungen. r ist der Abstand ihrer Mittelpunkte. Kugeln und Kraftpfeile sind schematisch; doppelter Abstand würde die Kraft auf ein Viertel verringern.","en":"Two masses pull equally strongly on each other; arrows show force directions. r is their centre-to-centre distance. Spheres and arrows are schematic; doubling distance would reduce the force to a quarter.","fr":"Deux masses s’attirent avec la même intensité ; les flèches indiquent les directions. r est la distance entre leurs centres. Sphères et flèches schématiques ; doubler la distance diviserait la force par quatre."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":26,"text-anchor":"middle","font-size":21},"text":"F = G × m₁ × m₂ / r²"},
+        {"tag":"circle","attrs":{"cx":75,"cy":72,"r":12,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":285,"cy":72,"r":12,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":75,"y":52,"text-anchor":"middle","font-size":18},"text":"m₁"},
+        {"tag":"text","attrs":{"x":285,"y":52,"text-anchor":"middle","font-size":18},"text":"m₂"},
+        {"tag":"path","attrs":{"d":"M 95 72 H 151 M 144 66 L 151 72 L 144 78 M 265 72 H 209 M 216 66 L 209 72 L 216 78","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"path","attrs":{"d":"M 75 119 H 285 M 75 114 V 124 M 285 114 V 124","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"text","attrs":{"x":180,"y":147,"text-anchor":"middle","font-size":20},"text":"r"}
+      ]
+    },
+    "weight-on-worlds": {
+      portrait:true,
+      caption:{"de":"Für 70 kg Masse: links die theoretische Waagenanzeige in kg, rechts die Gewichtskraft in Newton. *Die Vergleichswaage verwendet überall den Erd-Bezugswert 9,82 m/s². Anzeigen sind auf eine Dezimalstelle, Kräfte auf ganze Newton gerundet; keine Balken- oder Größenskala.","en":"For a mass of 70 kg: theoretical scale reading in kg on the left, weight force in newtons on the right. *The comparison scale always uses the Earth reference 9.82 m/s². Readings are rounded to one decimal place and forces to whole newtons; no bar or size scale.","fr":"Pour une masse de 70 kg : indication théorique en kg à gauche, poids en newtons à droite. *La balance utilise toujours la référence terrestre 9,82 m/s². Indications arrondies à une décimale, forces au newton ; aucune échelle de barres ou de tailles."},
+      shapes:[
+        {"tag":"text","attrs":{"x":160,"y":24,"text-anchor":"middle","font-size":20},"text":{"de":"Masse bleibt: 70 kg","en":"Mass stays: 70 kg","fr":"Masse inchangée : 70 kg"}},
+        {"tag":"text","attrs":{"x":60,"y":53,"font-size":17},"text":{"de":"Waage*","en":"Scale*","fr":"Balance*"}},
+        {"tag":"text","attrs":{"x":300,"y":53,"text-anchor":"end","font-size":17},"text":{"de":"Gewichtskraft","en":"Weight force","fr":"Poids"}},
+        {"tag":"g","attrs":{"transform":"translate(28 94)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":15},
+        {"tag":"text","attrs":{"x":60,"y":87,"font-size":18},"text":{"de":"Erde","en":"Earth","fr":"Terre"}},
+        {"tag":"text","attrs":{"x":60,"y":109,"font-size":20,"fill":"#7dc9ff"},"text":{"de":"70,0 kg","en":"70.0 kg","fr":"70,0 kg"}},
+        {"tag":"text","attrs":{"x":300,"y":109,"text-anchor":"end","font-size":17},"text":"687 N"},
+        {"tag":"g","attrs":{"transform":"translate(28 149)"},"body":"moon","radius":15},
+        {"tag":"text","attrs":{"x":60,"y":142,"font-size":18},"text":{"de":"Mond","en":"Moon","fr":"Lune"}},
+        {"tag":"text","attrs":{"x":60,"y":164,"font-size":20,"fill":"#7dc9ff"},"text":{"de":"11,5 kg","en":"11.5 kg","fr":"11,5 kg"}},
+        {"tag":"text","attrs":{"x":300,"y":164,"text-anchor":"end","font-size":17},"text":"113 N"},
+        {"tag":"g","attrs":{"transform":"translate(28 204)"},"body":"mars","radius":15},
+        {"tag":"text","attrs":{"x":60,"y":197,"font-size":18},"text":"Mars"},
+        {"tag":"text","attrs":{"x":60,"y":219,"font-size":20,"fill":"#7dc9ff"},"text":{"de":"26,6 kg","en":"26.6 kg","fr":"26,6 kg"}},
+        {"tag":"text","attrs":{"x":300,"y":219,"text-anchor":"end","font-size":17},"text":"261 N"},
+        {"tag":"g","attrs":{"transform":"translate(28 259)"},"body":"jupiter","radius":15},
+        {"tag":"text","attrs":{"x":60,"y":252,"font-size":18},"text":"Jupiter"},
+        {"tag":"text","attrs":{"x":60,"y":274,"font-size":20,"fill":"#7dc9ff"},"text":{"de":"184,8 kg","en":"184.8 kg","fr":"184,8 kg"}},
+        {"tag":"text","attrs":{"x":300,"y":274,"text-anchor":"end","font-size":17},"text":{"de":"1.814 N","en":"1,814 N","fr":"1 814 N"}},
+        {"tag":"circle","attrs":{"cx":28,"cy":314,"r":15,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":60,"y":307,"font-size":18},"text":{"de":"Sonne","en":"Sun","fr":"Soleil"}},
+        {"tag":"text","attrs":{"x":60,"y":329,"font-size":20,"fill":"#7dc9ff"},"text":{"de":"1.953,2 kg","en":"1,953.2 kg","fr":"1 953,2 kg"}},
+        {"tag":"text","attrs":{"x":300,"y":329,"text-anchor":"end","font-size":17},"text":{"de":"19.180 N","en":"19,180 N","fr":"19 180 N"}},
+        {"tag":"text","attrs":{"x":160,"y":360,"text-anchor":"middle","font-size":17},"text":{"de":"Andere Kraft, dieselbe Masse","en":"Different force, same mass","fr":"Autre poids, même masse"}}
+      ]
+    },
+    "hubble-constant": {
+      caption:{"de":"Ein gedehntes Band als Modell: Alle Abstände wachsen um denselben Anteil. Doppelte Entfernung bedeutet doppelte Abstandsänderung. Die markierte Position ist ein gewählter Bezugspunkt, kein Zentrum des Universums. Dehnung und Zeitabstand sind schematisch.","en":"A stretching-band model: all distances grow by the same fraction. Twice the distance means twice the change. The marked position is a chosen reference, not the universe’s centre. Stretch and elapsed time are schematic.","fr":"Modèle d’une bande étirée : les distances augmentent dans la même proportion. Une distance double change deux fois plus. Le repère choisi n’est pas le centre de l’Univers. Étirement et durée sont schématiques."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":22,"text-anchor":"middle","font-size":21},"text":"v = H₀ × d"},
+        {"tag":"line","attrs":{"x1":45,"y1":54,"x2":180,"y2":54,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":45,"y1":110,"x2":315,"y2":110,"stroke":"#7dc9ff"}},
+        {"tag":"path","attrs":{"d":"M 90 60 L 135 104 M 135 60 L 225 104 M 180 60 L 315 104","fill":"none","stroke":"#344764","stroke-dasharray":"3 4"}},
+        {"tag":"circle","attrs":{"cx":45,"cy":54,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":90,"cy":54,"r":4,"fill":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":135,"cy":54,"r":4,"fill":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":54,"r":4,"fill":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":45,"cy":110,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":135,"cy":110,"r":4,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":225,"cy":110,"r":4,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":315,"cy":110,"r":4,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":248,"y":60,"text-anchor":"middle","font-size":18},"text":{"de":"früher","en":"earlier","fr":"avant"}},
+        {"tag":"text","attrs":{"x":180,"y":150,"text-anchor":"middle","font-size":18},"text":{"de":"heute: größere Abstände","en":"today: larger distances","fr":"aujourd’hui : plus éloignés"}}
+      ]
+    },
+    "hubble-tension": {
+      caption:{"de":"Zwei Wege zum heutigen H₀: Hintergrundstrahlung plus Modell und die Entfernungsleiter. Gemeinsame Skala in km/s/Mpc mit gerundeten Beispielwerten. Unsicherheiten und Unterschiede einzelner Datensätze sind nicht dargestellt.","en":"Two routes to today’s H₀: background radiation plus a model, and the distance ladder. Shared km/s/Mpc scale with rounded example values. Uncertainties and differences among datasets are not shown.","fr":"Deux voies vers H₀ aujourd’hui : fond diffus avec modèle et échelle des distances. Échelle commune en km/s/Mpc, valeurs d’exemple arrondies. Incertitudes et différences entre jeux de données non représentées."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":22,"text-anchor":"middle","font-size":19},"text":{"de":"H₀ heute · km/s/Mpc","en":"H₀ today · km/s/Mpc","fr":"H₀ actuel · km/s/Mpc"}},
+        {"tag":"text","attrs":{"x":8,"y":66,"font-size":18},"text":{"de":"Hintergrund","en":"Background","fr":"Fond diffus"}},
+        {"tag":"text","attrs":{"x":8,"y":106,"font-size":18},"text":{"de":"Leiter","en":"Ladder","fr":"Échelle"}},
+        {"tag":"line","attrs":{"x1":180,"y1":62,"x2":330,"y2":62,"stroke":"#344764"}},
+        {"tag":"line","attrs":{"x1":180,"y1":102,"x2":330,"y2":102,"stroke":"#344764"}},
+        {"tag":"circle","attrs":{"cx":236.25,"cy":62,"r":5,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":277.5,"cy":102,"r":5,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":236.25,"y":47,"text-anchor":"middle","font-size":18},"text":"≈ 67–68"},
+        {"tag":"text","attrs":{"x":277.5,"y":87,"text-anchor":"middle","font-size":18},"text":"≈ 73"},
+        {"tag":"path","attrs":{"d":"M 180 126 H 330 M 180 122 V 130 M 255 122 V 130 M 330 122 V 130","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"text","attrs":{"x":180,"y":151,"text-anchor":"middle","font-size":18},"text":"60"},
+        {"tag":"text","attrs":{"x":255,"y":151,"text-anchor":"middle","font-size":18},"text":"70"},
+        {"tag":"text","attrs":{"x":330,"y":151,"text-anchor":"middle","font-size":18},"text":"80"}
+      ]
+    },
+    "cosmological-redshift": {
+      caption:{"de":"Gleicher gezeichneter Weg, doppelte Wellenlänge: unten passen halb so viele Schwingungen hinein. 400 → 800 nm ergibt z = 1. 800 nm liegt bereits im Infrarot; die Farben sind nur eine Darstellungshilfe. Weg und Amplitude sind schematisch.","en":"Same drawn span, twice the wavelength: half as many cycles fit below. 400 → 800 nm gives z = 1. 800 nm is already infrared; colours are illustrative. Path length and amplitude are schematic.","fr":"Même longueur dessinée, longueur d’onde double : deux fois moins d’oscillations en bas. 400 → 800 nm donne z = 1. 800 nm est déjà infrarouge ; couleurs illustratives. Trajet et amplitude schématiques."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":23,"text-anchor":"middle","font-size":20},"text":"z = 800 / 400 − 1 = 1"},
+        {"tag":"text","attrs":{"x":8,"y":68,"font-size":18},"text":"400 nm"},
+        {"tag":"text","attrs":{"x":8,"y":118,"font-size":18},"text":"800 nm"},
+        {"tag":"path","attrs":{"d":"M 100 62 Q 115 40 130 62 T 160 62 T 190 62 T 220 62 T 250 62 T 280 62 T 310 62 T 340 62","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"path","attrs":{"d":"M 100 112 Q 130 90 160 112 T 220 112 T 280 112 T 340 112","fill":"none","stroke":"#ffd36a","stroke-width":2}},
+        {"tag":"text","attrs":{"x":180,"y":151,"text-anchor":"middle","font-size":18},"text":{"de":"längere Wellenlänge →","en":"longer wavelength →","fr":"longueur d’onde accrue →"}}
+      ]
+    },
+    "universe-age": {
+      caption:{"de":"Das Weltalter folgt aus der gesamten Expansionsgeschichte im kosmologischen Modell. 1/H₀ ist dagegen eine heutige Zeitskala; hier mit dem Beispielwert H₀ = 70 km/s/Mpc. Die ähnlichen gerundeten Zahlen sind nicht dieselbe Rechnung.","en":"Cosmic age comes from the full modelled expansion history. In contrast, 1/H₀ is a present-day timescale, illustrated with H₀ = 70 km/s/Mpc. Similar rounded numbers do not mean the same calculation.","fr":"L’âge cosmique découle de toute l’histoire de l’expansion dans le modèle. 1/H₀ est une durée caractéristique actuelle, ici avec H₀ = 70 km/s/Mpc. Des chiffres arrondis proches ne sont pas le même calcul."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":30,"text-anchor":"middle","font-size":18},"text":{"de":"Modelliertes Weltalter","en":"Modelled cosmic age","fr":"Âge cosmique déduit"}},
+        {"tag":"text","attrs":{"x":180,"y":66,"text-anchor":"middle","font-size":26,"fill":"#7dc9ff"},"text":{"de":"≈ 13,8 Mrd. Jahre","en":"≈ 13.8 billion years","fr":"≈ 13,8 milliards d’années"}},
+        {"tag":"line","attrs":{"x1":35,"y1":83,"x2":325,"y2":83,"stroke":"#344764"}},
+        {"tag":"text","attrs":{"x":180,"y":112,"text-anchor":"middle","font-size":19},"text":{"de":"1/H₀ ≈ 14 Mrd. Jahre","en":"1/H₀ ≈ 14 billion years","fr":"1/H₀ ≈ 14 milliards d’années"}},
+        {"tag":"text","attrs":{"x":180,"y":146,"text-anchor":"middle","font-size":18},"text":{"de":"Zeitskala ≠ exaktes Weltalter","en":"Timescale ≠ exact age","fr":"Une durée, pas l’âge exact"}}
+      ]
+    },
+    "cosmic-history": {
+      "portrait": true,
+      "templateId": "knowledgeCosmicHistoryTemplate",
+      "viewBox": "0 0 360 1270",
+      "stageStep": 210,
+      "caption": {
+        "de": "Eine illustrierte Geschichte vom heißen frühen Universum bis heute. Farben, Größen und Abstände sind symbolisch; die Zeitabstände sind nicht maßstäblich. Erste Sterne und Galaxien entstehen zeitlich überlappend. Das anfängliche Glühen zeigt keinen Explosionsmittelpunkt in einem leeren Außenraum.",
+        "en": "An illustrated journey from the hot early universe to today. Colours, sizes and distances are symbolic; time intervals are not to scale. The formation of the first stars and galaxies overlaps. The initial glow does not depict an explosion centre in an empty outside space.",
+        "fr": "Une histoire illustrée de l’Univers chaud jusqu’à aujourd’hui. Couleurs, tailles et distances sont symboliques ; les intervalles ne sont pas à l’échelle. Premières étoiles et galaxies apparaissent à des périodes qui se chevauchent. La lueur initiale n’est pas une explosion centrale dans un vide extérieur."
+      },
+      "stages": [
+        {
+          "id": "hot",
+          "symbol": "history-hot",
+          "title": {
+            "de": "Heißer Anfang",
+            "en": "Hot early universe",
+            "fr": "Un début brûlant"
+          },
+          "time": {
+            "de": [
+              "vor rund 13,8 Mrd. Jahren",
+              "Atomkerne: nach wenigen Minuten"
+            ],
+            "en": [
+              "about 13.8 billion years ago",
+              "Nuclei: within a few minutes"
+            ],
+            "fr": [
+              "il y a environ 13,8 milliards d’ans",
+              "Noyaux : après quelques minutes"
+            ]
+          }
+        },
+        {
+          "id": "gas",
+          "symbol": "history-gas",
+          "title": {
+            "de": "Gas und freies Licht",
+            "en": "Gas and freely travelling light",
+            "fr": "Gaz et lumière libérée"
+          },
+          "time": {
+            "de": [
+              "nach rund 380.000 Jahren",
+              "Wasserstoff und Helium"
+            ],
+            "en": [
+              "after about 380,000 years",
+              "Hydrogen and helium"
+            ],
+            "fr": [
+              "après environ 380 000 ans",
+              "Hydrogène et hélium"
+            ]
+          }
+        },
+        {
+          "id": "stars",
+          "symbol": "history-first-stars",
+          "title": {
+            "de": "Erste Sterne leuchten",
+            "en": "The first stars light up",
+            "fr": "Les premières étoiles brillent"
+          },
+          "time": {
+            "de": [
+              "nach einigen hundert",
+              "Millionen Jahren"
+            ],
+            "en": [
+              "after a few hundred",
+              "million years"
+            ],
+            "fr": [
+              "après quelques centaines",
+              "de millions d’années"
+            ]
+          }
+        },
+        {
+          "id": "galaxies",
+          "symbol": "history-galaxies",
+          "title": {
+            "de": "Galaxien wachsen",
+            "en": "Galaxies grow",
+            "fr": "Les galaxies grandissent"
+          },
+          "time": {
+            "de": [
+              "im ersten Milliardenjahr",
+              "und in den folgenden Epochen"
+            ],
+            "en": [
+              "during the first billion years",
+              "and in the eras that follow"
+            ],
+            "fr": [
+              "durant le premier milliard d’ans",
+              "et les époques suivantes"
+            ]
+          }
+        },
+        {
+          "id": "solar-system",
+          "symbol": "history-solar-system",
+          "title": {
+            "de": "Unser Sonnensystem",
+            "en": "Our solar system",
+            "fr": "Notre Système solaire"
+          },
+          "time": {
+            "de": [
+              "entsteht vor rund 4,6 Mrd. Jahren",
+              ""
+            ],
+            "en": [
+              "forms about 4.6 billion years ago",
+              ""
+            ],
+            "fr": [
+              "se forme il y a 4,6 milliards d’ans",
+              ""
+            ]
+          }
+        },
+        {
+          "id": "today",
+          "symbol": "history-today",
+          "title": {
+            "de": "Das Universum heute",
+            "en": "The universe today",
+            "fr": "L’Univers aujourd’hui"
+          },
+          "time": {
+            "de": [
+              "13,8 Milliarden Jahre Entwicklung",
+              ""
+            ],
+            "en": [
+              "13.8 billion years of evolution",
+              ""
+            ],
+            "fr": [
+              "13,8 milliards d’années plus tard",
+              ""
+            ]
+          }
+        }
+      ],
+      "shapes": []
+    },
+    "dark-matter": {
+      caption:{"de":"Qualitative Rotationskurven: Außen bleiben die beobachteten Umlaufgeschwindigkeiten häufig höher als aus sichtbarer Masse allein erwartet. Radien und Geschwindigkeiten haben hier keine Messskala. Die Linien sind keine Daten einer bestimmten Galaxie.","en":"Qualitative rotation curves: outer orbital speeds often remain higher than expected from visible mass alone. Radii and speeds have no measurement scale here. Lines are not data from a particular galaxy.","fr":"Courbes de rotation qualitatives : aux bords, les vitesses restent souvent supérieures aux attentes fondées sur la seule masse visible. Rayons et vitesses sans échelle de mesure ; aucune galaxie particulière n’est représentée."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":22,"text-anchor":"middle","font-size":18},"text":{"de":"Umlaufgeschwindigkeit","en":"Orbital speed","fr":"Vitesse orbitale"}},
+        {"tag":"path","attrs":{"d":"M 30 35 V 126 H 335 M 329 121 L 335 126 L 329 131","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"path","attrs":{"d":"M 36 119 C 55 100 70 60 100 65 C 150 82 210 103 325 112","fill":"none","stroke":"#ffd36a","stroke-width":2}},
+        {"tag":"path","attrs":{"d":"M 36 119 C 55 100 70 60 100 65 C 165 68 245 68 325 68","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"text","attrs":{"x":243,"y":53,"text-anchor":"middle","font-size":18,"fill":"#7dc9ff"},"text":{"de":"beobachtet","en":"observed","fr":"observée"}},
+        {"tag":"text","attrs":{"x":223,"y":101,"text-anchor":"middle","font-size":18,"fill":"#ffd36a"},"text":{"de":"nur sichtbare Masse","en":"visible mass only","fr":"masse visible seule"}},
+        {"tag":"text","attrs":{"x":180,"y":153,"text-anchor":"middle","font-size":18},"text":{"de":"Abstand vom Zentrum →","en":"Distance from centre →","fr":"Distance au centre →"}}
+      ]
+    },
+    "dark-energy": {
+      caption:{"de":"Prinzip der späten Beschleunigung: Abstände mitbewegter, nicht gebundener Galaxien wachsen immer schneller. Die gestrichelte Gerade ist ein Vergleich mit gleichmäßiger Zunahme. Beide Linien sind schematisch und zeigen nicht die frühe, überwiegend gebremste Expansion.","en":"Late acceleration in principle: distances between unbound comoving galaxies grow faster and faster. The dashed straight line compares uniform growth. Both lines are schematic and do not show early expansion, which largely decelerated.","fr":"Principe de l’accélération tardive : les distances entre galaxies comobiles non liées croissent de plus en plus vite. La droite pointillée représente une croissance uniforme. Tracés schématiques, sans l’expansion initiale surtout décélérée."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":22,"text-anchor":"middle","font-size":18},"text":{"de":"Abstand mitbewegter Galaxien","en":"Distance of comoving galaxies","fr":"Distance des galaxies comobiles"}},
+        {"tag":"path","attrs":{"d":"M 32 35 V 126 H 335 M 329 121 L 335 126 L 329 131","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"path","attrs":{"d":"M 40 120 L 315 90","fill":"none","stroke":"#91a2c4","stroke-dasharray":"4 4"}},
+        {"tag":"path","attrs":{"d":"M 40 120 C 130 110 235 100 315 40","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"text","attrs":{"x":228,"y":57,"text-anchor":"middle","font-size":18,"fill":"#7dc9ff"},"text":{"de":"beschleunigt","en":"accelerating","fr":"accélérée"}},
+        {"tag":"text","attrs":{"x":180,"y":153,"text-anchor":"middle","font-size":18},"text":{"de":"kosmische Zeit →","en":"cosmic time →","fr":"temps cosmique →"}}
+      ]
+    },
+    "gravitational-lensing": {
+      caption:{"de":"Quelle links, Linsenmasse in der Mitte, Beobachter rechts: Zwei mögliche Lichtwege erreichen denselben Beobachter aus verschiedenen Richtungen. Die Krümmung und Abstände sind zur Erklärung überzeichnet; keine maßstäbliche Strahlenrechnung.","en":"Source left, lens mass in the middle, observer right: two possible light paths reach the same observer from different directions. Curvature and distances are exaggerated for explanation, not a ray calculation to scale.","fr":"Source à gauche, masse au centre, observateur à droite : deux chemins atteignent le même observateur par des directions différentes. Courbure et distances sont exagérées ; ce n’est pas un calcul à l’échelle."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":21,"text-anchor":"middle","font-size":18},"text":{"de":"Zwei Wege, eine Quelle","en":"Two paths, one source","fr":"Deux chemins, une source"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":78,"r":27,"fill":"#344764","opacity":0.6}},
+        {"tag":"ellipse","attrs":{"cx":180,"cy":78,"rx":18,"ry":8,"fill":"#ffd36a","opacity":0.6}},
+        {"tag":"path","attrs":{"d":"M 35 78 Q 180 -8 325 78","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"path","attrs":{"d":"M 35 78 Q 180 164 325 78","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"circle","attrs":{"cx":35,"cy":78,"r":6,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":325,"cy":78,"r":5,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":35,"y":151,"text-anchor":"middle","font-size":18},"text":{"de":"Quelle","en":"Source","fr":"Source"}},
+        {"tag":"text","attrs":{"x":180,"y":151,"text-anchor":"middle","font-size":18},"text":{"de":"Masse","en":"Mass","fr":"Masse"}},
+        {"tag":"text","attrs":{"x":325,"y":151,"text-anchor":"middle","font-size":18},"text":{"de":"Wir","en":"Us","fr":"Nous"}}
+      ]
+    },
+    "drake-equation": {
+      caption: {"de":"N bezeichnet die geschätzte Anzahl der Zivilisationen in der Milchstraße, die zur selben Zeit nachweisbare Signale aussenden. Frei gewähltes Beispiel: 2 × 0,5 × 2 × 0,1 × 0,1 × 0,1 × 10.000 = 20. Die sieben Faktoren werden unten erklärt. Die Werte sind Annahmen, keine gemessene Zahl von Zivilisationen.","en":"N is the estimated number of civilizations in the Milky Way emitting detectable signals at the same time. Freely chosen example: 2 × 0.5 × 2 × 0.1 × 0.1 × 0.1 × 10,000 = 20. The seven factors are explained below. Assumed values, not a measured civilization count.","fr":"N est le nombre estimé de civilisations de la Voie lactée qui émettent des signaux détectables au même moment. Exemple choisi librement : 2 × 0,5 × 2 × 0,1 × 0,1 × 0,1 × 10 000 = 20. Les sept facteurs sont expliqués ci-dessous. Valeurs supposées, pas un nombre mesuré de civilisations."},
+      shapes: [
+        {"tag":"text","attrs":{"x":180,"y":30,"text-anchor":"middle","font-size":18},"text":{"de":"Sieben Faktoren, viele Unbekannte","en":"Seven factors, many unknowns","fr":"Sept facteurs, beaucoup d’inconnues"}},
+        {"tag":"text","attrs":{"x":180,"y":72,"text-anchor":"middle","font-size":19,"fill":"#ffd36a"},"text":"N = R★ × fₚ × nₑ × fₗ × fᵢ × f꜀ × L"},
+        {"tag":"line","attrs":{"x1":40,"y1":92,"x2":320,"y2":92,"stroke":"#344764"}},
+        {"tag":"text","attrs":{"x":180,"y":127,"text-anchor":"middle","font-size":21},"text":{"de":"Beispiel: N = 20","en":"Example: N = 20","fr":"Exemple : N = 20"}}
+      ]
+    },
+    "fermi-paradox": {
+      caption: {"de":"Viele mögliche Welten, aber kein bestätigter Nachweis technischer Zivilisationen. Die Sterne sind Symbole, keine Zählung bewohnter Planeten.","en":"Many possible worlds, but no confirmed detection of technological civilizations. The stars are symbols, not a count of inhabited planets.","fr":"Beaucoup de mondes possibles, mais aucune détection confirmée de civilisations technologiques. Les étoiles sont des symboles, pas un décompte de planètes habitées."},
+      shapes: [
+        {"tag":"circle","attrs":{"cx":46,"cy":46,"r":4,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":87,"cy":28,"r":3,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":124,"cy":59,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":72,"cy":87,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":124,"cy":101,"r":3,"fill":"#ffd36a"}},
+        {"tag":"ellipse","attrs":{"cx":72,"cy":87,"rx":21,"ry":12,"fill":"none","stroke":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":91,"cy":92,"r":2,"fill":"#7dc9ff"}},
+        {"tag":"path","attrs":{"d":"M 153 72 H 215 M 208 66 L 215 72 L 208 78","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"text","attrs":{"x":272,"y":92,"text-anchor":"middle","font-size":60,"fill":"#7dc9ff"},"text":"?"},
+        {"tag":"text","attrs":{"x":85,"y":142,"text-anchor":"middle","font-size":18},"text":{"de":"Viele Welten","en":"Many worlds","fr":"Tant de mondes"}},
+        {"tag":"text","attrs":{"x":270,"y":142,"text-anchor":"middle","font-size":18},"text":{"de":"Wo sind sie?","en":"Where are they?","fr":"Où sont-ils ?"}}
+      ]
+    },
+    "dark-forest": {
+      caption: {"de":"Gedankenexperiment: Ein Signal verrät möglicherweise seinen Ursprung. Für 100 Lichtjahre braucht es 100 Jahre; eine sofortige Antwort wäre nach insgesamt 200 Jahren zurück. Abstände und mögliche Zivilisationen sind schematisch.","en":"Thought experiment: a signal may reveal its origin. Across 100 light-years it takes 100 years; an immediate reply returns after 200 years in total. Distances and possible civilizations are schematic.","fr":"Expérience de pensée : un signal peut révéler son origine. Il met 100 ans à parcourir 100 années-lumière ; une réponse immédiate revient après 200 ans au total. Distances et civilisations possibles sont schématiques."},
+      shapes: [
+        {"tag":"text","attrs":{"x":180,"y":21,"text-anchor":"middle","font-size":18},"text":{"de":"Gedankenexperiment","en":"Thought experiment","fr":"Expérience de pensée"}},
+        {"tag":"circle","attrs":{"cx":65,"cy":70,"r":42,"fill":"none","stroke":"#7dc9ff","opacity":0.4}},
+        {"tag":"circle","attrs":{"cx":65,"cy":70,"r":25,"fill":"none","stroke":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":65,"cy":70,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":65,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":295,"cy":70,"r":5,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":180,"y":100,"text-anchor":"middle","font-size":18},"text":"?"},
+        {"tag":"path","attrs":{"d":"M 65 124 H 295 M 288 119 L 295 124 L 288 129","fill":"none","stroke":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":180,"y":149,"text-anchor":"middle","font-size":18},"text":{"de":"100 Lichtjahre → 100 Jahre","en":"100 light-years → 100 years","fr":"100 années-lumière → 100 ans"}}
+      ]
+    },
+    "seti-search": {
+      caption: {"de":"Schematisches Radiospektrum: Ein schmaler Ausschlag ist ein Kandidat für weitere Prüfungen, kein Beweis für Außerirdische. Frequenz und Stärke sind hier ohne Messskala dargestellt.","en":"Schematic radio spectrum: a narrow spike is a candidate for further checks, not proof of aliens. Frequency and strength are shown without a measurement scale.","fr":"Spectre radio schématique : un pic étroit mérite des vérifications, mais ne prouve pas une origine extraterrestre. Fréquence et intensité sont représentées sans échelle de mesure."},
+      shapes: [
+        {"tag":"text","attrs":{"x":180,"y":20,"text-anchor":"middle","font-size":18},"text":{"de":"Ein Kandidat – noch kein Nachweis","en":"A candidate, not a detection","fr":"Un candidat, pas une preuve"}},
+        {"tag":"path","attrs":{"d":"M 25 37 V 123 H 335 M 329 118 L 335 123 L 329 128","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"path","attrs":{"d":"M 30 101 L 44 95 L 55 103 L 68 97 L 79 105 L 92 94 L 105 99 L 120 96 L 131 103 L 145 98 L 158 103 L 172 95 L 190 101 L 207 97 L 217 101 L 224 36 L 231 102 L 245 96 L 260 102 L 275 97 L 290 103 L 308 95 L 330 101","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
+        {"tag":"text","attrs":{"x":180,"y":149,"text-anchor":"middle","font-size":18},"text":{"de":"Frequenz →","en":"Frequency →","fr":"Fréquence →"}}
+      ]
+    },
+    "radio-reach": {
+      caption: {"de":"Zwei Maßstäbe: links 100 Lichtjahre Radius im Nahbereich, rechts dieselbe Region innerhalb einer etwa 100.000 Lichtjahre großen Milchstraße. Dort ist sie winziger als ein Bildpunkt dieser Übersicht. Der gestrichelte Ring ist nur eine vergrößerte Suchhilfe. Sonnenposition schematisch.","en":"Two scales: left, a nearby radius of 100 light-years; right, the same region inside a roughly 100,000-light-year Milky Way. There it is smaller than a pixel in this overview. The dashed ring is only an enlarged locator. Sun position schematic.","fr":"Deux échelles : à gauche, un rayon proche de 100 années-lumière ; à droite, la même région dans une Voie lactée d’environ 100 000 années-lumière. Elle y est plus petite qu’un pixel de cette vue. Le cercle pointillé est un repère agrandi. Position solaire schématique."},
+      shapes: [
+        {"tag":"text","attrs":{"x":180,"y":20,"text-anchor":"middle","font-size":18},"text":{"de":"100 Jahre → 100 Lichtjahre","en":"100 years → 100 light-years","fr":"100 ans → 100 années-lumière"}},
+        {"tag":"circle","attrs":{"cx":80,"cy":78,"r":42,"fill":"#7dc9ff","opacity":0.15}},
+        {"tag":"circle","attrs":{"cx":80,"cy":78,"r":42,"fill":"none","stroke":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":80,"cy":78,"r":4,"fill":"#ffd36a"}},
+        {"tag":"path","attrs":{"d":"M 153 78 H 190 M 184 73 L 190 78 L 184 83","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":270,"cy":78,"r":65,"fill":"#344764","opacity":0.6}},
+        {"tag":"path","attrs":{"d":"M 270 78 C 230 37 215 85 245 103 C 285 132 332 72 292 43 C 266 25 232 47 240 70","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":294,"cy":104,"r":0.13,"fill":"#7dc9ff"}},
+        {"tag":"circle","attrs":{"cx":294,"cy":104,"r":7,"fill":"none","stroke":"#7dc9ff","stroke-dasharray":"2 3"}},
+        {"tag":"text","attrs":{"x":80,"y":149,"text-anchor":"middle","font-size":18},"text":{"de":"Nahbereich","en":"Nearby","fr":"Voisinage"}},
+        {"tag":"text","attrs":{"x":270,"y":153,"text-anchor":"middle","font-size":18},"text":{"de":"Milchstraße","en":"Milky Way","fr":"Voie lactée"}}
+      ]
+    },
+    "wow-signal": {
+      caption: {"de":"6EQUJ5 als sechs Messklassen: 6, 14, 26, 30, 19, 5. Höhere Balken bedeuten stärkeres Signal relativ zum Rauschen. Jeder Messzyklus dauerte rund zwölf Sekunden. Keine codierte Nachricht.","en":"6EQUJ5 as six measurement bins: 6, 14, 26, 30, 19, 5. Taller bars mean a stronger signal relative to noise. Each measurement cycle took about twelve seconds. Not an encoded message.","fr":"6EQUJ5 correspond à six classes : 6, 14, 26, 30, 19, 5. Les barres hautes indiquent un signal plus fort par rapport au bruit. Chaque cycle durait environ douze secondes. Pas un message codé."},
+      shapes: [
+        {"tag":"text","attrs":{"x":180,"y":20,"text-anchor":"middle","font-size":18},"text":{"de":"Signalstärke relativ zum Rauschen","en":"Signal strength relative to noise","fr":"Intensité du signal / bruit"}},
+        {"tag":"path","attrs":{"d":"M 32 35 V 120 H 330","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"text","attrs":{"x":25,"y":49,"text-anchor":"end","font-size":18},"text":"30"},
+        {"tag":"text","attrs":{"x":25,"y":124,"text-anchor":"end","font-size":18},"text":"0"},
+        {"tag":"rect","attrs":{"x":45,"y":105,"width":30,"height":15,"fill":"#7dc9ff"}},
+        {"tag":"rect","attrs":{"x":90,"y":85,"width":30,"height":35,"fill":"#7dc9ff"}},
+        {"tag":"rect","attrs":{"x":135,"y":55,"width":30,"height":65,"fill":"#7dc9ff"}},
+        {"tag":"rect","attrs":{"x":180,"y":45,"width":30,"height":75,"fill":"#ffd36a"}},
+        {"tag":"rect","attrs":{"x":225,"y":72.5,"width":30,"height":47.5,"fill":"#7dc9ff"}},
+        {"tag":"rect","attrs":{"x":270,"y":107.5,"width":30,"height":12.5,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":60,"y":146,"text-anchor":"middle","font-size":18},"text":"6"},
+        {"tag":"text","attrs":{"x":105,"y":146,"text-anchor":"middle","font-size":18},"text":"E"},
+        {"tag":"text","attrs":{"x":150,"y":146,"text-anchor":"middle","font-size":18},"text":"Q"},
+        {"tag":"text","attrs":{"x":195,"y":146,"text-anchor":"middle","font-size":18},"text":"U"},
+        {"tag":"text","attrs":{"x":240,"y":146,"text-anchor":"middle","font-size":18},"text":"J"},
+        {"tag":"text","attrs":{"x":285,"y":146,"text-anchor":"middle","font-size":18},"text":"5"}
+      ]
+    },
     "planets": {
       caption: {"de":"Reihenfolge ab der Sonne; Größen und Abstände schematisch.","en":"Order outward from the Sun; sizes and distances are schematic.","fr":"Ordre en partant du Soleil ; tailles et distances schématiques."},
       shapes: [
