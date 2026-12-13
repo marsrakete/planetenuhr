@@ -3024,6 +3024,11 @@ async function checkDashboardTopics(browser,origin){
   const grid = page.locator('#dashboardGrid');
   try {
     await page.goto(origin + '/?lang=de&date=20260812&time=2000&place=berlin',{waitUntil:'domcontentloaded'});
+    await topics.getByRole('button',{name:'Alle Kacheln',pressed:true}).waitFor();
+    assert.equal(await grid.locator('[data-dashboard-topic-hidden]').count(),0,'A normal visit starts with every dashboard card visible');
+    assert.equal(new URL(page.url()).searchParams.has('topic'),false,'The all-cards default does not add a topic parameter');
+
+    await page.goto(origin + '/?lang=de&topic=overview&date=20260812&time=2000&place=berlin',{waitUntil:'domcontentloaded'});
     await topics.getByRole('button',{name:'Übersicht',pressed:true}).waitFor();
     assert.equal(await page.locator('#dashboardTopicToggle').count(),0);
     assert.ok(await topics.evaluate(bar => bar.parentElement.id === 'dashboardMobileTopicsHost' && !bar.closest('.overlay-controls')));

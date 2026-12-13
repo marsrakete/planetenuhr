@@ -554,7 +554,7 @@ async function initializeDashboard(){
         }
       }
       dashboardContext.applyUrl(initialUrlParams);
-      dashboardTopics.select('overview');
+      dashboardTopics.select('all');
       dashboardTopics.select(initialUrlParams.get('topic'));
       const fragment = window.location.hash.slice(1);
       let destination = initialUrlParams.get('card');
