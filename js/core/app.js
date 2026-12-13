@@ -101,8 +101,9 @@ async function initializeDashboard(){
       syncDateMobilePanel:() => dateLocationControls.syncDateMobilePanelForViewport()
     });
     const dashboardTopics = window.PLANETENUHR_DASHBOARD_TOPICS.create({
-      document, grid:document.getElementById('dashboardGrid'), toolbar:document.getElementById('dashboardTopics'),
-      toggle:document.getElementById('dashboardTopicToggle'), mobile:window.matchMedia('(max-width:760px)'),
+      grid:document.getElementById('dashboardGrid'), toolbar:document.getElementById('dashboardTopics'),
+      desktopHost:document.querySelector('.date-location-card'), mobileHost:document.getElementById('dashboardMobileTopicsHost'),
+      mobile:window.matchMedia('(max-width:760px)'),
       buttonTemplate:document.getElementById('dashboardTopicButtonTemplate'),
       topics:window.PLANETENUHR_DASHBOARD_TOPICS_CONFIG, copy:t,
       onSelection:topic => {

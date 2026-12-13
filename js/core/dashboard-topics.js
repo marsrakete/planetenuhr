@@ -2,12 +2,11 @@ window.PLANETENUHR_DASHBOARD_TOPICS = (() => {
   'use strict';
 
   /** Mounts the topic bar and controls visibility without rebuilding the cards.
-   * @param {object} options Grid, toolbar, mobile toggle and media query, topics, translations and callbacks.
+   * @param {object} options Grid, toolbar, desktop/mobile hosts, media query, button template, topics, translations and callbacks.
    * @returns {object} Methods to apply the selected topic and reveal destination cards.
    */
-  function create({document, grid, toolbar, toggle, mobile, buttonTemplate, topics, copy, onChange, onSelection}){
+  function create({grid, toolbar, desktopHost, mobileHost, mobile, buttonTemplate, topics, copy, onChange, onSelection}){
     let active = 'overview';
-    let menuOpen = false;
     const buttons = new Map();
     const cardSelector = '.display-container[data-help-key]';
 
@@ -19,17 +18,33 @@ window.PLANETENUHR_DASHBOARD_TOPICS = (() => {
         active !== 'all' && !topics[active].includes(card.dataset.helpKey));
     }
 
-    /** Opens the mobile disclosure or closes it and optionally restores keyboard focus.
-     * @param {boolean} open Desired menu state. @param {boolean} [restoreFocus=false] Return focus to the toggle.
-     * @returns {void}
+    /** Reveals the active mobile topic by scrolling only the horizontal strip, preserving page position.
+     * No parameters. @returns {void}
      */
-    function setMenuOpen(open, restoreFocus = false){
-      if (open === menuOpen) return;
-      menuOpen = open;
-      toolbar.classList.toggle('is-open',open);
-      toggle.setAttribute('aria-expanded',String(open));
-      if (open) buttons.get(active).focus({preventScroll:true});
-      else if (restoreFocus) toggle.focus({preventScroll:true});
+    function revealActiveTopic(){
+      if (!mobile.matches) {
+        return;
+      }
+      const bounds = toolbar.getBoundingClientRect();
+      const selectedBounds = buttons.get(active).getBoundingClientRect();
+      if (selectedBounds.left < bounds.left + 8) {
+        toolbar.scrollLeft += selectedBounds.left - bounds.left - 8;
+      } else if (selectedBounds.right > bounds.right - 8) {
+        toolbar.scrollLeft += selectedBounds.right - bounds.right + 8;
+      }
+    }
+
+    /** Moves the single shared strip outside sticky controls on mobile and back inside on desktop.
+     * No parameters. @returns {void}
+     */
+    function mountToolbar(){
+      if (mobile.matches) {
+        mobileHost.appendChild(toolbar);
+        revealActiveTopic();
+      } else {
+        desktopHost.appendChild(toolbar);
+        toolbar.scrollLeft = 0;
+      }
     }
 
     /** Applies a known topic and updates the accessible button state.
@@ -40,6 +55,7 @@ window.PLANETENUHR_DASHBOARD_TOPICS = (() => {
       const changed = active !== topic;
       active = topic;
       for (const [key,button] of buttons) button.setAttribute('aria-pressed',String(key === active));
+      revealActiveTopic();
       for (const card of grid.querySelectorAll(cardSelector)) applyCard(card);
       if (changed) onChange();
       return changed;
@@ -62,7 +78,6 @@ window.PLANETENUHR_DASHBOARD_TOPICS = (() => {
       button.textContent = copy['dashboard_topic_' + key];
       button.addEventListener('click',() => {
         select(key);
-        setMenuOpen(false,true);
         onSelection(key);
       });
       buttons.set(key,button);
@@ -70,17 +85,8 @@ window.PLANETENUHR_DASHBOARD_TOPICS = (() => {
     }
     toolbar.setAttribute('aria-label',copy.dashboard_topics_label);
     toolbar.hidden = false;
-    toggle.setAttribute('aria-label',copy.dashboard_topics_button);
-    toggle.title = copy.dashboard_topics_button;
-    toggle.hidden = false;
-    toggle.addEventListener('click',() => setMenuOpen(mobile.matches && !menuOpen));
-    document.addEventListener('pointerdown', event => {
-      if (menuOpen && !toggle.contains(event.target) && !toolbar.contains(event.target)) setMenuOpen(false);
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menuOpen) setMenuOpen(false,true);
-    });
-    mobile.addEventListener('change',() => setMenuOpen(false));
+    mountToolbar();
+    mobile.addEventListener('change',mountToolbar);
 
     return {select,applyCard,revealCard};
   }

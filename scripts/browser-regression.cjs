@@ -3010,9 +3010,9 @@ async function checkMoonNodesArtwork(browser,url){
   }
 }
 
-/** Exercises the short start view, sticky topic controls and dynamic card links.
+/** Exercises the short start view, mobile swipe strip, desktop sticky topics and dynamic card links.
  * @param {import('playwright').Browser} browser Browser engine. @param {string} origin Dashboard origin.
- * @returns {Promise<void>} Resolves after checking topic and anchor navigation.
+ * @returns {Promise<void>} Resolves after checking topic geometry, scrolling and anchor navigation.
  */
 async function checkDashboardTopics(browser,origin){
   const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
@@ -3020,39 +3020,69 @@ async function checkDashboardTopics(browser,origin){
   page.on('pageerror',error => errors.push(error.message));
   await page.route('**/*',route => serveDashboard(route,origin));
   const topics = page.locator('#dashboardTopics');
-  const toggle = page.getByRole('button',{name:'Themen',exact:true});
   const header = page.locator('.overlay-controls');
   const grid = page.locator('#dashboardGrid');
   try {
     await page.goto(origin + '/?lang=de&date=20260812&time=2000&place=berlin',{waitUntil:'domcontentloaded'});
-    await toggle.waitFor();
-    assert.ok(await topics.isHidden());
+    await topics.getByRole('button',{name:'Übersicht',pressed:true}).waitFor();
+    assert.equal(await page.locator('#dashboardTopicToggle').count(),0);
+    assert.ok(await topics.evaluate(bar => bar.parentElement.id === 'dashboardMobileTopicsHost' && !bar.closest('.overlay-controls')));
     assert.deepEqual((await grid.locator('.display-container:visible').evaluateAll(cards => cards.map(card => card.dataset.helpKey))).sort(),
       ['daily_highlights','earth_moon','milky_way','sky_calendar','solar_system','visibility']);
-    const collapsedHeight = (await header.boundingBox()).height;
-    await toggle.click();
-    await topics.getByRole('button',{name:'Übersicht',pressed:true}).waitFor();
-    assert.equal((await header.boundingBox()).height,collapsedHeight);
-    await page.keyboard.press('Escape');
-    assert.ok(await topics.isHidden());
+    const headerBox = await header.boundingBox();
+    const topicsBox = await topics.boundingBox();
+    assert.ok(topicsBox.y >= headerBox.y + headerBox.height && topicsBox.y < headerBox.y + headerBox.height + 24);
+    assert.ok(await topics.evaluate(bar => bar.scrollWidth > bar.clientWidth && getComputedStyle(bar).overflowX === 'auto'));
+    assert.ok(await topics.getByRole('button',{pressed:true}).evaluate(button => {
+      const style = getComputedStyle(button);
+      return style.backgroundColor === 'rgb(36, 90, 224)' && style.color === 'rgb(255, 255, 255)' && button.getBoundingClientRect().height >= 44;
+    }));
+    if (process.env.PLANETENUHR_TEST_SCREENSHOTS) {
+      fs.mkdirSync(process.env.PLANETENUHR_TEST_SCREENSHOTS,{recursive:true});
+      await page.screenshot({path:path.join(process.env.PLANETENUHR_TEST_SCREENSHOTS,'mobile-topics-overview-' + browser.browserType().name() + '.png')});
+    }
+    if (browser.browserType().name() === 'chromium') {
+      const touch = await page.context().newCDPSession(page);
+      const y = topicsBox.y + topicsBox.height / 2;
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:330,y}]});
+      for (let x = 300; x >= 90; x -= 30) {
+        await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y}]});
+      }
+      await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await touch.detach();
+    } else {
+      await topics.hover();
+      await page.mouse.wheel(340,0);
+    }
+    await page.waitForFunction(() => document.getElementById('dashboardTopics').scrollLeft > 50);
+    assert.equal(await page.evaluate(() => window.scrollY),0,'horizontal interaction preserves page position');
+    await topics.getByRole('button',{name:'Alle Kacheln'}).click();
+    assert.equal(await grid.locator('[data-dashboard-topic-hidden]').count(),0);
+    assert.ok(await topics.getByRole('button',{name:'Alle Kacheln',pressed:true}).evaluate(button => {
+      const selected = button.getBoundingClientRect();
+      const bar = button.parentElement.getBoundingClientRect();
+      return selected.left >= bar.left && selected.right <= bar.right;
+    }));
+    await topics.getByRole('button',{name:'Himmel',exact:true}).click();
+    assert.ok(await grid.locator('[data-help-key="constellation_year"]').isVisible());
+    assert.ok(await grid.locator('[data-help-key="earth_moon"]').isHidden());
+    assert.equal(new URL(page.url()).searchParams.get('topic'),'sky');
+    await page.evaluate(() => window.scrollTo(0,600));
+    await page.waitForFunction(() => document.getElementById('dashboardTopics').getBoundingClientRect().bottom < 0);
+    assert.ok((await header.boundingBox()).y >= 0,'time controls remain sticky while the topic strip leaves the viewport');
+    if (process.env.PLANETENUHR_TEST_SCREENSHOTS) {
+      const directory = process.env.PLANETENUHR_TEST_SCREENSHOTS;
+      fs.mkdirSync(directory,{recursive:true});
+      await page.screenshot({path:path.join(directory,'mobile-topics-scrolled-' + browser.browserType().name() + '.png')});
+    }
+    await page.evaluate(() => window.scrollTo(0,0));
+    await topics.getByRole('button',{name:'Übersicht'}).click();
     const meteors = grid.locator('#card-meteor_streams');
     assert.ok(await meteors.isHidden());
     await grid.locator('a[data-daily-target="meteor_streams"]').first().click();
     await meteors.waitFor();
     await page.waitForFunction(() => document.activeElement?.id === 'card-meteor_streams');
-    await toggle.click();
     await topics.getByRole('button',{name:'Himmel',pressed:true}).waitFor();
-    await topics.getByRole('button',{name:'Übersicht'}).click();
-    assert.ok(await topics.isHidden());
-    await toggle.click();
-    await topics.getByRole('button',{name:'Alle Kacheln'}).click();
-    assert.ok(await topics.isHidden());
-    assert.equal(await grid.locator('[data-dashboard-topic-hidden]').count(),0);
-    await toggle.click();
-    await topics.getByRole('button',{name:'Himmel',exact:true}).click();
-    assert.ok(await grid.locator('[data-help-key="constellation_year"]').isVisible());
-    assert.ok(await grid.locator('[data-help-key="earth_moon"]').isHidden());
-    assert.equal(new URL(page.url()).searchParams.get('topic'),'sky');
     await page.goto(origin + '/?lang=de&topic=sky&card=rocket_launches#card-rocket_launches',{waitUntil:'domcontentloaded'});
     const rockets = grid.locator('#card-rocket_launches');
     await rockets.waitFor();
@@ -3060,8 +3090,8 @@ async function checkDashboardTopics(browser,origin){
       const bounds = document.getElementById('card-rocket_launches').getBoundingClientRect();
       return bounds.top >= 0 && bounds.top < window.innerHeight / 2;
     });
-    await toggle.click();
     await topics.getByRole('button',{name:'Raumfahrt',pressed:true}).waitFor();
+    await page.evaluate(() => window.scrollTo(0,0));
     await topics.getByRole('button',{name:'Übersicht'}).click();
     assert.equal(new URL(page.url()).hash,'');
     assert.equal(new URL(page.url()).searchParams.has('card'),false);
@@ -3070,7 +3100,6 @@ async function checkDashboardTopics(browser,origin){
     await page.goto(origin + '/?lang=de&extra=test#card-fictional_missions',{waitUntil:'domcontentloaded'});
     await grid.locator('#card-fictional_missions').waitFor();
     await page.setViewportSize({width:1280,height:900});
-    assert.ok(await toggle.isHidden());
     await topics.getByRole('button',{name:'Raumfahrt',pressed:true}).waitFor();
     assert.ok(await topics.evaluate(bar => bar.closest('.overlay-controls') !== null));
     await page.goto(origin + '/?lang=de&topic=all&card=sky_calendar#skyCalendarCard',{waitUntil:'domcontentloaded'});
@@ -3079,15 +3108,26 @@ async function checkDashboardTopics(browser,origin){
       const controls = document.querySelector('.overlay-controls').getBoundingClientRect();
       return window.scrollY > 0 && bounds.top >= controls.bottom && bounds.top < window.innerHeight / 2;
     });
-    await page.setViewportSize({width:361,height:844});
-    await page.goto(origin + '/?lang=fr&date=20261201&place=berlin',{waitUntil:'domcontentloaded'});
-    await page.getByRole('button',{name:'Thèmes',exact:true}).waitFor();
-    assert.ok(await header.evaluate(node => {
-      const date = document.createRange();
-      date.selectNodeContents(node.querySelector('#controlDateReadoutMobile'));
-      const actions = node.querySelector('.date-mobile-actions').getBoundingClientRect();
-      return date.getBoundingClientRect().right < actions.left;
-    }), 'The French date must fit beside the compact topic button');
+    for (const [language,width] of [['de',390],['fr',361],['en',320]]) {
+      await page.setViewportSize({width,height:844});
+      await page.goto(origin + '/?lang=' + language + '&topic=calendar&date=20261201&place=berlin',{waitUntil:'domcontentloaded'});
+      await topics.locator('[data-dashboard-topic="calendar"][aria-pressed="true"]').waitFor();
+      assert.ok(await topics.evaluate(bar => {
+        const bounds = bar.getBoundingClientRect();
+        const active = bar.querySelector('[aria-pressed="true"]').getBoundingClientRect();
+        return document.documentElement.scrollWidth <= window.innerWidth && active.left >= bounds.left && active.right <= bounds.right;
+      }),language + ' selected topic fits without page overflow');
+      assert.ok(await header.evaluate(node => {
+        const date = document.createRange();
+        date.selectNodeContents(node.querySelector('#controlDateReadoutMobile'));
+        const actions = node.querySelector('.date-mobile-actions').getBoundingClientRect();
+        const bounds = date.getBoundingClientRect();
+        return bounds.right <= actions.left || bounds.bottom <= actions.top;
+      }),language + ' date fits beside or above mobile controls');
+      if (process.env.PLANETENUHR_TEST_SCREENSHOTS) {
+        await page.screenshot({path:path.join(process.env.PLANETENUHR_TEST_SCREENSHOTS,'mobile-topics-' + language + '-' + browser.browserType().name() + '.png')});
+      }
+    }
     assert.deepEqual(errors,[]);
   } finally {
     await page.close();

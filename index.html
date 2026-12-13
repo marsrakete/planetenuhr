@@ -81,12 +81,6 @@
           <button id="btnSolarPrevMobile" class="date-mobile-step-button" type="button" aria-label="Previous day">‹</button>
           <button id="btnSolarTodayMobile" class="date-mobile-today-button" type="button">Today</button>
           <button id="btnSolarNextMobile" class="date-mobile-step-button" type="button" aria-label="Next day">›</button>
-          <button id="dashboardTopicToggle" class="dashboard-topic-toggle" type="button" aria-controls="dashboardTopics" aria-expanded="false" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/>
-              <rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
-            </svg>
-          </button>
           <button id="btnDateMobileToggle" class="date-settings-toggle-button" type="button" aria-expanded="false" aria-label="Open settings" data-date-settings-toggle>☰</button>
         </div>
       </div>
@@ -148,6 +142,7 @@
       <nav class="dashboard-topics" id="dashboardTopics" hidden></nav>
     </div>
   </div>
+  <div id="dashboardMobileTopicsHost" class="dashboard-mobile-topics-host"></div>
   <template id="dashboardTopicButtonTemplate">
     <button class="dashboard-topic" type="button" aria-controls="dashboardGrid" aria-pressed="false"></button>
   </template>

@@ -16,12 +16,17 @@ function element(helpKey){
   const attributes = new Map();
   const classes = new Set();
   return {
-    dataset:{helpKey}, children:[], hidden:false,
+    dataset:{helpKey}, children:[], hidden:false, scrollLeft:0, bounds:{left:0,right:100},
     classList:{
       toggle(name,value){ if (value) classes.add(name); else classes.delete(name); },
       contains(name){ return classes.has(name); }
     },
-    appendChild(child){ this.children.push(child); },
+    appendChild(child){
+      if (child.parentElement) child.parentElement.children = child.parentElement.children.filter(item => item !== child);
+      this.children.push(child);
+      child.parentElement = this;
+    },
+    getBoundingClientRect(){ return this.bounds; },
     focus(){ this.focused = true; },
     addEventListener(name, callback){ this[name] = callback; },
     setAttribute(name, value){ attributes.set(name,value); },
@@ -39,12 +44,12 @@ test('topics filter current and late cards, reveal shared destinations and prese
   const cards = [overview,about];
   const grid = {querySelectorAll:() => cards, contains:card => cards.includes(card)};
   const toolbar = element();
-  const toggle = element();
-  const document = element();
+  const desktopHost = element();
+  const mobileHost = element();
   const mobile = {...element(), matches:true};
   const events = [];
   const controller = realm.window.PLANETENUHR_DASHBOARD_TOPICS.create({
-    document, grid, toolbar, toggle, mobile, topics, copy:realm.window.PLANETENUHR_TRANSLATIONS.de,
+    grid, toolbar, desktopHost, mobileHost, mobile, topics, copy:realm.window.PLANETENUHR_TRANSLATIONS.de,
     buttonTemplate:{content:{firstElementChild:{cloneNode:() => element()}}},
     onChange:() => events.push('change'), onSelection:key => events.push(key)
   });
@@ -62,17 +67,22 @@ test('topics filter current and late cards, reveal shared destinations and prese
   assert.equal(controller.revealCard(about),true);
   assert.equal(about.hasAttribute(hidden),false);
   assert.equal(about.hidden,true);
-  toggle.click();
-  assert.equal(toggle.getAttribute('aria-expanded'),'true');
-  assert.equal(toolbar.classList.contains('is-open'),true);
-  assert.equal(toolbar.children.at(-1).focused,true);
+  assert.equal(toolbar.parentElement,mobileHost);
+  toolbar.children.at(-1).bounds = {left:300,right:400};
+  toolbar.scrollLeft = 0;
+  controller.select('all');
+  assert.equal(toolbar.scrollLeft,308,'active offscreen topic is revealed horizontally');
+  mobile.matches = false;
+  mobile.change();
+  assert.equal(toolbar.parentElement,desktopHost);
+  assert.equal(toolbar.scrollLeft,0);
+  assert.equal(mobileHost.children.length,0);
+  mobile.matches = true;
+  mobile.change();
+  assert.equal(toolbar.parentElement,mobileHost);
+  assert.equal(desktopHost.children.length,0);
   toolbar.children[0].click();
-  assert.equal(toggle.getAttribute('aria-expanded'),'false');
-  assert.equal(toolbar.classList.contains('is-open'),false);
-  assert.equal(toggle.focused,true);
-  toggle.click();
-  document.keydown({key:'Escape'});
-  assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(toolbar.children[0].getAttribute('aria-pressed'),'true');
   assert.deepEqual(events,['change','change','change','overview']);
 });
 

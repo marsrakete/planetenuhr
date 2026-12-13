@@ -62,7 +62,7 @@ Im Reiter **„Äußeres Sonnensystem“** sind Voyager 1 und 2, Pioneer 10 und 
 
 ## Zentrale Bedienung
 
-Das Dashboard startet mit einer kurzen **Übersicht**. Die Themenleiste gruppiert weitere Kacheln unter Himmel, Sonnensystem, Raumfahrt und Kalender. **Alle Kacheln** zeigt das vollständige Dashboard. Die Themen sind in die oben fixierte Zeit-Leiste integriert. Auf dem Handy öffnet der Button **Themen** ein Menü mit markierter Auswahl.
+Das Dashboard startet mit einer kurzen **Übersicht**. Die Themenleiste gruppiert weitere Kacheln unter Himmel, Sonnensystem, Raumfahrt und Kalender. **Alle Kacheln** zeigt das vollständige Dashboard. Auf großen Bildschirmen sind die Themen in die oben fixierte Zeit-Leiste integriert. Auf dem Handy stehen sie als horizontal wischbare Leiste direkt darunter. Das aktive Thema ist blau hervorgehoben und wird bei der Auswahl horizontal ins Sichtfeld gerückt. Die mobile Themenleiste scrollt mit der Seite nach oben aus dem Bild; die Zeitsteuerung bleibt erreichbar.
 
 Der Datumsbereich bleibt bestehen; sein bisheriger „Zeitraffer“ heißt jetzt **„Tag-Zeitraffer“**. Direkt darunter steuert ein kompakter 24-Stunden-Regler die Ortszeit des gewählten Standorts. **„Jetzt“** setzt nur die Uhrzeit auf die aktuelle volle Ortsstunde und behält das Datum bei. Der Stunden-Zeitraffer läuft mit einer Stunde pro Sekunde und schiebt das Datum bei Mitternacht weiter. Tag- und Stunden-Zeitraffer können nicht gleichzeitig laufen: Beim Start des einen stoppt der andere.
 
