@@ -53,7 +53,13 @@ async function initializeDashboard(){
     if (Array.isArray(window.PLANETENUHR_ECLIPSE_CALENDAR_DATA) && window.PLANETENUHR_ECLIPSE_CALENDAR_DATA.length) {
       eclipseCalendarData = window.PLANETENUHR_ECLIPSE_CALENDAR_DATA;
     }
-    const dashboardContext = window.PLANETENUHR_DASHBOARD_CONTEXT.create({locations, getLanguage:() => lang});
+    let locationStorage = null;
+    try {
+      locationStorage = window.localStorage;
+    } catch (error) {
+      locationStorage = null;
+    }
+    const dashboardContext = window.PLANETENUHR_DASHBOARD_CONTEXT.create({locations, getLanguage:() => lang, storage:locationStorage});
     const compactCalendarListLimit = 4;
     const sunlightController = window.PLANETENUHR_SUNLIGHT_CARD.create({
       document, solarVisibility:window.PLANETENUHR_SOLAR_VISIBILITY,
@@ -533,9 +539,19 @@ async function initializeDashboard(){
      * Applies the initial date, place and card parameters from the current URL.
      * This runs once during startup before the first render so deep links can
      * open directly on a specific day, city and dashboard card.
-     * @returns {void}
+     * @returns {Promise<void>} Resolves after URL date, place, topic and card state is applied.
      */
-    function applyInitialUrlState(){
+    async function applyInitialUrlState(){
+      const requestedLocation = window.PLANETENUHR_DASHBOARD_CONTEXT.locationFromParameter(initialUrlParams.get('place'), locations);
+      if (requestedLocation && dashboardContext.hasSavedPlace()
+        && requestedLocation.key !== dashboardContext.getLocationKey()) {
+        const useUrlLocation = await dateLocationControls.confirmLocationFromUrl(requestedLocation);
+        if (useUrlLocation) {
+          dashboardContext.setLocationKey(requestedLocation.key);
+        } else {
+          initialUrlParams.delete('place');
+        }
+      }
       dashboardContext.applyUrl(initialUrlParams);
       dashboardTopics.select('overview');
       dashboardTopics.select(initialUrlParams.get('topic'));
@@ -548,6 +564,7 @@ async function initializeDashboard(){
         const card = cardNavigation.cardElementFromParameter(requestedCard);
         if (card) dashboardTopics.revealCard(card);
       }
+      cardNavigation.syncUrlState();
     }
 
 
@@ -1190,7 +1207,7 @@ async function initializeDashboard(){
       return card;
     }).catch(error => console.warn('Three-body card unavailable:',error));
     cardNavigation.applyCardAnchorIds();
-    applyInitialUrlState();
+    await applyInitialUrlState();
     dateLocationControls.populateLocationSelector();
     cardSizes.initCardSizeControls();
     const solarDateSlider = document.getElementById('solarDateSlider');

@@ -23,6 +23,11 @@
   font-size:var(--font-body);
 }
 .diagram-dialog::backdrop { background:rgb(0 0 0 / .55); }
+.location-url-dialog { width:min(440px,calc(100% - 24px)); }
+.location-url-prompt-message { margin:14px 0; line-height:1.5; }
+.location-url-prompt-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:16px; }
+.location-url-prompt-actions button { min-height:40px; padding:8px 12px; background:var(--card); color:var(--accent); border:1px solid var(--border); }
+.location-url-prompt-actions .location-url-prompt-accept { background:var(--accent); color:#fff; }
 .diagram-dialog-heading { display:flex; align-items:start; justify-content:space-between; gap:12px; }
 .diagram-dialog-heading h2 { min-width:0; margin:0; overflow-wrap:anywhere; font-size:var(--font-card-title); line-height:var(--line-heading); }
 .diagram-dialog-heading button { flex-shrink:0; margin:0; font-size:var(--font-control); background:var(--card); color:var(--accent); border:1px solid var(--border); }
@@ -90,6 +95,8 @@
   text-align:left;
 }
 @media (max-width:700px) {
+  .location-url-prompt-actions { flex-direction:column-reverse; }
+  .location-url-prompt-actions button { width:100%; }
   .diagram-live-graphics { grid-template-columns:minmax(0,1fr); }
   .diagram-live-graphics figcaption { min-height:0; }
   .diagram-live-svg { max-height:34dvh; }

@@ -53,6 +53,27 @@ window.PLANETENUHR_DASHBOARD_CONTEXT = (() => {
     return null;
   }
 
+  /** Loads a previously selected configured location from the supplied browser storage.
+   * @param {Storage|null} storage Browser storage adapter, when available.
+   * @param {object[]} locations Configured cities.
+   * @returns {{key:string,saved:boolean}} Saved key and whether the user had chosen a place before.
+   */
+  function readLocationPreference(storage, locations){
+    if (!storage || typeof storage.getItem !== 'function') {
+      return {key:'berlin', saved:false};
+    }
+    try {
+      const savedKey = storage.getItem('planetenuhr.selectedLocation');
+      const isConfigured = locations.some(location => location.key === savedKey);
+      if (isConfigured) {
+        return {key:savedKey, saved:true};
+      }
+    } catch (error) {
+      return {key:'berlin', saved:false};
+    }
+    return {key:'berlin', saved:false};
+  }
+
   /** Builds the current selection URL without navigation or localized date keys.
    * @param {string} href Current URL. @param {object} selection Date, local time, location and language.
    * @param {string} card Requested card key. @returns {string} Relative URL preserving other parameters and hash.
@@ -81,7 +102,9 @@ window.PLANETENUHR_DASHBOARD_CONTEXT = (() => {
    */
   function create(options){
     let dayOffset = 0;
-    let locationKey = 'berlin';
+    const locationPreference = readLocationPreference(options.storage, options.locations);
+    let locationKey = locationPreference.key;
+    let hasSavedLocationPreference = locationPreference.saved;
     let timeOfDayMinutes = null;
     let activeSnapshot = null;
     let now = Date.now;
@@ -196,10 +219,28 @@ window.PLANETENUHR_DASHBOARD_CONTEXT = (() => {
      */
     function getLocationKey(){ return locationKey; }
 
+    /** Reports whether a previous user-selected place is available for URL conflict checks.
+     * @returns {boolean} True after a location has been persisted successfully.
+     */
+    function hasSavedPlace(){ return hasSavedLocationPreference; }
+
     /** Sets the city key; getLocation retains the existing fallback.
      * @param {string} value City key. @returns {void}
      */
-    function setLocationKey(value){ locationKey = value; }
+    function setLocationKey(value){
+      locationKey = value;
+      if (options.storage && typeof options.storage.setItem === 'function') {
+        const isConfigured = options.locations.some(location => location.key === value);
+        if (isConfigured) {
+          try {
+            options.storage.setItem('planetenuhr.selectedLocation', value);
+            hasSavedLocationPreference = true;
+          } catch (error) {
+            // The selection remains active for this page even when storage is unavailable.
+          }
+        }
+      }
+    }
 
     /** Captures one shared update context for consumers.
      * @param {Date} [date=getDate()] Explicit instant for direct renders.
@@ -230,7 +271,7 @@ window.PLANETENUHR_DASHBOARD_CONTEXT = (() => {
     function applyUrl(params){
       const requestedLocation = locationFromParameter(params.get('place'), options.locations);
       if (requestedLocation) {
-        locationKey = requestedLocation.key;
+        setLocationKey(requestedLocation.key);
       }
       const requestedDate = parseDateParameter(params.get('date'));
       if (requestedDate) {
@@ -253,7 +294,7 @@ window.PLANETENUHR_DASHBOARD_CONTEXT = (() => {
     }
 
     return {getDate, getLocation, getDayOffset, setDayOffset, getTimeOfDayMinutes, setTimeOfDayMinutes,
-      advanceTimeByMinutes, getLocationKey, setLocationKey, snapshot, withSnapshot, applyUrl};
+      advanceTimeByMinutes, getLocationKey, hasSavedPlace, setLocationKey, snapshot, withSnapshot, applyUrl};
   }
 
   return {create, normalizeLocationToken, parseDateParameter, locationFromParameter, selectionUrl};

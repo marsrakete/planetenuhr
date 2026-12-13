@@ -211,6 +211,83 @@ window.PLANETENUHR_DATE_CONTROLS = (() => {
       selector.value = context.getLocationKey();
     }
 
+    /** Asks whether a differing place in the startup URL should replace the saved selection.
+     * @param {object} requestedLocation Configured location resolved from the URL.
+     * @returns {Promise<boolean>} True when the URL location is accepted; Escape keeps the saved one.
+     */
+    function confirmLocationFromUrl(requestedLocation){
+      const currentLocation = context.getLocation();
+      const translations = dependencies.getTranslations();
+      const template = document.getElementById('locationUrlPromptTemplate');
+      if (!template || !template.content || !template.content.firstElementChild) {
+        return Promise.resolve(false);
+      }
+      const dialog = template.content.firstElementChild.cloneNode(true);
+      const title = dialog.querySelector('[data-location-url-title]');
+      const message = dialog.querySelector('[data-location-url-message]');
+      const keepButton = dialog.querySelector('[data-location-url-keep]');
+      const acceptButton = dialog.querySelector('[data-location-url-accept]');
+      title.textContent = translations.location_url_prompt_title;
+      message.textContent = translations.location_url_prompt_message
+        .replace('{requested}', requestedLocation.name)
+        .replace('{current}', currentLocation.name);
+      keepButton.textContent = translations.location_url_prompt_keep;
+      acceptButton.textContent = translations.location_url_prompt_accept;
+      document.body.appendChild(dialog);
+      if (typeof dialog.showModal !== 'function') {
+        const accepted = dependencies.window.confirm(title.textContent + '\n' + message.textContent);
+        dialog.remove();
+        return Promise.resolve(accepted);
+      }
+      /** Creates the prompt handlers and resolves the selected place.
+       * @param {(useUrlLocation:boolean)=>void} resolve Completes the place choice.
+       * @returns {void}
+       */
+      function attachPromptHandlers(resolve){
+        /** Closes the prompt and resolves its choice once.
+         * @param {boolean} useUrlLocation Whether the requested place is accepted.
+         * @returns {void}
+         */
+        function finish(useUrlLocation){
+          dialog.removeEventListener('cancel', keepSavedLocationOnEscape);
+          dialog.close();
+          dialog.remove();
+          resolve(useUrlLocation);
+        }
+
+        /** Keeps the saved place when the dialog is dismissed with Escape.
+         * @param {Event} event Dialog cancellation event.
+         * @returns {void}
+         */
+        function keepSavedLocationOnEscape(event){
+          event.preventDefault();
+          finish(false);
+        }
+
+        /** Keeps the saved location when its button is activated.
+         * @returns {void}
+         */
+        function onKeepSavedLocation(){
+          finish(false);
+        }
+
+        /** Accepts the location supplied by the URL.
+         * @returns {void}
+         */
+        function onAcceptUrlLocation(){
+          finish(true);
+        }
+
+        keepButton.addEventListener('click', onKeepSavedLocation, {once:true});
+        acceptButton.addEventListener('click', onAcceptUrlLocation, {once:true});
+        dialog.addEventListener('cancel', keepSavedLocationOnEscape, {once:true});
+        dialog.showModal();
+        keepButton.focus();
+      }
+
+      return new Promise(attachPromptHandlers);
+    }
+
     /** Updates desktop/mobile date labels, city label and the selection URL.
      * No parameters.
      * @returns {void}
@@ -578,7 +655,7 @@ window.PLANETENUHR_DATE_CONTROLS = (() => {
 
     return {wire, updateControlDateReadout, updateSolarAutoplayButton, updateTimeControlReadout,
       updateTimeAutoplayButton, updateDateSettingsToggleState,
-      syncDateMobilePanelForViewport, populateLocationSelector};
+      syncDateMobilePanelForViewport, populateLocationSelector, confirmLocationFromUrl};
   }
   return {create};
 })();

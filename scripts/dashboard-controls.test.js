@@ -25,6 +25,26 @@ test('selection preserves URL formats, city fallback and a running clock plus da
   assert.equal(api.parseDateParameter('2026.12.01').getDate(), 1);
 });
 
+test('selected location is restored from storage and updated when the user chooses another city', () => {
+  const values = new Map([['planetenuhr.selectedLocation','tokyo']]);
+  const storage = {
+    /** Reads one persisted value for the test storage adapter.
+     * @param {string} key Storage key. @returns {string|null} Stored value.
+     */
+    getItem(key){ return values.get(key) || null; },
+    /** Persists one value for the test storage adapter.
+     * @param {string} key Storage key. @param {string} value Stored value. @returns {void}
+     */
+    setItem(key, value){ values.set(key, value); }
+  };
+  const state = api.create({locations:cities,getLanguage:() => 'de',storage});
+  assert.equal(state.getLocation().key, 'tokyo');
+  state.setLocationKey('berlin');
+  assert.equal(values.get('planetenuhr.selectedLocation'), 'berlin');
+  const reloadedState = api.create({locations:cities,getLanguage:() => 'de',storage});
+  assert.equal(reloadedState.getLocation().key, 'berlin');
+});
+
 test('refresh uses one context and restores accessor scope even after a consumer throws', () => {
   let now = Date.parse('2026-12-01T12:00:00Z');
   const state = api.create({locations:cities,getLanguage:() => 'en',now:() => now});

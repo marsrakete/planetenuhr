@@ -2414,6 +2414,50 @@ async function checkCologneFullMoon(browser, url){
   }
 }
 
+/** Checks saved-place persistence, URL conflict choices and immediate location URL updates.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} url Dashboard origin.
+ * @returns {Promise<void>} Resolves after checking the location-choice flow.
+ */
+async function checkLocationUrlChoice(browser, url){
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('dialog', dialog => {
+    errors.push(dialog.message());
+    return dialog.dismiss();
+  });
+  await page.route('**/*', route => serveDashboard(route, url));
+  try {
+    await page.goto(url + '/?lang=de&place=cologne', {waitUntil:'domcontentloaded'});
+    await page.locator('#locationSelector').waitFor();
+    await page.waitForFunction(() => document.getElementById('locationSelector').value === 'cologne');
+    assert.equal(await page.locator('.location-url-dialog').count(), 0, 'First deep link sets the initial place without a conflict prompt');
+    assert.equal(await page.evaluate(() => localStorage.getItem('planetenuhr.selectedLocation')), 'cologne');
+
+    await page.goto(url + '/?lang=de&place=berlin', {waitUntil:'domcontentloaded'});
+    const prompt = page.locator('.location-url-dialog');
+    await prompt.waitFor({state:'visible'});
+    assert.match(await prompt.locator('[data-location-url-message]').textContent(), /Köln.*Berlin/);
+    await prompt.locator('[data-location-url-keep]').click();
+    await page.waitForFunction(() => document.getElementById('locationSelector').value === 'cologne');
+    assert.equal(new URL(page.url()).searchParams.get('place'), 'Köln', 'Keeping the saved city replaces the conflicting URL value');
+
+    await page.locator('#locationSelector').selectOption('berlin');
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('place') === 'Berlin');
+    assert.equal(await page.evaluate(() => localStorage.getItem('planetenuhr.selectedLocation')), 'berlin');
+
+    await page.goto(url + '/?lang=de&place=cologne', {waitUntil:'domcontentloaded'});
+    await page.locator('.location-url-dialog').waitFor({state:'visible'});
+    await page.locator('.location-url-dialog [data-location-url-accept]').click();
+    await page.waitForFunction(() => document.getElementById('locationSelector').value === 'cologne');
+    assert.equal(await page.evaluate(() => localStorage.getItem('planetenuhr.selectedLocation')), 'cologne');
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
 /** Verifies the fictional mission dates, artwork, keyboard tabs and playback on a narrow viewport.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} origin Synthetic local origin. @returns {Promise<void>}
@@ -3063,6 +3107,8 @@ async function main(){
       await checkDashboardTopics(browser,url);
       await checkRocketLaunches(browser,url);
       await checkMoonNodesArtwork(browser,url);
+      await checkLocationUrlChoice(browser,url);
+      console.log(engine + ': saved and shared location choices passed');
       console.log(engine + ': rocket launch feed, countdown and mobile map passed');
       await checkFictionalMissions(browser,url);
       console.log(engine + ': fictional missions passed');
