@@ -1396,6 +1396,67 @@ window.PLANETENUHR_MNEMONICS = {
         {"label":"Lunar and Planetary Institute · Meteorite origins","url":"https://www.lpi.usra.edu/science/kring/epo_web/meteorites/origin.html"},
         {"label":"NASA · Earth facts","url":"https://science.nasa.gov/earth/facts/"}
       ]
+    },
+    {
+      "id": "earth-sun-distance",
+      "kind": "solar_system",
+      "related": [
+        "earth-seasons",
+        "solstice-sunset"
+      ],
+      "texts": {
+        "de": {
+          "title": "Im Winter ist die Erde näher an der Sonne",
+          "explanation": "Anfang Januar ist die Erde der Sonne am nächsten: rund 147 Millionen Kilometer. Anfang Juli ist sie am weitesten entfernt: rund 152 Millionen Kilometer. Das sind etwa fünf Millionen Kilometer Unterschied. Auf der Nordhalbkugel ist es ausgerechnet dann Winter, wenn die Erde der Sonne am nächsten ist."
+        },
+        "en": {
+          "title": "Earth is closer to the Sun in northern winter",
+          "explanation": "In early January, Earth is closest to the Sun at about 147 million kilometres. In early July, it is farthest away at about 152 million kilometres. That is a difference of about five million kilometres. Earth is closest to the Sun during winter in the Northern Hemisphere."
+        },
+        "fr": {
+          "title": "La Terre est plus proche du Soleil en hiver dans le Nord",
+          "explanation": "Début janvier, la Terre est au plus près du Soleil, à environ 147 millions de kilomètres. Début juillet, elle en est au plus loin, à environ 152 millions de kilomètres. Cela fait environ cinq millions de kilomètres d’écart. Dans l’hémisphère Nord, la Terre est donc au plus près du Soleil en plein hiver."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Welcome to Perihelion",
+          "url": "https://science.nasa.gov/image-article/apod-2025-january-4-welcome-to-perihelion/"
+        },
+        {
+          "label": "NASA Space Place · What causes the seasons?",
+          "url": "https://spaceplace.nasa.gov/seasons/en/"
+        }
+      ]
+    },
+    {
+      "id": "earth-seasons",
+      "kind": "solar_system",
+      "related": [
+        "earth-sun-distance",
+        "solstice-sunset",
+        "uranus-tilt"
+      ],
+      "texts": {
+        "de": {
+          "title": "Warum ist es bei uns trotzdem Winter?",
+          "explanation": "Die Erdachse ist um rund 23,4° gegen die Senkrechte auf der Erdbahn geneigt. Im Dezember neigt sich die Nordhalbkugel von der Sonne weg. Bei uns steht die Sonne mittags tiefer. Ihre Strahlen treffen flacher auf den Boden und verteilen sich auf eine größere Fläche. Außerdem bleibt die Sonne kürzer über dem Horizont. So bekommt der Boden pro Tag weniger Sonnenenergie. Auf der Südhalbkugel ist es zur selben Zeit Sommer, obwohl beide Halbkugeln praktisch gleich weit von der Sonne entfernt sind."
+        },
+        "en": {
+          "title": "Why is it still winter in the north?",
+          "explanation": "Earth’s axis is tilted about 23.4° from the perpendicular to its orbit. In December the Northern Hemisphere tilts away from the Sun. At northern mid-latitudes the midday Sun is lower, sunlight spreads over a larger surface, and daylight lasts less time. The ground receives less solar energy each day. It is summer in the Southern Hemisphere at the same time, even though both hemispheres are practically the same distance from the Sun."
+        },
+        "fr": {
+          "title": "Pourquoi fait-il quand même hiver dans le Nord ?",
+          "explanation": "L’axe terrestre est incliné d’environ 23,4° par rapport à la perpendiculaire au plan de l’orbite. En décembre, l’hémisphère Nord est incliné à l’opposé du Soleil. Aux latitudes moyennes du Nord, le Soleil de midi est plus bas, ses rayons se répartissent sur une plus grande surface et les journées sont plus courtes. Le sol reçoit moins d’énergie solaire chaque jour. Au même moment, c’est l’été dans l’hémisphère Sud, alors que les deux hémisphères sont pratiquement à la même distance du Soleil."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA Space Place · What causes the seasons?",
+          "url": "https://spaceplace.nasa.gov/seasons/en/"
+        }
+      ]
     }
   ]
 };

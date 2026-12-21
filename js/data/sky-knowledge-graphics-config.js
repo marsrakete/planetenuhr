@@ -5,6 +5,8 @@
  */
 window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
   entries: {
+    "earth-sun-distance": "earth-sun-distance",
+    "earth-seasons": "earth-seasons",
     "gravitational-constant":"gravitational-constant",
     "weight-on-worlds":"weight-on-worlds",
     "hubble-constant":"hubble-constant",
@@ -76,6 +78,38 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "solstice-sunset": "solstice-sunset"
   },
   scenes: {
+    "earth-sun-distance": {
+      caption:{"de":"Die Linien vergleichen die Abstände von Mittelpunkt zu Mittelpunkt. Sonne und Erde sind vergrößert dargestellt.","en":"The lines compare centre-to-centre distances. The Sun and Earth are enlarged.","fr":"Les lignes comparent les distances de centre à centre. Le Soleil et la Terre sont agrandis."},
+      shapes:[
+        {"tag":"text","attrs":{"x":180,"y":23,"text-anchor":"middle","font-size":14},"text":{"de":"Anfang Januar · 147 Mio. km","en":"Early January · 147 million km","fr":"Début janvier · 147 millions de km"}},
+        {"tag":"path","attrs":{"d":"M 38 53 H 302.6","stroke":"#ffd36a","stroke-width":2,"fill":"none"}},
+        {"tag":"circle","attrs":{"cx":38,"cy":53,"r":10,"fill":"#ffd36a"}},
+        {"tag":"g","attrs":{"transform":"translate(302.6 53)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":11},
+        {"tag":"text","attrs":{"x":180,"y":104,"text-anchor":"middle","font-size":14},"text":{"de":"Anfang Juli · 152 Mio. km","en":"Early July · 152 million km","fr":"Début juillet · 152 millions de km"}},
+        {"tag":"path","attrs":{"d":"M 38 132 H 311.6","stroke":"#ffd36a","stroke-width":2,"fill":"none"}},
+        {"tag":"circle","attrs":{"cx":38,"cy":132,"r":10,"fill":"#ffd36a"}},
+        {"tag":"g","attrs":{"transform":"translate(311.6 132)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":11}
+      ]
+    },
+    "earth-seasons": {
+      caption:{"de":"Gelbe Pfeile zeigen das Sonnenlicht. Die Punkte markieren etwa 51° Nord. Die dünnen weißen Linien an den Punkten zeigen die Richtung des örtlichen Horizonts. Im Dezember fällt das Licht dort flacher ein als im Juni.","en":"Yellow arrows show sunlight. The dots mark about 51° north. Thin white lines at the dots show the local horizon. Sunlight arrives at a shallower angle in December than in June.","fr":"Les flèches jaunes indiquent la lumière solaire. Les points marquent environ 51° nord. Les traits blancs fins représentent l’horizon local. Les rayons sont plus rasants en décembre qu’en juin."},
+      shapes:[
+        {"tag":"text","attrs":{"x":89,"y":19,"text-anchor":"middle","font-size":14},"text":{"de":"Dezember","en":"December","fr":"Décembre"}},
+        {"tag":"text","attrs":{"x":263,"y":19,"text-anchor":"middle","font-size":14},"text":{"de":"Juni","en":"June","fr":"Juin"}},
+        {"tag":"g","attrs":{"transform":"translate(89 89)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":33},
+        {"tag":"g","attrs":{"transform":"translate(263 89)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":33},
+        {"tag":"path","attrs":{"d":"M 108 45 L 70 133 M 282 45 L 244 133","stroke":"#d2e7fa","stroke-width":1.3,"fill":"none"}},
+        {"tag":"text","attrs":{"x":115,"y":43,"text-anchor":"middle","font-size":11},"text":"N"},
+        {"tag":"text","attrs":{"x":289,"y":43,"text-anchor":"middle","font-size":11},"text":"N"},
+        {"tag":"path","attrs":{"d":"M 58 63 L 108 49 M 285 55 L 299 83","stroke":"#fff","stroke-width":1.2,"fill":"none"}},
+        {"tag":"path","attrs":{"d":"M 18 57 H 80 M 73 53 L 80 57 L 73 61 M 342 74 H 292 M 299 70 L 292 74 L 299 78","stroke":"#ffd36a","stroke-width":2,"fill":"none"}},
+        {"tag":"path","attrs":{"d":"M 18 87 H 52 M 46 83 L 52 87 L 46 91 M 342 98 H 300 M 306 94 L 300 98 L 306 102","stroke":"#ffd36a","stroke-width":2,"fill":"none"}},
+        {"tag":"circle","attrs":{"cx":80,"cy":57,"r":2.7,"fill":"#fff"}},
+        {"tag":"circle","attrs":{"cx":292,"cy":74,"r":2.7,"fill":"#fff"}},
+        {"tag":"text","attrs":{"x":89,"y":151,"text-anchor":"middle","font-size":13},"text":{"de":"Sommer im Süden","en":"Summer in the south","fr":"Été au sud"}},
+        {"tag":"text","attrs":{"x":263,"y":151,"text-anchor":"middle","font-size":13},"text":{"de":"Sommer im Norden","en":"Summer in the north","fr":"Été au nord"}}
+      ]
+    },
     "gravitational-constant": {
       caption:{"de":"Zwei Massen ziehen gleich stark aneinander: Die Pfeile zeigen die Kraftrichtungen. r ist der Abstand ihrer Mittelpunkte. Kugeln und Kraftpfeile sind schematisch; doppelter Abstand würde die Kraft auf ein Viertel verringern.","en":"Two masses pull equally strongly on each other; arrows show force directions. r is their centre-to-centre distance. Spheres and arrows are schematic; doubling distance would reduce the force to a quarter.","fr":"Deux masses s’attirent avec la même intensité ; les flèches indiquent les directions. r est la distance entre leurs centres. Sphères et flèches schématiques ; doubler la distance diviserait la force par quatre."},
       shapes:[

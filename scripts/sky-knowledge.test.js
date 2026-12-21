@@ -10,10 +10,10 @@ for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphi
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
 const cyclicIndex = realm.window.PLANETENUHR_KNOWLEDGE.cyclicIndex;
-test('69 reviewed entries have unique ids, supported categories and complete language packs', () => {
-  assert.equal(entries.length, 69);
+test('71 reviewed entries have unique ids, supported categories and complete language packs', () => {
+  assert.equal(entries.length, 71);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
-  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',10],['star',14],['extreme',4],['material',3],['life',6],['cosmology',8],['physics',2]]) {
+  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',12],['star',14],['extreme',4],['material',3],['life',6],['cosmology',8],['physics',2]]) {
     assert.equal(entries.filter(entry => entry.kind === kind).length, count);
   }
   for (const entry of entries) {
@@ -57,15 +57,18 @@ test('all moon orientation rules carry visible caveats and own wording is marked
   assert.equal(entries.find(entry => entry.id === 'galilean-moons').original.text, 'I Eat Green Carrots.');
 });
 test('fixed sequence wraps in both directions and rejects invalid input', () => {
-  assert.equal(cyclicIndex(3, 1, 69), 4);
-  assert.equal(cyclicIndex(3, -1, 69), 2);
-  assert.equal(cyclicIndex(0, -1, 69), 68);
-  assert.equal(cyclicIndex(68, 1, 69), 0);
-  assert.equal(cyclicIndex(0, -139, 69), 68);
-  assert.equal(cyclicIndex(68, 139, 69), 0);
+  const count = entries.length;
+  const last = count - 1;
+  const twoRoundsPlusOne = 2 * count + 1;
+  assert.equal(cyclicIndex(3, 1, count), 4);
+  assert.equal(cyclicIndex(3, -1, count), 2);
+  assert.equal(cyclicIndex(0, -1, count), last);
+  assert.equal(cyclicIndex(last, 1, count), 0);
+  assert.equal(cyclicIndex(0, -twoRoundsPlusOne, count), last);
+  assert.equal(cyclicIndex(last, twoRoundsPlusOne, count), 0);
   assert.equal(cyclicIndex(0, -1, 1), 0);
   assert.equal(cyclicIndex(0, 1, 1), 0);
-  for (const args of [[0, 1, 0], [0, 1, -1], [0, 1, 1.5], [NaN, 1, 69], [0, 0.5, 69], ['0', 1, 69]]) {
+  for (const args of [[0, 1, 0], [0, 1, -1], [0, 1, 1.5], [NaN, 1, count], [0, 0.5, count], ['0', 1, count]]) {
     assert.equal(cyclicIndex(...args), -1);
   }
 });
