@@ -1,0 +1,58 @@
+@font-face {font-family:Source;src:url(/node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2)}
+@font-face {font-family:Source;font-weight:700;src:url(/node_modules/@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2)}
+@font-face {font-family:Bodoni;src:url(/node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2)}
+@font-face {font-family:Logo;src:url(/assets/vendor/katex-0.18.0/fonts/KaTeX_SansSerif-Bold.ttf)}
+@page {size:148mm 210mm;margin:0}
+* {box-sizing:border-box}
+body {margin:0;color:#101e32;font:12pt/1.26 Source,sans-serif;--font-note:13px;--blue:#17567d;--gold:#ffbf5d}
+.sheet {width:148mm;height:209.9mm;break-after:page;padding:10mm 13mm;display:flex;flex-direction:column;position:relative}
+.sheet:last-child {break-after:auto}
+.cover {background:#081528;color:white;text-align:center;padding:12mm 11mm 10mm;justify-content:space-between}
+.art,.art svg {position:absolute;inset:0;width:100%;height:100%}
+.cover header,.signature {position:relative}
+.cover b {font-size:10pt;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}
+h1 {font:48pt/1.1 Bodoni;letter-spacing:-.06em;margin:5mm -7mm 2mm}
+.cover p {font-size:15pt;margin:0;color:#c3daf3}
+.signature,article:not(.cover)>header,footer {display:flex;justify-content:space-between;align-items:center}
+.signature {border-top:.5pt solid #6691b3;padding-top:5mm;font-size:11pt;color:#c3daf3}
+.signature strong {font:21pt Logo;color:white}
+article:not(.cover)>header {font-size:9pt;letter-spacing:.12em;text-transform:uppercase;border-bottom:.6pt solid #193451;padding-bottom:2.5mm;color:var(--blue)}
+section {flex:1;min-height:0;margin:5mm 0}
+h2,h3,figure,p,blockquote,dl,dd {margin:0}
+h2 {font: bold 22pt/1.05 Source;letter-spacing:-.02em;text-wrap:balance}
+.entry {display:grid;gap:3.3mm;grid-template-columns:100%;font-size:13pt}
+blockquote {font:19pt/1.1 Bodoni;color:var(--blue)}
+.subtitle,.closing {color:var(--blue);font-weight:bold;font-size:.95em}
+figure .knowledge-drawing {max-width:none;border-radius:0;font-family:Arial,sans-serif}
+figure .knowledge-drawing-portrait {width:66mm}
+figcaption {font-size:9.5pt;line-height:1.16;margin-top:2mm;color:#445469}
+aside,small {font-size:10.5pt;color:#40526a}
+aside {padding-left:3mm;border-left:2pt solid var(--gold)}
+dl {font-size:.94em}
+dl div {display:grid;grid-template-columns:13mm 1fr}
+dt {font-weight:bold;color:var(--blue)}
+.compact .entry {gap:2.4mm;font-size:11.5pt}
+.compact h2 {font-size:19pt}
+.compact aside,.compact small {font-size:9.7pt}
+.compact figure .knowledge-drawing:not(.knowledge-drawing-portrait) {width:103mm}
+footer {border-top:.6pt solid #8e9bac;font-size:9.5pt;padding-top:2mm;min-height:9mm}
+footer strong {font-size:13pt}
+a {color:var(--blue);text-decoration:none}
+nav {display:flex;gap:3mm;align-items:center}
+.row {display:grid;grid-template-columns:8mm 1fr 8mm;font-size:10.7pt;line-height:1.15;gap:1mm;align-items:baseline;color:#101e32}
+.row strong {text-align:right;color:var(--blue)}
+.row,.source {padding:1.6mm 0;border-bottom:.4pt solid #c8d2de}
+section>h2 {margin-bottom:4mm;font:24pt Bodoni}
+.source a {display:block;font-size:10pt;line-height:1.23;overflow-wrap:anywhere}
+.source .back {font-size:11pt;color:#101e32;font-weight:bold}
+.imprint {text-align:center;align-items:center;justify-content:center}
+.imprint h2 {font:32pt Bodoni;margin-bottom:8mm}
+.imprint h3 {font-size:17pt}
+.imprint p {margin-top:7mm}
+.imprint img {width:42mm;margin:12mm auto 1mm}
+.imprint .support {margin-top:8mm;font-weight:bold;border-bottom:2pt solid var(--gold)}
+.dense .entry {gap:1.75mm;font-size:11pt;line-height:1.18}
+.dense figure .knowledge-drawing-portrait {width:53mm}
+.dense figcaption,.dense aside {font-size:9.25pt}
+.dense figure .knowledge-drawing:not(.knowledge-drawing-portrait) {width:99mm}
+

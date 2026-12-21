@@ -4,7 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const sharp = require('sharp');
 const { test } = require('node:test');
-const { buildOgImages } = require('./build-og-images');
+const { buildOgImages, readSourceSvg } = require('./build-og-images');
 
 /** Creates an isolated SVG/config fixture and registers its cleanup.
  * @param {import('node:test').TestContext} context Test cleanup owner.
@@ -83,4 +83,30 @@ test('OG metadata and publication use the configured 1200 by 630 JPEG', async ()
   assert.match(html, /property="og:image:height" content="630"/);
   const workflow = await fs.readFile(path.join(root, '.github/workflows/planetenuhr-pages.yml'), 'utf8');
   assert.match(workflow, /npm ci[\s\S]*npm run build[\s\S]*cp image_og.jpg "\$RUNNER_TEMP\/site\/image_og.jpg"/);
+});
+
+/** Verify the shared OG and book artwork. No arguments. @returns {Promise<void>} Completed checks. */
+test('cover artwork uses all eight original SVG discs and both ring systems', async () => {
+  const root = path.resolve(__dirname, '..');
+  const config = require('../config/og-image.config.json');
+  const svg = await readSourceSvg(root, config);
+  const planets = [...svg.matchAll(/data-planet="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(planets.sort(), ['earth','jupiter','mars','mercury','neptune','saturn','uranus','venus']);
+  assert.equal(svg.match(/data-body-disc/g).length, 8);
+  assert.equal(svg.match(/class="body-ring"/g).length, 4);
+  assert.match(svg, /data-earth-shadow="" display="none"/);
+  const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const [, ref] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref), ref);
+});
+
+/** Check that broken layout slots fail before rendering. @param {object} context Fixture lifetime. @returns {Promise<void>} Completed checks. */
+test('OG artwork rejects missing or repeated planet slots', async context => {
+  const root = await createFixture(context);
+  const config = {source:'source.svg', bodyTemplates:'planets.html'};
+  const slot = '<g data-planet="mars" transform="translate(0 0)" data-radius="15"></g>';
+  await fs.writeFile(path.join(root, config.bodyTemplates), '<template id="marsGlobeTemplate"><svg><circle data-body-disc cx="64" cy="64" r="55"/></svg></template>');
+  await assert.rejects(readSourceSvg(root, config), /Expected eight planets/);
+  await fs.writeFile(path.join(root, config.source), '<svg>' + slot + slot + '</svg>');
+  await assert.rejects(readSourceSvg(root, config), /Invalid OG planet slot: mars/);
 });

@@ -38,10 +38,18 @@ jobs:
         run: npm run build
         env:
           TZ: Europe/Berlin
+      - name: Build A5 books, download page and social preview
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          npm run build:book
+          npm run test:book
       - name: Stage the committed static site
         run: |
           mkdir "$RUNNER_TEMP/site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+          cp -R books "$RUNNER_TEMP/site/books"
+          cp assets/images/planetenuhr-og.svg "$RUNNER_TEMP/site/assets/images/planetenuhr-og.svg"
           cp image_og.jpg "$RUNNER_TEMP/site/image_og.jpg"
       - name: Fetch the next seven days
         if: github.event_name != 'push'

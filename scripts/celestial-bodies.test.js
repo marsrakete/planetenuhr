@@ -20,6 +20,20 @@ test('all registered SVG templates live in the shared local HTML file', () => {
   const templates = fs.readFileSync(path.join(root,'templates/celestial-bodies.html'),'utf8');
   const expected = [...new Set(Object.values(realm.window.PLANETENUHR_BODY_CONFIG).map(body => body.template))];
   const defined = [...templates.matchAll(/<template id="([^"]+)">/g)].map(match => match[1]);
+  assert.equal(expected.length, Object.keys(realm.window.PLANETENUHR_BODY_CONFIG).length);
+  for (const [key, body] of Object.entries(realm.window.PLANETENUHR_BODY_CONFIG)) {
+    assert.equal(body.template, key + 'GlobeTemplate');
+    const template = templates.split('<template id="' + body.template + '">')[1].split('</template>')[0];
+    assert.equal(template.match(/data-body-disc/g).length, 1, key);
+    if (key === 'saturn' || key === 'uranus') {
+      const layers = template.split('class="body-ring"');
+      assert.equal(layers.length, 3);
+      assert.match(layers[1], /data-body-disc/);
+    }
+    if (key === 'moon') {
+      assert.match(template, /data-moon-surface[\s\S]*data-mare="Imbrium"[\s\S]*data-moon-shadow/);
+    }
+  }
   assert.deepEqual(defined.sort(),expected.sort());
   for (const id of expected) assert.ok(!html.includes('id="' + id + '"'),id);
   assert.match(html, /data-template-url="templates\/celestial-bodies\.html\?v=/);

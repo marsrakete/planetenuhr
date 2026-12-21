@@ -487,29 +487,30 @@ window.PLANETENUHR_MNEMONICS = {
       "texts": {
         "de": {
           "title": "Jupiters vier große Monde",
-          "explanation": "I–E–G–C: Io, Europa, Ganymed, Callisto. Das ist die Reihenfolge der Bahnen nach wachsendem Abstand zu Jupiter, nicht ihre momentane Anordnung im Teleskop.",
-          "subtitle": "Ich esse grüne Karotten."
+          "explanation": "I–E–G–K: Io, Europa, Ganymed, Kallisto. Das ist die Reihenfolge der Bahnen nach wachsendem Abstand zu Jupiter, nicht ihre momentane Anordnung im Teleskop.",
+          "mnemonic": "Ich esse grüne Karotten."
         },
         "en": {
           "title": "Jupiter’s four large moons",
-          "explanation": "I–E–G–C: Io, Europa, Ganymede, Callisto. This is their orbital order outward from Jupiter, not their momentary arrangement in a telescope."
+          "explanation": "I–E–G–C: Io, Europa, Ganymede, Callisto. This is their orbital order outward from Jupiter, not their momentary arrangement in a telescope.",
+          "mnemonic": "I Eat Green Carrots."
         },
         "fr": {
           "title": "Les quatre grandes lunes de Jupiter",
           "explanation": "I–E–G–C : Io, Europe, Ganymède, Callisto. C’est l’ordre des orbites en s’éloignant de Jupiter, pas leur disposition à un instant donné au télescope.",
-          "subtitle": "Je mange des carottes vertes."
+          "mnemonic": "Il est grand, Charles !"
         }
       },
       "sources": [
         {
           "label": "Swarthmore College · Jupiter’s Moons",
           "url": "https://astro.swarthmore.edu/astro1/labs/Astro1_S14_lab3_Jupiters_Moons_update.pdf"
+        },
+        {
+          "label": "Wikilivres · Liste de mnémoniques",
+          "url": "https://fr.wikibooks.org/wiki/Liste_de_mn%C3%A9moniques#Ordre_des_quatre_lunes_principales_de_Jupiter"
         }
-      ],
-      "original": {
-        "language": "en",
-        "text": "I Eat Green Carrots."
-      }
+      ]
     },
     {
       "id": "moon-quarters-fr",

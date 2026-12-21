@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <link rel="stylesheet" href="/css/shared/celestial-bodies.css">
+  <link rel="stylesheet" href="/css/cards/sky-knowledge.css">
+  <link rel="stylesheet" href="/scripts/book/book.css">
+</head>
+<body>
+  <main></main>
+  <template id="cover">
+    <article class="sheet cover">
+      <div class="art"></div>
+      <header><b></b><h1></h1><p></p></header>
+      <div class="signature"><strong>Planetenuhr</strong><span></span></div>
+    </article>
+  </template>
+  <template id="page">
+    <article class="sheet">
+      <header><span></span><b></b></header>
+      <section></section>
+      <footer><nav></nav><strong></strong></footer>
+    </article>
+  </template>
+  <template id="entry">
+    <div class="entry">
+      <h2></h2>
+      <blockquote hidden></blockquote>
+      <div class="subtitle" hidden></div>
+      <figure><div data-knowledge-drawing></div><figcaption></figcaption></figure>
+      <p class="explanation"></p>
+      <dl hidden></dl>
+      <p class="closing" hidden></p>
+      <aside hidden></aside>
+      <small hidden></small>
+    </div>
+  </template>
+  <template id="row"><a class="row"><b></b><span></span><strong></strong></a></template>
+  <template id="source"><div class="source"><a class="back"></a></div></template>
+  <template id="link"><a></a></template>
+  <template id="heading"><h2></h2></template>
+  <template id="fact"><div><dt></dt><dd></dd></div></template>
+  <template id="imprint">
+    <article class="sheet imprint">
+      <h2></h2><h3></h3><div class="issue"></div>
+      <p></p><a href="mailto:millux@marsrakete.de">millux@marsrakete.de</a>
+      <img alt=""><a class="site"></a><a class="support"></a>
+    </article>
+  </template>
+  <script src="/js/data/mnemonics-config.js"></script>
+  <script src="/js/data/translations.js"></script>
+  <script src="/js/data/celestial-bodies-config.js"></script>
+  <script src="/js/data/sky-knowledge-graphics-config.js"></script>
+  <script src="/js/shared/celestial-bodies.js"></script>
+  <script src="/js/shared/spacecraft-visuals.js"></script>
+  <script src="/js/shared/sky-knowledge-graphics.js"></script>
+  <script src="/scripts/book/layout.js"></script>
+</body>
+</html>

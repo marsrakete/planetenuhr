@@ -167,30 +167,6 @@
   background:linear-gradient(180deg,#fbfdff,#f3f8ff);
 }
 
-.conjunction-calc-diagram [data-planet="mars"] .body-disc {
-  fill:var(--conjunction-mars-fill);
-}
-
-.conjunction-calc-diagram [data-planet="mars"] .body-craters {
-  fill:#733829;
-}
-
-.conjunction-calc-diagram [data-planet="jupiter"] .body-disc {
-  fill:var(--conjunction-jupiter-fill);
-}
-
-.conjunction-calc-diagram [data-planet="jupiter"] .body-bands {
-  stroke:#955f4c;
-  stroke-width:1.2;
-  opacity:.45;
-}
-
-.conjunction-calc-diagram [data-planet="jupiter"] .body-spot {
-  fill:#ad5544;
-  stroke:#ebba94;
-  stroke-width:.7;
-}
-
 .conjunction-calc-diagram svg text {
   fill:var(--fg);
   font:14px var(--font-family);

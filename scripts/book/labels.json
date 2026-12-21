@@ -1,0 +1,17 @@
+{
+  "de": {
+    "kicker": "Astronomie entdecken", "subtitle": "{n} kleine Entdeckungen im Universum",
+    "edition": "Ausgabe vom {date}", "contents": "Inhaltsverzeichnis", "sources": "Quellen",
+    "imprint": "Impressum", "support": "Planetenuhr auf Ko-Fi unterstützen", "page": "S."
+  },
+  "en": {
+    "kicker": "Discover astronomy", "subtitle": "{n} discoveries in the universe",
+    "edition": "Edition of {date}", "contents": "Contents", "sources": "Sources",
+    "imprint": "Publication details", "support": "Support Planetenuhr on Ko-Fi", "page": "p."
+  },
+  "fr": {
+    "kicker": "Découvrir l’astronomie", "subtitle": "{n} découvertes dans l’Univers",
+    "edition": "Édition du {date}", "contents": "Sommaire", "sources": "Sources",
+    "imprint": "Mentions légales", "support": "Soutenir Planetenuhr sur Ko-Fi", "page": "p."
+  }
+}

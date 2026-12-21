@@ -90,8 +90,6 @@ window.PLANETENUHR_CONJUNCTION_CARD = (() => {
         const marker = ray.getAttribute('marker-end');
         ray.setAttribute('marker-end', marker.slice(0, -1) + suffix + ')');
       });
-      figure.style.setProperty('--conjunction-mars-fill', 'url(#conjunctionMarsSurface' + suffix + ')');
-      figure.style.setProperty('--conjunction-jupiter-fill', 'url(#conjunctionJupiterClouds' + suffix + ')');
       figure.querySelector('title').textContent = t.conjunction_calc_diagram_title + ' · ' + eventLabel;
       figure.querySelector('desc').textContent = t.conjunction_calc_diagram_desc;
       options.bodyVisuals.mount(figure.querySelector('[data-conjunction-globe="earth"]'), 'earth');

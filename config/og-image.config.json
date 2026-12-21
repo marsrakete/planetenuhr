@@ -1,5 +1,7 @@
 {
-  "source": "assets/images/planetenuhr-og.svg",
+  "source": "templates/planetenuhr-og.svg",
+  "bodyTemplates": "templates/celestial-bodies.html",
+  "svgOutput": "assets/images/planetenuhr-og.svg",
   "render": {
     "width": 1200,
     "height": 630,

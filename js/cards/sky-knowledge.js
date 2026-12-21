@@ -134,13 +134,14 @@ window.PLANETENUHR_KNOWLEDGE = (() => {
       nextButton.setAttribute('aria-label', labels.knowledge_next);
       document.getElementById('knowledgeSourceLabel').textContent = labels.knowledge_sources;
       title.textContent = copy.title;
-      quote.hidden = !entry.original;
-      subtitle.hidden = !copy.subtitle || entry.original?.language === language;
-      subtitle.textContent = copy.subtitle || '';
-      if (entry.original) {
-        quote.textContent = entry.original.text;
+      quote.textContent = copy.mnemonic || entry.original?.text || '';
+      quote.lang = language;
+      if (!copy.mnemonic && entry.original) {
         quote.lang = entry.original.language;
       }
+      quote.hidden = !quote.textContent;
+      subtitle.textContent = copy.subtitle || '';
+      subtitle.hidden = Boolean(copy.mnemonic) || !copy.subtitle || entry.original?.language === language;
       explanation.textContent = copy.explanation;
       renderFacts(copy);
       relatedLabel.textContent = labels.knowledge_related;

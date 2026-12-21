@@ -1,0 +1,29 @@
+{
+  "de": {
+    "language":"Deutsch", "languages":"Sprache", "kicker":"Astronomie entdecken",
+    "intro":"{n} kleine Entdeckungen im Universum. Kostenlos als PDF im Format DIN A5.",
+    "pages":"Seiten", "download":"PDF herunterladen", "open":"PDF öffnen",
+    "look":"Ein Blick ins Buch", "instruction":"Wähle eine Seite zum Vergrößern.",
+    "free":"Die Planetenuhr und das Buch sind kostenlos. Wenn dir beides gefällt, kannst du das Projekt unterstützen.",
+    "coffee":"Auf Ko-Fi unterstützen", "home":"Zur Planetenuhr", "contact":"Impressum und Kontakt",
+    "close":"Schließen", "alt":"Die drei Buchausgaben auf Deutsch, Englisch und Französisch"
+  },
+  "en": {
+    "language":"English", "languages":"Language", "kicker":"Discover astronomy",
+    "intro":"{n} discoveries in the universe. Download the free A5 PDF.",
+    "pages":"pages", "download":"Download PDF", "open":"Open PDF",
+    "look":"Inside the book", "instruction":"Select a page to enlarge it.",
+    "free":"Planetenuhr and the book are free. If you enjoy them, you can support the project.",
+    "coffee":"Support on Ko-Fi", "home":"Go to Planetenuhr", "contact":"Publication details and contact",
+    "close":"Close", "alt":"The German, English and French editions of the book"
+  },
+  "fr": {
+    "language":"Français", "languages":"Langue", "kicker":"Découvrir l’astronomie",
+    "intro":"{n} découvertes dans l’Univers. Téléchargez gratuitement le PDF au format A5.",
+    "pages":"pages", "download":"Télécharger le PDF", "open":"Ouvrir le PDF",
+    "look":"Feuilleter le livre", "instruction":"Sélectionnez une page pour l’agrandir.",
+    "free":"Planetenuhr et le livre sont gratuits. S’ils vous plaisent, vous pouvez soutenir le projet.",
+    "coffee":"Soutenir sur Ko-Fi", "home":"Accéder à Planetenuhr", "contact":"Mentions légales et contact",
+    "close":"Fermer", "alt":"Les éditions allemande, anglaise et française du livre"
+  }
+}

@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { Resvg } = require("@resvg/resvg-js");
+const { parseFragment, serialize } = require("parse5");
 const sharp = require("sharp");
 
 const DEFAULT_RENDER_WIDTH = 1200;
@@ -27,17 +28,75 @@ async function readConfig(rootDir) {
   return JSON.parse(rawConfig);
 }
 
-/**
- * Reads the configured SVG source file for OG rendering.
- * @param {string} rootDir - Absolute repository root path.
- * @param {object} config - Parsed OG image config.
- * @returns {Promise<string>} SVG source as UTF-8 text.
+/** Find a named attribute in a parsed element.
+ * @param {object} element Parsed HTML or SVG node.
+ * @param {string} name Attribute name.
+ * @returns {string|undefined} Value, including empty boolean attributes.
  */
-async function readSourceSvg(rootDir, config) {
-  const sourcePath = path.join(rootDir, config.source);
-  return await fs.readFile(sourcePath, "utf8");
+function attribute(element, name) {
+  return element.attrs?.find(item => item.name === name)?.value;
 }
 
+/** Find a marked planet disc or a nested lighting layer.
+ * @param {object} node Root of the SVG fragment.
+ * @param {string} name Marker attribute.
+ * @returns {object|undefined} First matching node.
+ */
+function findMarked(node, name) {
+  if (attribute(node, name) !== undefined) return node;
+  for (const child of node.childNodes || []) {
+    const match = findMarked(child, name);
+    if (match) return match;
+  }
+}
+
+/** Fill the OG layout with the app's original planet layers, including rings outside the disc.
+ * @param {string} layout SVG layout containing one slot per planet.
+ * @param {string} templates Shared HTML body templates.
+ * @returns {string} Standalone SVG used by the JPEG and book builds.
+ */
+function composePlanets(layout, templates) {
+  const document = parseFragment(layout);
+  const scene = document.childNodes.find(node => node.tagName === 'svg');
+  const bodies = parseFragment(templates).childNodes.filter(node => node.tagName === 'template');
+  const used = new Set();
+  for (const slot of scene.childNodes) {
+    const key = attribute(slot, 'data-planet');
+    if (!key) continue;
+    const template = bodies.find(node => attribute(node, 'id') === key + 'GlobeTemplate');
+    const svg = template?.content.childNodes.find(node => node.tagName === 'svg');
+    const radius = Number(attribute(slot, 'data-radius'));
+    if (!svg || used.has(key) || !Number.isFinite(radius) || radius <= 0) {
+      throw new Error('Invalid OG planet slot: ' + key);
+    }
+    used.add(key);
+    const disc = findMarked(svg, 'data-body-disc');
+    if (!disc) throw new Error('Missing planet disc: ' + key);
+    const cx = Number(attribute(disc, 'cx'));
+    const cy = Number(attribute(disc, 'cy'));
+    const scale = radius / Number(attribute(disc, 'r'));
+    if (!Number.isFinite(cx + cy + scale) || scale <= 0) throw new Error('Invalid planet geometry: ' + key);
+    const shadow = findMarked(svg, 'data-earth-shadow');
+    if (shadow) shadow.attrs.push({name:'display', value:'none'});
+    const position = slot.attrs.find(item => item.name === 'transform');
+    position.value += ' scale(' + scale + ') translate(' + (-cx) + ' ' + (-cy) + ')';
+    slot.childNodes = svg.childNodes;
+  }
+  if (used.size !== 8) throw new Error('Expected eight planets in the OG layout');
+  return serialize(document);
+}
+
+/** Load a standalone fixture or compose the production SVG from its layout and body templates.
+ * @param {string} rootDir Absolute project root.
+ * @param {object} config OG build configuration.
+ * @returns {Promise<string>} Complete SVG markup.
+ */
+async function readSourceSvg(rootDir, config) {
+  const layout = await fs.readFile(path.join(rootDir, config.source), 'utf8');
+  if (!config.bodyTemplates) return layout;
+  const templates = await fs.readFile(path.join(rootDir, config.bodyTemplates), 'utf8');
+  return composePlanets(layout, templates);
+}
 /**
  * Builds normalized render settings from config defaults.
  * @param {object} config - Parsed OG image config.
@@ -176,6 +235,9 @@ async function buildOgImages(rootDir = getRootDir()) {
 
   await assertRenderedSize(pngBuffer, renderSettings);
 
+  if (config.svgOutput) {
+    await fs.writeFile(path.join(rootDir, config.svgOutput), svg, "utf8");
+  }
   const outputs = getOutputs(config);
   for (const output of outputs) {
     await writeOutputFile(rootDir, output, pngBuffer);
@@ -194,7 +256,7 @@ function handleBuildError(error) {
   process.exitCode = 1;
 }
 
-module.exports = { buildOgImages };
+module.exports = { buildOgImages, readSourceSvg };
 
 if (require.main === module) {
   buildOgImages().catch(handleBuildError);

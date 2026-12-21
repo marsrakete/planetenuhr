@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="940" viewBox="0 0 1600 940" fill="none">
+  <defs>
+    <pattern id="stars" width="347" height="281" patternUnits="userSpaceOnUse" fill="#bbd9ff">
+      <circle cx="73" cy="43" r="1.2"/><circle cx="235" cy="133" r="1"/><circle cx="135" cy="268" r=".7"/>
+      <circle cx="29" cy="177" r=".8"/><circle cx="192" cy="100" r=".9"/><circle cx="85" cy="230" r="1.2"/>
+      <circle cx="300" cy="32" r=".6"/><circle cx="283" cy="225" r="1.4"/><circle cx="160" cy="167" r=".6"/>
+    </pattern>
+    <radialGradient id="glow"><stop stop-color="#88bfff" stop-opacity=".85"/><stop offset="1" stop-color="#5184e2" stop-opacity="0"/></radialGradient>
+    <g id="star"><circle r="13" fill="url(#glow)"/><path d="M-7 0H7M0-7V7" stroke="#bfdcff"/><circle r="2" fill="white"/></g>
+  </defs>
+  <rect width="1600" height="940" fill="url(#stars)" opacity=".55"/>
+  <g transform="rotate(-16 800 520)" stroke="#92bbef">
+    <ellipse cx="800" cy="520" rx="960" ry="330" opacity=".14"/>
+    <ellipse cx="800" cy="520" rx="1060" ry="385" opacity=".19" stroke-dasharray="2 9"/>
+    <ellipse cx="800" cy="520" rx="1180" ry="444" opacity=".11"/>
+  </g>
+  <use href="#star" x="250" y="270"/><use href="#star" x="1310" y="142"/>
+  <use href="#star" x="1460" y="470"/><use href="#star" x="117" y="628"/>
+</svg>

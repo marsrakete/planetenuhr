@@ -54,7 +54,21 @@ test('all moon orientation rules carry visible caveats and own wording is marked
   }
   assert.equal(entries.filter(entry => entry.ownWording).length, 3);
   assert.equal(entries.find(entry => entry.id === 'planet-order-fr').original.language, 'fr');
-  assert.equal(entries.find(entry => entry.id === 'galilean-moons').original.text, 'I Eat Green Carrots.');
+});
+/** Checks local mnemonics against the moon order without subtitles. No parameters. @returns {void} */
+test('Galilean moons use a matching mnemonic in each language', () => {
+  const entry = entries.find(item => item.id === 'galilean-moons');
+  assert.equal(entry.original, undefined);
+  for (const [language, phrase, order] of [
+    ['de', 'Ich esse grüne Karotten.', 'I–E–G–K: Io, Europa, Ganymed, Kallisto.'],
+    ['en', 'I Eat Green Carrots.', 'I–E–G–C: Io, Europa, Ganymede, Callisto.'],
+    ['fr', 'Il est grand, Charles !', 'I–E–G–C : Io, Europe, Ganymède, Callisto.']
+  ]) {
+    const copy = entry.texts[language];
+    assert.equal(copy.mnemonic, phrase);
+    assert.ok(copy.explanation.startsWith(order));
+    assert.equal(copy.subtitle, undefined);
+  }
 });
 test('fixed sequence wraps in both directions and rejects invalid input', () => {
   const count = entries.length;

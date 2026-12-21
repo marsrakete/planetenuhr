@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Planetenuhr – Dein Blick ins Universum.</title>
+  <desc id="description">Leuchtende Sonne mit stilisierten Planetenbahnen auf dunkelblauem Sternenhimmel, daneben der Titel Planetenuhr und die Bereiche Himmel, Sonnensystem, Raumfahrt und Kalender sowie Planeten, Sternbilder und Himmelswissen. Schematische Darstellung ohne aktuelle Planetenpositionen.</desc>
+  <defs>
+    <style>
+      @font-face { font-family: KaTeX_SansSerif; src: url('../vendor/katex-0.18.0/fonts/KaTeX_SansSerif-Regular.ttf'); }
+      @font-face { font-family: KaTeX_SansSerif; font-weight: 700; src: url('../vendor/katex-0.18.0/fonts/KaTeX_SansSerif-Bold.ttf'); }
+      text { font-family: KaTeX_SansSerif, sans-serif; }
+    </style>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#07101e"/>
+      <stop offset=".55" stop-color="#0a1c35"/>
+      <stop offset="1" stop-color="#122c49"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#6385bc" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#6385bc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunHalo">
+      <stop stop-color="#ffc559" stop-opacity=".45"/>
+      <stop offset=".4" stop-color="#ffa943" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffa943" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".35" cy=".3" r=".75">
+      <stop stop-color="#fff5b7"/>
+      <stop offset=".5" stop-color="#ffd468"/>
+      <stop offset="1" stop-color="#f79a35"/>
+    </radialGradient>
+    <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <!-- A soft diagonal band suggests the Milky Way without competing with the title. -->
+  <ellipse cx="937" cy="263" rx="520" ry="118" transform="rotate(53 937 263)" fill="url(#haze)"/>
+  <ellipse cx="1000" cy="263" rx="440" ry="60" transform="rotate(53 1000 263)" fill="url(#haze)"/>
+  <g fill="#d5e5ff" opacity=".55">
+    <circle cx="48" cy="56" r="1.3"/><circle cx="187" cy="87" r="1"/>
+    <circle cx="389" cy="52" r="1.5"/><circle cx="540" cy="114" r="1"/>
+    <circle cx="576" cy="40" r="1.4"/><circle cx="653" cy="194" r="1.1"/>
+    <circle cx="1092" cy="55" r="1.3"/><circle cx="1164" cy="125" r="1.8"/>
+    <circle cx="1142" cy="299" r="1.3"/><circle cx="1180" cy="439" r="1"/>
+    <circle cx="1080" cy="571" r="1.6"/><circle cx="943" cy="603" r="1"/>
+    <circle cx="664" cy="564" r="1.4"/><circle cx="553" cy="508" r="1"/>
+    <circle cx="443" cy="578" r="1.4"/><circle cx="268" cy="558" r="1"/>
+    <circle cx="54" cy="532" r="1.3"/><circle cx="40" cy="335" r="1"/>
+    <circle cx="601" cy="363" r="1.2"/><circle cx="708" cy="392" r="1"/>
+    <circle cx="993" cy="89" r="1"/><circle cx="1003" cy="401" r="1.3"/>
+    <circle cx="886" cy="131" r="1"/><circle cx="1116" cy="385" r="1"/>
+  </g>
+
+  <!-- A blue constellation recalls the dashboard's vector star charts. -->
+  <path d="M670 100 L717 124 L758 84 L799 122 L845 99 M717 124 L729 168" fill="none" stroke="#6baaff" stroke-width="1.7" opacity=".65"/>
+  <g fill="#78b6ff" filter="url(#starGlow)" opacity=".7">
+    <circle cx="670" cy="100" r="4"/><circle cx="717" cy="124" r="4"/>
+    <circle cx="758" cy="84" r="4"/><circle cx="799" cy="122" r="4"/>
+    <circle cx="845" cy="99" r="4"/><circle cx="729" cy="168" r="4"/>
+  </g>
+  <g fill="#b9d9ff">
+    <circle cx="670" cy="100" r="2.5"/><circle cx="717" cy="124" r="3"/>
+    <circle cx="758" cy="84" r="3.5"/><circle cx="799" cy="122" r="2.5"/>
+    <circle cx="845" cy="99" r="3"/><circle cx="729" cy="168" r="2.5"/>
+  </g>
+
+  <!-- Schematic orbital clock: sizes and distances are intentionally illustrative. -->
+  <g transform="translate(895 315)" fill="none">
+    <circle r="270" stroke="#83b7e9" stroke-opacity=".16"/>
+    <circle r="260" stroke="#a6cbf5" stroke-opacity=".3" stroke-width="5" stroke-dasharray="1 26.227"/>
+    <circle r="232" stroke="#84b6ea" stroke-opacity=".36"/>
+    <circle r="182" stroke="#84b6ea" stroke-opacity=".4"/>
+    <circle r="126" stroke="#84b6ea" stroke-opacity=".45"/>
+    <circle r="75" stroke="#84b6ea" stroke-opacity=".5"/>
+    <circle r="43" stroke="#84b6ea" stroke-opacity=".35"/>
+    <path d="M0 -270 V-258 M270 0 H258 M0 270 V258 M-270 0 H-258" stroke="#c1dcff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M0 0 L-81 -97 M0 0 L152 -101" stroke="#91b9e8" stroke-opacity=".16"/>
+  </g>
+  <circle cx="895" cy="315" r="113" fill="url(#sunHalo)"/>
+  <circle cx="895" cy="315" r="33" fill="url(#sun)"/>
+  <circle cx="895" cy="315" r="34" fill="none" stroke="#fff0b0" stroke-opacity=".45"/>
+  <!-- The build scales the shared planet templates to these schematic disc radii. -->
+  <g data-planet="mercury" data-radius="5" transform="translate(932 293)"></g>
+  <g data-planet="venus" data-radius="10" transform="translate(864 383)"></g>
+  <circle cx="814" cy="218" r="24" fill="#60baff" opacity=".1"/>
+  <g data-planet="earth" data-radius="21" transform="translate(814 218)"></g>
+  <g data-planet="mars" data-radius="15" transform="translate(969 481)"></g>
+  <g data-planet="jupiter" data-radius="39" transform="translate(1047 214)"></g>
+  <g data-planet="saturn" data-radius="28" transform="translate(766 503)"></g>
+  <g data-planet="uranus" data-radius="10" transform="translate(665 285)"></g>
+  <g data-planet="neptune" data-radius="15" transform="translate(1089 488)"></g>
+
+  <!-- The title keeps generous margins and remains legible in small link cards. -->
+  <rect x="76" y="121" width="34" height="3" rx="1.5" fill="#ffc268"/>
+  <text x="123" y="129" fill="#9cb8db" font-size="16" letter-spacing="3">ASTRONOMIE ENTDECKEN</text>
+  <text x="72" y="226" fill="#f4f8ff" font-size="76" font-weight="700" letter-spacing="-2">Planetenuhr</text>
+  <text x="76" y="304" fill="#d8e6fa" font-size="44">Dein Blick</text>
+  <text x="76" y="357" fill="#d8e6fa" font-size="44">ins Universum.</text>
+  <g id="topics" fill="#a9c5e8" font-size="22">
+    <text x="78" y="433">Himmel</text><circle cx="165" cy="426" r="1.7"/>
+    <text x="180" y="433">Sonnensystem</text><circle cx="338" cy="426" r="1.7"/>
+    <text x="353" y="433">Raumfahrt</text>
+    <text x="78" y="470">Kalender</text><circle cx="175" cy="463" r="1.7"/>
+    <text x="190" y="470">Planeten</text><circle cx="284" cy="463" r="1.7"/>
+    <text x="299" y="470">Sternbilder</text><circle cx="420" cy="463" r="1.7"/>
+    <text x="435" y="470">Himmelswissen</text>
+  </g>
+  <path d="M78 512 H136" stroke="#ffc268" stroke-width="3" stroke-linecap="round"/>
+</svg>

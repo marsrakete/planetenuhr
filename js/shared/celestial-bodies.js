@@ -79,7 +79,8 @@ window.PLANETENUHR_BODY_VISUALS = (() => {
       ids.set(node.id, prefix + node.id);
       node.id = prefix + node.id;
     });
-    svg.querySelectorAll('*').forEach(node => {
+    // Only paint and clip references depend on instance IDs. Skip plain terrain paths.
+    svg.querySelectorAll('[fill^="url(#"], [stroke^="url(#"], [clip-path^="url(#"]').forEach(node => {
       Array.from(node.attributes).forEach(attribute => {
         let value = attribute.value;
         ids.forEach((replacement, original) => {value = value.replaceAll('url(#' + original + ')', 'url(#' + replacement + ')');});
@@ -90,8 +91,6 @@ window.PLANETENUHR_BODY_VISUALS = (() => {
     svg.dataset.body = bodyKey;
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    const planet = svg.querySelector('[data-graphic-planet]');
-    if (planet) planet.dataset.planet = bodyKey;
     update(svg, options);
     return svg;
   }

@@ -189,6 +189,7 @@ function getRequiredFiles() {
     "site.webmanifest",
     "favicon.svg",
     "image_og.jpg",
+    "templates/planetenuhr-og.svg",
     "assets/images/planetenuhr-og.svg",
     "config/og-image.config.json",
     "scripts/build-og-images.js"

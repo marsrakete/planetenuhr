@@ -1,28 +1,28 @@
-/* Shared artwork configuration; geometry lives in HTML templates, colors in CSS. */
+/* Shared artwork configuration; each body has its own SVG template. */
 window.PLANETENUHR_BODY_CONFIG = {
   "mercury": {
-    "template": "planetGlobeTemplate"
+    "template": "mercuryGlobeTemplate"
   },
   "venus": {
-    "template": "planetGlobeTemplate"
+    "template": "venusGlobeTemplate"
   },
   "earth": {
     "template": "earthGlobeTemplate"
   },
   "mars": {
-    "template": "planetGlobeTemplate"
+    "template": "marsGlobeTemplate"
   },
   "jupiter": {
-    "template": "planetGlobeTemplate"
+    "template": "jupiterGlobeTemplate"
   },
   "saturn": {
-    "template": "planetGlobeTemplate"
+    "template": "saturnGlobeTemplate"
   },
   "uranus": {
-    "template": "planetGlobeTemplate"
+    "template": "uranusGlobeTemplate"
   },
   "neptune": {
-    "template": "planetGlobeTemplate"
+    "template": "neptuneGlobeTemplate"
   },
   "moon": {
     "template": "moonGlobeTemplate"

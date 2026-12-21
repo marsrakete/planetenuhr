@@ -167,10 +167,10 @@ async function checkDashboard(browser, url, language, browserZone){
     const moonCardEarth = page.locator('#earthMoonGlobe .earth-globe');
     assert.equal(await earth.locator('[data-earth-shadow]').count(), 1);
     assert.notEqual(await earth.locator('clipPath').getAttribute('id'), await moonCardEarth.locator('clipPath').getAttribute('id'));
-    for (const [planet, gradient] of [['mars', 'conjunctionMarsSurface'], ['jupiter', 'conjunctionJupiterClouds']]) {
-      const disc = diagram.locator('[data-body="' + planet + '"] .body-disc');
+    for (const planet of ['mars', 'jupiter']) {
+      const disc = diagram.locator('[data-body="' + planet + '"] [data-body-disc]');
       const surface = await disc.evaluate(node => ({fill:getComputedStyle(node).fill,width:node.getBoundingClientRect().width}));
-      assert.ok(surface.fill.includes('#' + gradient), planet + ': shaded surface');
+      assert.ok(surface.fill.includes('-' + planet + '-ground'), planet + ': shaded surface');
       assert.ok(surface.width > 10, planet + ': visible globe');
     }
     const multipleConjunctions = await page.evaluate(() => {
@@ -1982,7 +1982,7 @@ async function checkMission3D(browser,origin) {
     assert.match(mmxArtwork,/assets\/images\/spacecraft\.svg\?v=[^#]+#mmx$/);
     assert.equal(await page.locator('#idefixProbe use').getAttribute('href'),mmxArtwork);
     const phobosMars = page.locator('#idefixPhobosMars [data-body-disc]');
-    assert.equal(await phobosMars.evaluate(disc => getComputedStyle(disc).fill),'rgb(215, 129, 97)');
+    assert.match(await phobosMars.evaluate(disc => getComputedStyle(disc).fill),/#body-\d+-mars-ground/);
     await mmx.press('Enter');
     await dialog.locator('#idefixTime').waitFor();
     await page.waitForFunction(() => document.querySelector('#spaceMission3DDialog .mission-3d-plane').getTotalLength() > 0);
@@ -2193,8 +2193,8 @@ async function checkPioneerMissions(browser,origin) {
         const mars = mission.locator('.mission-planet[data-planet="mars"]');
         assert.equal(await mars.locator('text').textContent(),'Mars');
         const solarMars = page.locator('[data-solar-marker="mars"] [data-body-disc]');
-        const marsColor = await solarMars.evaluate(disc => getComputedStyle(disc).fill);
-        assert.equal(await mars.locator('[data-body-disc]').evaluate(disc => getComputedStyle(disc).fill),marsColor);
+        const marsColor = await solarMars.evaluate(disc => getComputedStyle(disc).fill.replace(/#body-\d+-/, '#'));
+        assert.equal(await mars.locator('[data-body-disc]').evaluate(disc => getComputedStyle(disc).fill.replace(/#body-\d+-/, '#')),marsColor);
         const continents = mission.locator('.mission-planet[data-planet="earth"] .earth-globe path').first();
         assert.match(await continents.evaluate(path => getComputedStyle(path).fill),/#body-\d+-em-earth-land/);
         const earth = mission.locator('.mission-planet[data-planet="earth"] .earth-globe');
@@ -2211,7 +2211,7 @@ async function checkPioneerMissions(browser,origin) {
         const spatialMars = mainPlot.locator('g[data-body="mars"]');
         await spatialMars.waitFor();
         assert.equal(await spatialMars.locator('text').textContent(),'Mars');
-        assert.equal(await spatialMars.locator('[data-body-disc]').evaluate(disc => getComputedStyle(disc).fill),marsColor);
+        assert.equal(await spatialMars.locator('[data-body-disc]').evaluate(disc => getComputedStyle(disc).fill.replace(/#body-\d+-/, '#')),marsColor);
         const spatialEarth = mainPlot.locator('g[data-body="earth"] .earth-globe');
         assert.equal(await spatialEarth.locator('[data-earth-shadow]').evaluate(shadow => getComputedStyle(shadow).display),'none');
         assert.match(await spatialEarth.locator('path').first().evaluate(path => getComputedStyle(path).fill),/#body-\d+-em-earth-land/);
@@ -2721,6 +2721,46 @@ async function checkMoonSystemArtwork(browser, origin){
   try {
     await page.goto(origin + '/?topic=all&lang=de', {waitUntil:'domcontentloaded'});
     await page.locator('#exoplanetComparison circle.exoplanet-planet').first().waitFor({state:'attached'});
+    /** Checks the actual disc, both ring layers and the independently rotating Moon. No parameters. @returns {object} Layout and phase results. */
+    const details = await page.evaluate(() => {
+      const rings = [];
+      for (const key of ['saturn', 'uranus']) {
+        const svg = document.querySelector('#solarSystem svg[data-body="' + key + '"]');
+        const box = svg.viewBox.baseVal;
+        // Chromium includes empty corners of rotated groups in getBBox().
+        // Measure the ring paths themselves in the globe's viewBox coordinates.
+        const paths = svg.querySelectorAll('.body-ring path');
+        let fits = paths.length > 0;
+        for (const path of paths) {
+          const transform = svg.getScreenCTM().inverse().multiply(path.getScreenCTM());
+          const length = path.getTotalLength();
+          for (let step = 0; step <= 128; step++) {
+            const point = path.getPointAtLength(length * step / 128).matrixTransform(transform);
+            if (point.x < box.x || point.y < box.y || point.x > box.x + box.width || point.y > box.y + box.height) {
+              fits = false;
+              break;
+            }
+          }
+        }
+        rings.push({key, halves:svg.querySelectorAll('.body-ring').length, fits});
+      }
+      const art = window.PLANETENUHR_BODY_VISUALS;
+      const moon = art.create('moon', {phase:.25});
+      const shadow = moon.querySelector('[data-moon-shadow]');
+      const terrain = moon.querySelector('[data-moon-surface]');
+      const quarter = shadow.getAttribute('d');
+      art.update(moon, {phase:.25, rotationAngle:90});
+      const stable = shadow.getAttribute('d') === quarter && !terrain.contains(shadow);
+      const rotation = terrain.getAttribute('transform');
+      art.update(moon, {phase:.5});
+      return {rings, stable, rotation, changed:shadow.getAttribute('d') !== quarter};
+    });
+    for (const ring of details.rings) {
+      assert.equal(ring.halves, 2, ring.key);
+      assert.ok(ring.fits, ring.key + ' rings remain inside the viewport');
+    }
+    assert.ok(details.stable && details.changed);
+    assert.equal(details.rotation, 'rotate(90 64 64)');
     const artwork = await page.locator('#planetSystems .body-visual, #jupiterSystem .body-visual').evaluateAll(planets =>
       planets.map(planet => {
         const key = planet.dataset.body;
@@ -2732,7 +2772,8 @@ async function checkMoonSystemArtwork(browser, origin){
           key, width:globe.width,
           centered:Math.abs(globe.x + globe.width / 2 - diagram.x - diagram.width / 2) < .5
             && Math.abs(globe.y + globe.height / 2 - diagram.y - diagram.height / 2) < .5,
-          matchingFill:getComputedStyle(disc).fill === getComputedStyle(solarDisc).fill
+          matchingFill:getComputedStyle(disc).fill.includes('-' + key + '-ground')
+            && getComputedStyle(disc).fill.replace(/#body-\d+-/, '#') === getComputedStyle(solarDisc).fill.replace(/#body-\d+-/, '#')
         };
       })
     );
