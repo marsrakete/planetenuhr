@@ -47,6 +47,7 @@ window.PLANETENUHR_DIAGRAM_DETAILS = (() => {
   function minimumTextSize(svg){
     let minimum = Infinity;
     svg.querySelectorAll('text').forEach(node => {
+      if (node.isConnected === false) return;
       const style = getComputedStyle(node);
       if (node.textContent.trim() && style.display !== 'none' && style.visibility !== 'hidden') {
         const size = parseFloat(style.fontSize) * screenScale(node,svg);

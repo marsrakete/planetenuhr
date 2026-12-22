@@ -88,14 +88,14 @@ async function snapshot(page, url) {
 }
 
 /** Generate the download directory and its standalone social image. @param {object} options Browser, target, contact links and PDF list. @returns {Promise<void>} Ready static site. */
-async function buildDownloads({browser, output, site, kofi, books}) {
+async function buildDownloads({browser, output, contact, books}) {
   const editions = {};
   for (const book of books) {
     await previews(output, book);
     editions[book.lang] = book;
   }
   await copyAssets(output);
-  const data = JSON.stringify({site,kofi,editions,text}).replaceAll('<','\\u003c');
+  const data = JSON.stringify({contact,editions,text}).replaceAll('<','\\u003c');
   const template = await fs.readFile(path.join(assets,'site.html'),'utf8');
   const target = path.join(output,'index.html');
   await fs.writeFile(target, template.replace('id="book-data">', () => 'id="book-data">' + data));
@@ -105,7 +105,7 @@ async function buildDownloads({browser, output, site, kofi, books}) {
   page.on('requestfailed', request => errors.push(new Error(request.url())));
   try {
     await page.goto(pathToFileURL(target).href);
-    const html = await snapshot(page, new URL('books/',site).href);
+    const html = await snapshot(page, new URL('books/',contact.website).href);
     await page.screenshot({path:path.join(output,'image_og.jpg'),type:'jpeg',quality:94});
     if (errors.length) throw errors[0];
     await fs.writeFile(target, html);

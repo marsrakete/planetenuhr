@@ -223,7 +223,48 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       });
     }
 
-    return {setRequestedCardKey,getRequestedCardKey,cardElementFromParameter,applyCardAnchorIds,
+    /** Keeps a deep link aligned while late dashboard content changes the grid.
+     * @param {Promise} ready Resolves when the asynchronously mounted cards are ready.
+     * @param {Function} scheduleLayout Queues a callback after the grid is measured.
+     * @returns {Promise<void>} Resolves when initial positioning has been scheduled.
+     */
+    async function positionInitialCard(ready, scheduleLayout){
+      const key = requestedCardKey;
+      if (!key) return;
+      const controller = new window.AbortController();
+      const {signal} = controller;
+      for (const type of ['pointerdown','touchstart','wheel','keydown','pagehide']){
+        window.addEventListener(type, () => controller.abort(), {capture:true, passive:true, signal});
+      }
+      await ready;
+      const card = cardElementFromParameter(key);
+      if (!card || signal.aborted || requestedCardKey !== key) {
+        controller.abort();
+        return;
+      }
+
+      /** Aligns the target below the sticky controls until the visitor takes over.
+       * No parameters. @returns {void}
+       */
+      function align(){
+        if (signal.aborted || requestedCardKey !== key || !card.getClientRects().length) return;
+        const margin = parseFloat(window.getComputedStyle(card).scrollMarginTop) || 0;
+        const delta = card.getBoundingClientRect().top - margin;
+        if (Math.abs(delta) > 1) window.scrollBy({top:delta,behavior:'instant'});
+      }
+
+      scheduleLayout(() => {
+        if (signal.aborted) return;
+        withVisibleCard(card, () => {
+          align();
+          // Deferred grid passes, font loads and native fragment scrolling can move the target again.
+          for (const delay of [120,320,800,1600]) window.setTimeout(align,delay);
+          window.setTimeout(() => controller.abort(),1700);
+        });
+      });
+    }
+
+    return {positionInitialCard,setRequestedCardKey,getRequestedCardKey,cardElementFromParameter,applyCardAnchorIds,
       syncUrlState,selectDashboardTopic,dailyHighlightCardUrl,openDailyHighlightCard,scrollToRequestedCard};
   }
   return {create,normalizeCardToken};

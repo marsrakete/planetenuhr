@@ -1301,14 +1301,11 @@ async function initializeDashboard(){
       beforeOpen:dashboardLayout.releasePendingViewportRestoration,
       constellationYear:constellationYearController
     });
-    const initialCardDestination = cardNavigation.getRequestedCardKey();
-    if (initialCardDestination) {
-      // Late cards above the destination can shift it while the browser is scrolling.
-      Promise.all([fictionalMissionCardReady,rocketLaunchCardReady]).then(() => {
-        dashboardLayout.scheduleMasonryLayout(() => {
-          if (cardNavigation.getRequestedCardKey() === initialCardDestination) cardNavigation.scrollToRequestedCard(initialCardDestination);
-        });
-      });
+    if (cardNavigation.getRequestedCardKey()) {
+      cardNavigation.positionInitialCard(
+        Promise.all([fictionalMissionCardReady,rocketLaunchCardReady]),
+        dashboardLayout.scheduleMasonryLayout
+      ).catch(window.reportError.bind(window));
     }
     setInterval(refreshDynamicTiles, 1800000);
     setInterval(refreshMilkyWaySky, 60000);

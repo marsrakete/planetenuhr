@@ -13,8 +13,9 @@ for (const file of ['js/data/translations.js','js/data/planetary-dances-config.j
 
 test('planet-pair selector and help formulas are complete in every dashboard language', () => {
   const config = realm.window.PLANETENUHR_PLANETARY_DANCES;
+  const interval = new RegExp('\\b' + config.orbitTraceIntervalDays + '\\b');
   assert.equal(config.stepDays,2);
-  assert.equal(config.orbitTraceIntervalDays,30);
+  assert.equal(config.orbitTraceIntervalDays,15);
   assert.equal(config.recentOrbitTraceCount,200);
   assert.equal(config.maximumOrbitTraces,600);
   assert.equal(config.endYear,2500);
@@ -30,7 +31,7 @@ test('planet-pair selector and help formulas are complete in every dashboard lan
     assert.ok(translations.title_planetary_dances);
     assert.ok(translations.dance_play);
     assert.ok(translations.dance_pause);
-    assert.match(translations.dance_trace_interval,/30/);
+    assert.match(translations.dance_trace_interval,interval);
     assert.match(translations.dance_note,/16/);
     assert.match(translations.dance_note,/32/);
     assert.doesNotMatch(translations.dance_note,/faint guide|blasse Linie|guide pâle/i);
@@ -43,8 +44,9 @@ test('planet-pair selector and help formulas are complete in every dashboard lan
     assert.equal(help.formulas.length,5);
     assert.ok(help.formulas[3].expr.includes('r<sub>B</sub>'));
     assert.ok(help.formulas[4].note.includes('600'));
-    assert.match(help.formulas[4].expr,/30/);
-    assert.match(help.details.join(' '),/30/);
+    assert.match(help.formulas[4].expr,interval);
+    assert.match(help.formulas[4].note,interval);
+    assert.match(help.details.join(' '),interval);
     assert.ok(help.links.some(link => link.url.includes('ssd.jpl.nasa.gov')));
   }
 });

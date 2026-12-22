@@ -60,8 +60,22 @@ async function checkDashboard(browser, url, language, browserZone){
   });
   await page.route('**/*', route => serveDashboard(route, url));
   try {
+    // Only this integration test needs the live controllers scoped to initializeDashboard().
+    const entry = await fs.promises.readFile(path.join(root,'js/core/app.js'),'utf8');
+    const end = entry.lastIndexOf('\n}',entry.indexOf('initializeDashboard().catch'));
+    assert.ok(end > 0,'Dashboard initialization boundary is missing');
+    const bindings = `
+      window.dashboardTest = {
+        dashboardContext, refreshDateDrivenTiles, fmtTimeOnly, moonDirection, milkyWayCard, t,
+        formatDateStamp, eclipseVisibilityForLocation, moonNodesController, earthMoonController,
+        localizedEclipseCalendarTitle
+      };`;
+    await page.route('**/js/core/app.js?*',route => route.fulfill({
+      contentType:'application/javascript',body:entry.slice(0,end) + bindings + entry.slice(end)
+    }));
     await page.clock.setFixedTime(new Date('2026-11-05T12:00:00Z'));
     await page.goto(url + '/?topic=all&lang=' + language + '&date=20261105&place=berlin', {waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => Boolean(window.dashboardTest));
     await page.locator('#moonIcon [data-moon-shadow]').waitFor({state:'attached'});
     const moonLabels = await page.evaluate(language => {
       const translations = window.PLANETENUHR_TRANSLATIONS[language];
@@ -103,6 +117,7 @@ async function checkDashboard(browser, url, language, browserZone){
     await page.locator('#btnCalendarViewList').evaluate(button => button.click());
     for (const place of ['berlin','new_york','sydney']) {
       const result = await page.evaluate(place => {
+        const {dashboardContext,refreshDateDrivenTiles,fmtTimeOnly} = window.dashboardTest;
         dashboardContext.setLocationKey(place);
         refreshDateDrivenTiles('location');
         const context = dashboardContext.snapshot();
@@ -121,6 +136,7 @@ async function checkDashboard(browser, url, language, browserZone){
     const moonCases = moonReference.samples.filter(sample => sample.language === language);
     for (const sample of moonCases) {
       const actual = await page.evaluate(sample => {
+        const {moonDirection} = window.dashboardTest;
         const location = window.PLANETENUHR_LOCATIONS.find(city => city.key === sample.key);
         const date = new Date(sample.iso);
         return {
@@ -142,6 +158,7 @@ async function checkDashboard(browser, url, language, browserZone){
       window.PLANETENUHR_TRANSLATIONS = undefined;
       window.PLANETENUHR_MILKY_WAY_CONFIG = undefined;
       try {
+        const {milkyWayCard,t} = window.dashboardTest;
         milkyWayCard.render(t);
         const button = document.querySelector('#milkyWayTopics [data-topic-id="center"]');
         button.click();
@@ -174,6 +191,7 @@ async function checkDashboard(browser, url, language, browserZone){
       assert.ok(surface.width > 10, planet + ': visible globe');
     }
     const multipleConjunctions = await page.evaluate(() => {
+      const {dashboardContext,refreshDateDrivenTiles} = window.dashboardTest;
       dashboardContext.applyUrl(new URLSearchParams('date=20270901&place=berlin'));
       refreshDateDrivenTiles('date');
       const timeline = Array.from(document.querySelectorAll('#conjunctionTimeline .conjunction-event'));
@@ -216,7 +234,7 @@ async function checkDashboard(browser, url, language, browserZone){
     });
     const calendarDate = page.locator('#calendarTimeline [data-calendar-date]').first();
     const nextEvent = page.locator('#calendarNext');
-    const equinox = await page.evaluate(() => formatDateStamp(new Date(2027, 2, 20)));
+    const equinox = await page.evaluate(() => window.dashboardTest.formatDateStamp(new Date(2027, 2, 20)));
     assert.equal(await calendarDate.textContent(), equinox, 'Calendar list must follow the slider');
     assert.ok((await nextEvent.textContent()).includes(equinox));
     await page.locator('#btnCalendarViewMonth').evaluate(button => button.click());
@@ -237,6 +255,8 @@ async function checkDashboard(browser, url, language, browserZone){
     assert.equal(await monthEvents.count(), 1, 'Show past restores the earlier event in the selected month');
     assert.ok(!(await nextEvent.textContent()).includes(equinox));
     const eclipse = await page.evaluate(() => {
+      const {dashboardContext,eclipseVisibilityForLocation,moonNodesController,
+        earthMoonController,moonDirection,localizedEclipseCalendarTitle} = window.dashboardTest;
       dashboardContext.applyUrl(new URLSearchParams('date=20280722&place=sydney'));
       const context = dashboardContext.snapshot();
       const visibility = eclipseVisibilityForLocation(context.date, context.location);
@@ -1311,6 +1331,9 @@ async function checkMobileCardLinks(browser, origin){
     await page.goto(entry, {waitUntil:'load'});
     for (const width of [320,390]) {
       await page.setViewportSize({width,height:740});
+      // Measure final button widths after the card settings transition has finished.
+      await page.locator('.card-header-button').evaluateAll(buttons =>
+        Promise.allSettled(buttons.flatMap(button => button.getAnimations().map(animation => animation.finished))));
       const layoutIssues = await page.locator('.display-container:visible > .card-help').evaluateAll(headers => {
         return headers.flatMap(header => {
           const card = header.parentElement;
@@ -2135,7 +2158,8 @@ async function checkMission3D(browser,origin) {
     assert.equal(await flyby.locator('h4').textContent(),'Nahansicht · Neptun');
     const desktopDetail = await flyby.boundingBox();
     assert.ok(desktopDetail.x + desktopDetail.width <= (await plot.boundingBox()).x);
-    await activateMobileControl(browser,close);
+    // Use the keyboard throughout the desktop section. Mobile emulation retains its zoom after resizing.
+    await close.press('Enter');
     await page.waitForFunction(() => !document.querySelector('html').classList.contains('mission-3d-open'));
     assert.ok(await voyager2.locator('.mission-flyby').isVisible());
     await page.setViewportSize({width:390,height:820});
@@ -2430,6 +2454,7 @@ async function checkLocationUrlChoice(browser, url){
   await page.route('**/*', route => serveDashboard(route, url));
   try {
     await page.goto(url + '/?lang=de&place=cologne', {waitUntil:'domcontentloaded'});
+    await page.locator('#btnDateMobileToggle').click();
     await page.locator('#locationSelector').waitFor();
     await page.waitForFunction(() => document.getElementById('locationSelector').value === 'cologne');
     assert.equal(await page.locator('.location-url-dialog').count(), 0, 'First deep link sets the initial place without a conflict prompt');
@@ -2438,11 +2463,12 @@ async function checkLocationUrlChoice(browser, url){
     await page.goto(url + '/?lang=de&place=berlin', {waitUntil:'domcontentloaded'});
     const prompt = page.locator('.location-url-dialog');
     await prompt.waitFor({state:'visible'});
-    assert.match(await prompt.locator('[data-location-url-message]').textContent(), /Köln.*Berlin/);
+    assert.match(await prompt.locator('[data-location-url-message]').textContent(), /Link wählt Berlin.*gespeicherter Ort ist Köln/);
     await prompt.locator('[data-location-url-keep]').click();
     await page.waitForFunction(() => document.getElementById('locationSelector').value === 'cologne');
     assert.equal(new URL(page.url()).searchParams.get('place'), 'Köln', 'Keeping the saved city replaces the conflicting URL value');
 
+    await page.locator('#btnDateMobileToggle').click();
     await page.locator('#locationSelector').selectOption('berlin');
     await page.waitForFunction(() => new URL(location.href).searchParams.get('place') === 'Berlin');
     assert.equal(await page.evaluate(() => localStorage.getItem('planetenuhr.selectedLocation')), 'berlin');
@@ -3060,16 +3086,23 @@ async function checkDashboardTopics(browser,origin){
   const errors = [];
   page.on('pageerror',error => errors.push(error.message));
   await page.route('**/*',route => serveDashboard(route,origin));
+  /** Loads a topic view and waits for its local launch feed before the next navigation.
+   * @param {string} address Dashboard URL. @returns {Promise<void>} Resolves after the feed is rendered.
+   */
+  async function openTopicPage(address){
+    await page.goto(address,{waitUntil:'domcontentloaded'});
+    await page.locator('[data-launch-fetched][datetime]').waitFor({state:'attached'});
+  }
   const topics = page.locator('#dashboardTopics');
   const header = page.locator('.overlay-controls');
   const grid = page.locator('#dashboardGrid');
   try {
-    await page.goto(origin + '/?lang=de&date=20260812&time=2000&place=berlin',{waitUntil:'domcontentloaded'});
+    await openTopicPage(origin + '/?lang=de&date=20260812&time=2000&place=berlin');
     await topics.getByRole('button',{name:'Alle Kacheln',pressed:true}).waitFor();
     assert.equal(await grid.locator('[data-dashboard-topic-hidden]').count(),0,'A normal visit starts with every dashboard card visible');
     assert.equal(new URL(page.url()).searchParams.has('topic'),false,'The all-cards default does not add a topic parameter');
 
-    await page.goto(origin + '/?lang=de&topic=overview&date=20260812&time=2000&place=berlin',{waitUntil:'domcontentloaded'});
+    await openTopicPage(origin + '/?lang=de&topic=overview&date=20260812&time=2000&place=berlin');
     await topics.getByRole('button',{name:'Übersicht',pressed:true}).waitFor();
     assert.equal(await page.locator('#dashboardTopicToggle').count(),0);
     assert.ok(await topics.evaluate(bar => bar.parentElement.id === 'dashboardMobileTopicsHost' && !bar.closest('.overlay-controls')));
@@ -3129,7 +3162,7 @@ async function checkDashboardTopics(browser,origin){
     await meteors.waitFor();
     await page.waitForFunction(() => document.activeElement?.id === 'card-meteor_streams');
     await topics.getByRole('button',{name:'Himmel',pressed:true}).waitFor();
-    await page.goto(origin + '/?lang=de&topic=sky&card=rocket_launches#card-rocket_launches',{waitUntil:'domcontentloaded'});
+    await openTopicPage(origin + '/?lang=de&topic=sky&card=rocket_launches#card-rocket_launches');
     const rockets = grid.locator('#card-rocket_launches');
     await rockets.waitFor();
     await page.waitForFunction(() => {
@@ -3143,12 +3176,13 @@ async function checkDashboardTopics(browser,origin){
     assert.equal(new URL(page.url()).searchParams.has('card'),false);
     assert.equal(new URL(page.url()).searchParams.has('topic'),false);
     assert.ok(await rockets.isHidden());
-    await page.goto(origin + '/?lang=de&extra=test#card-fictional_missions',{waitUntil:'domcontentloaded'});
+    await openTopicPage(origin + '/?lang=de&extra=test#card-fictional_missions');
     await grid.locator('#card-fictional_missions').waitFor();
     await page.setViewportSize({width:1280,height:900});
-    await topics.getByRole('button',{name:'Raumfahrt',pressed:true}).waitFor();
+    await topics.getByRole('button',{name:'Alle Kacheln',pressed:true}).waitFor();
+    assert.ok(await grid.locator('#card-fictional_missions').isVisible());
     assert.ok(await topics.evaluate(bar => bar.closest('.overlay-controls') !== null));
-    await page.goto(origin + '/?lang=de&topic=all&card=sky_calendar#skyCalendarCard',{waitUntil:'domcontentloaded'});
+    await openTopicPage(origin + '/?lang=de&topic=all&card=sky_calendar#skyCalendarCard');
     await page.waitForFunction(() => {
       const bounds = document.getElementById('skyCalendarCard').getBoundingClientRect();
       const controls = document.querySelector('.overlay-controls').getBoundingClientRect();
@@ -3156,7 +3190,7 @@ async function checkDashboardTopics(browser,origin){
     });
     for (const [language,width] of [['de',390],['fr',361],['en',320]]) {
       await page.setViewportSize({width,height:844});
-      await page.goto(origin + '/?lang=' + language + '&topic=calendar&date=20261201&place=berlin',{waitUntil:'domcontentloaded'});
+      await openTopicPage(origin + '/?lang=' + language + '&topic=calendar&date=20261201&place=berlin');
       await topics.locator('[data-dashboard-topic="calendar"][aria-pressed="true"]').waitFor();
       assert.ok(await topics.evaluate(bar => {
         const bounds = bar.getBoundingClientRect();

@@ -65,7 +65,7 @@ function renderLibrary(lang) {
   document.documentElement.lang = lang;
   document.title = book.title + ' · Planetenuhr';
   for (const node of document.querySelectorAll('[data-label]')) node.textContent = copy[node.dataset.label];
-  for (const a of document.querySelectorAll('[data-home]')) a.href = library.site;
+  for (const a of document.querySelectorAll('[data-home]')) a.href = library.contact.website;
   document.querySelector('#languages').setAttribute('aria-label', copy.languages);
   for (const option of document.querySelectorAll('nav a')) {
     if (option.lang === lang) option.setAttribute('aria-current','page');
@@ -78,8 +78,11 @@ function renderLibrary(lang) {
   document.querySelector('.editions').replaceChildren(...[book, ...rest].map(item => editionCard(item, lang)));
   document.querySelector('.samples').replaceChildren(...book.samples.map(sampleButton));
   viewer.querySelector('.close').setAttribute('aria-label',copy.close);
-  document.querySelector('#kofi').href = library.kofi;
-  document.querySelector('.copyright').textContent = '© Millux ' + book.year;
+  document.querySelector('#kofi').href = library.contact.kofi;
+  document.querySelector('.copyright').textContent = '© ' + library.contact.copyright + ' ' + book.year;
+  const mail = document.querySelector('.email');
+  mail.href = 'mailto:' + library.contact.email;
+  mail.textContent = library.contact.email;
 }
 
 viewer.querySelector('.close').addEventListener('click', () => viewer.close());

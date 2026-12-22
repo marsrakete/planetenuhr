@@ -44,6 +44,8 @@ Die Rechenmodelle, Konstanten und Näherungen stehen in [BERECHNUNGEN.md](BERECH
 
 Das A5-Buch gibt es auf der [Downloadseite mit Leseproben](https://marsrakete.github.io/planetenuhr/books/) auf [Deutsch](https://marsrakete.github.io/planetenuhr/books/himmelswissen-de.pdf), [Englisch](https://marsrakete.github.io/planetenuhr/books/himmelswissen-en.pdf) und [Französisch](https://marsrakete.github.io/planetenuhr/books/himmelswissen-fr.pdf) abrufbar. Die Beiträge folgen der Reihenfolge in der App. Inhaltsverzeichnis, Seitenverweise und Quellen sind anklickbar.
 
+Copyright-Inhaber, E-Mail-Adresse, Website und Ko-Fi-Link für die drei PDFs und die Downloadseite stehen in `config/impressum.json`. Der Buch-Build ergänzt das Jahr automatisch und erzeugt den QR-Code aus der Website-Adresse.
+
 Der Buch-Build benötigt Poppler mit `pdftoppm` im Suchpfad. Für einen lokalen Buch-Build nach `npm ci` zuerst `npx playwright install chromium --only-shell` und dann `npm run build:book` ausführen. Die PDFs, die dreisprachige Downloadseite, die Vorschauen aus den PDFs und das eigene OG-Bild entstehen unter `books/` und werden nicht eingecheckt. Der Pages-Workflow erzeugt sie vor jeder Veröffentlichung neu.
 
 **Sichtbarkeit der Sternbilder** zeigt die Monatsbereiche der bereitgestellten Mitteleuropa-Übersicht als Monatsliste oder Jahresmatrix. In der Monatsliste ergänzen Kompass und Höhe die Richtung des ungefähren Sternbildmittelpunkts am gewählten Ort um 22 Uhr Normalzeit beziehungsweise 23 Uhr Sommerzeit. Alle 49 Sternbilder haben eine Miniatur und eine größere Linienzeichnung nach Stellarium Modern; ein Klick öffnet die Details.

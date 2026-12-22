@@ -157,13 +157,17 @@ function imprint(book) {
   put(page.querySelector('h2'), book.imprint);
   put(page.querySelector('h3'), book.title);
   put(page.querySelector('.issue'), book.edition);
-  put(page.querySelector('p'), '© Millux ' + book.year);
+  const {copyright, email, website, kofi} = book.contact;
+  put(page.querySelector('p'), '© ' + copyright + ' ' + book.year);
+  const mail = page.querySelector('.email');
+  mail.href = 'mailto:' + email;
+  mail.textContent = email;
   page.querySelector('img').src = book.qr;
   const site = page.querySelector('.site');
-  site.href = book.site;
-  site.textContent = book.site;
+  site.href = website;
+  site.textContent = website;
   const support = page.querySelector('.support');
-  support.href = book.kofi;
+  support.href = kofi;
   support.textContent = book.support;
   return page;
 }

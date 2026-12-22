@@ -6,6 +6,7 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const sharp = require('sharp');
 const {references, buildDownloads} = require('./downloads.cjs');
+const contact = require('../../config/impressum.json');
 const output = path.resolve(__dirname, '../../books');
 
 /** Verify generated previews and local downloads after the book build.
@@ -50,10 +51,19 @@ test('download page presents the chosen edition, local PDF links, accessible pre
       await page.keyboard.press('Escape');
       assert.ok(await page.locator('dialog').isHidden());
     }
+    await page.locator('footer summary').click();
+    const mail = page.locator('footer .email');
+    assert.equal(await mail.innerText(), contact.email);
+    assert.equal(await mail.getAttribute('href'), 'mailto:' + contact.email);
+    const year = await page.evaluate(() => JSON.parse(document.getElementById('book-data').textContent).editions.de.year);
+    assert.equal(await page.locator('.copyright').innerText(), '© ' + contact.copyright + ' ' + year);
+    assert.equal(await page.locator('#kofi').getAttribute('href'), contact.kofi);
+    for (const home of await page.locator('[data-home]').all()) {
+      assert.equal(await home.getAttribute('href'), contact.website);
+    }
     await page.locator('nav [lang="en"]').click();
     await page.waitForURL('**/*?lang=en');
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
-    assert.match(await page.locator('#kofi').getAttribute('href'), /^https:\/\/ko-fi\.com\//);
     assert.match(await page.locator('[property="og:image"]').getAttribute('content'), /\/books\/image_og\.jpg$/);
     assert.deepEqual(errors, []);
     await page.close();

@@ -61,7 +61,7 @@ async function printBook(browser, book, output) {
     for (const uri of urls) {
       if (!/^(https:|mailto:)/.test(uri)) throw new Error('Invalid PDF link: ' + uri);
     }
-    for (const url of [book.site, book.kofi, 'mailto:millux@marsrakete.de']) {
+    for (const url of [book.contact.website, book.contact.kofi, 'mailto:' + book.contact.email]) {
       if (!urls.has(url)) throw new Error('Missing PDF link: ' + url);
     }
     const file = 'himmelswissen-' + book.lang + '.pdf';
@@ -78,19 +78,25 @@ async function printBook(browser, book, output) {
 async function main() {
   const output = path.join(root, 'books');
   await fs.mkdir(output, {recursive:true});
-  const html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
-  const site = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
-  const kofi = html.match(/href=['"](https:\/\/ko-fi\.com\/[^'"]+)['"]/)[1];
-  const qr = await QRCode.toDataURL(site, {width:600, margin:4, errorCorrectionLevel:'Q'});
+  const contact = require('../../config/impressum.json');
+  for (const key of ['copyright', 'email', 'website', 'kofi']) {
+    if (typeof contact[key] !== 'string' || !contact[key].trim()) {
+      throw new Error('Missing config/impressum.json field: ' + key);
+    }
+  }
+  for (const url of [contact.website, contact.kofi]) {
+    if (new URL(url).protocol !== 'https:') throw new Error('Expected HTTPS: ' + url);
+  }
+  const qr = await QRCode.toDataURL(contact.website, {width:600, margin:4, errorCorrectionLevel:'Q'});
   const art = await readSourceSvg(root, require('../../config/og-image.config.json'));
   const now = new Date();
   const browser = await chromium.launch();
   try {
     const books = [];
     for (const lang of Object.keys(labels)) {
-      books.push(await printBook(browser, {...edition(lang, now), site, kofi, qr, art}, output));
+      books.push(await printBook(browser, {...edition(lang, now), contact, qr, art}, output));
     }
-    await buildDownloads({browser, output, books, site, kofi});
+    await buildDownloads({browser, output, books, contact});
     console.log('books/index.html + books/image_og.jpg');
   } finally {
     await browser.close();

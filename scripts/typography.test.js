@@ -23,6 +23,24 @@ test('displayed SVG font sizes include viewBox and rotated nested transforms', (
   assert.equal(details.minimumTextSize(svg),4);
 });
 
+test('connected SVG labels without a screen transform use the rendered viewBox scale', () => {
+  const svg = {
+    viewBox:{baseVal:{width:200}},
+    /** Measures the test diagram. No parameters. @returns {{width:number}} Rendered width. */
+    getBoundingClientRect(){return {width:100};},
+    /** Supplies a visible label. @param {string} selector SVG selector. @returns {object[]} Matching nodes. */
+    querySelectorAll(selector){
+      assert.equal(selector,'text');
+      return [{
+        isConnected:true, textContent:'visible', style:{fontSize:'12px'},
+        /** Simulates an unavailable transform. No parameters. @returns {null} Missing matrix. */
+        getScreenCTM(){return null;}
+      }];
+    }
+  };
+  assert.equal(details.minimumTextSize(svg),6);
+});
+
 test('hidden, empty and detached SVG labels cannot cause spurious enlargement controls', () => {
   const svg = {
     querySelectorAll(){
@@ -30,7 +48,7 @@ test('hidden, empty and detached SVG labels cannot cause spurious enlargement co
         {textContent:'hidden',style:{fontSize:'1px',display:'inline',visibility:'hidden'},getScreenCTM(){return {a:1,b:0};}},
         {textContent:'removed',style:{fontSize:'1px',display:'none',visibility:'visible'},getScreenCTM(){return {a:1,b:0};}},
         {textContent:' ',style:{fontSize:'1px',display:'inline',visibility:'visible'},getScreenCTM(){return {a:1,b:0};}},
-        {textContent:'detached',style:{fontSize:'1px',display:'inline',visibility:'visible'},getScreenCTM(){return null;}}
+        {textContent:'detached',isConnected:false,style:{fontSize:'1px',display:'inline',visibility:'visible'},getScreenCTM(){return null;}}
       ];
     }
   };

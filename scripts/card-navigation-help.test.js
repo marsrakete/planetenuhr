@@ -8,6 +8,42 @@ for (const file of ['js/core/date-time.js','js/core/dashboard-context.js','js/co
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), realm);
 }
 
+test('initial deep links follow layout changes until the first manual interaction', async () => {
+  const timers = [];
+  const browser = Object.assign(new EventTarget(), {
+    AbortController,
+    getComputedStyle:() => ({scrollMarginTop:'204px'}),
+    setTimeout:callback => timers.push(callback),
+    scrollBy:({top}) => { position -= top; }
+  });
+  let position = 1268;
+  const card = {
+    id:'skyCalendarCard', getAttribute:() => 'sky_calendar',
+    getClientRects:() => [{}], getBoundingClientRect:() => ({top:position})
+  };
+  const navigation = realm.window.PLANETENUHR_CARD_NAVIGATION.create({
+    window:browser, document:{querySelectorAll:() => [card]}
+  });
+  const schedule = callback => callback();
+  navigation.setRequestedCardKey('unknown');
+  await navigation.positionInitialCard(Promise.resolve(),schedule);
+  assert.equal(timers.length,0);
+  navigation.setRequestedCardKey('sky_calendar');
+  await navigation.positionInitialCard(Promise.resolve(),schedule);
+  assert.equal(position,204);
+  position += 500;
+  timers.shift()();
+  assert.equal(position,204);
+  browser.dispatchEvent(new Event('wheel'));
+  position = -200;
+  for (const callback of timers) callback();
+  assert.equal(position,-200);
+  const pending = navigation.positionInitialCard(Promise.resolve(),schedule);
+  browser.dispatchEvent(new Event('pointerdown'));
+  await pending;
+  assert.equal(position,-200);
+});
+
 test('card links retain selection, stable anchors and existing query/hash data without navigation', () => {
   let focused = false;
   const scrolled = [];
