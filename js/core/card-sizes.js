@@ -402,7 +402,7 @@ window.PLANETENUHR_CARD_SIZES = (() => {
           return;
         }
 
-        if (event.target.closest('button, a, input, select, textarea, summary, .card-help-popup')) {
+        if (event.target.closest('button, [role="button"], a, input, select, textarea, summary, .card-help-popup')) {
           return;
         }
 

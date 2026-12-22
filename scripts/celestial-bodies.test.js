@@ -10,7 +10,7 @@ for (const file of ['js/data/celestial-bodies-config.js','js/shared/celestial-bo
 const visuals = realm.window.PLANETENUHR_BODY_VISUALS;
 
 test('shared body registry provides all eight planets, the Moon, Pluto and Arrokoth, rejecting unknown keys', () => {
-  assert.deepEqual(Object.keys(realm.window.PLANETENUHR_BODY_CONFIG), ['mercury','venus','earth','mars','jupiter','saturn','uranus','neptune','moon','pluto','arrokoth']);
+  assert.deepEqual(Object.keys(realm.window.PLANETENUHR_BODY_CONFIG), ['mercury','venus','earth','mars','jupiter','saturn','uranus','neptune','moon','moonFarSide','pluto','arrokoth']);
   assert.throws(() => visuals.create('unknown-body'), /Unknown body/);
 });
 
@@ -32,6 +32,13 @@ test('all registered SVG templates live in the shared local HTML file', () => {
     }
     if (key === 'moon') {
       assert.match(template, /data-moon-surface[\s\S]*data-mare="Imbrium"[\s\S]*data-moon-shadow/);
+    }
+    if (key === 'moonFarSide') {
+      assert.match(template,/data-moon-surface/);
+      assert.match(template,/data-mare="Moscoviense"/);
+      assert.match(template,/data-feature="Tsiolkovskiy"/);
+      assert.match(template,/data-feature="South Pole-Aitken"/);
+      assert.ok((template.match(/data-crater=/g)||[]).length>=400);
     }
   }
   assert.deepEqual(defined.sort(),expected.sort());

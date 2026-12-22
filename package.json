@@ -1,7 +1,7 @@
 {
   "name": "planetenuhr",
   "private": true,
-  "version": "1.75.155",
+  "version": "1.75.157",
   "description": "Static astronomy dashboard with build-time validation checks.",
   "scripts": {
     "test": "node --test scripts/*.test.js",
@@ -22,6 +22,7 @@
     "build:og-image": "node scripts/build-og-images.js",
     "build": "npm run build:og-image && node scripts/build.js",
     "validate:repo": "npm run build",
+    "test:lunar": "node --test scripts/lunar-knowledge.test.js scripts/lunar-knowledge.browser.cjs",
     "test:knowledge": "node --test scripts/sky-knowledge.test.js",
     "test:idefix": "node --test scripts/idefix.test.js",
     "test:typography": "node --test scripts/typography.test.js",
@@ -31,6 +32,7 @@
     "test:daily": "node --test scripts/daily-highlights.test.js",
     "test:bodies": "node --test scripts/celestial-bodies.test.js",
     "test:milky-way": "node --test scripts/milky-way.test.js",
+    "build:moon-farside": "node scripts/build-moon-farside.cjs",
     "build:book": "node scripts/book/build.cjs",
     "test:book": "node --test scripts/book.test.js scripts/book/downloads.test.cjs"
   },

@@ -5,15 +5,15 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const root = path.resolve(__dirname, '..');
 const realm = vm.createContext({ window:{} });
-for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphics-config.js', 'js/data/celestial-bodies-config.js', 'js/cards/sky-knowledge.js', 'js/data/translations.js', 'js/data/card-help-config.js']) {
+for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphics-config.js', 'js/data/lunar-knowledge-config.js', 'js/data/lunar-knowledge-texts.js', 'js/shared/lunar-knowledge.js', 'js/data/celestial-bodies-config.js', 'js/cards/sky-knowledge.js', 'js/data/translations.js', 'js/data/card-help-config.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), realm, {filename:file});
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
 const cyclicIndex = realm.window.PLANETENUHR_KNOWLEDGE.cyclicIndex;
-test('71 reviewed entries have unique ids, supported categories and complete language packs', () => {
-  assert.equal(entries.length, 71);
+test('80 reviewed entries have unique ids, supported categories and complete language packs', () => {
+  assert.equal(entries.length, 80);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
-  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',12],['star',14],['extreme',4],['material',3],['life',6],['cosmology',8],['physics',2]]) {
+  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',21],['star',14],['extreme',4],['material',3],['life',6],['cosmology',8],['physics',2]]) {
     assert.equal(entries.filter(entry => entry.kind === kind).length, count);
   }
   for (const entry of entries) {

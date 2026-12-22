@@ -27,6 +27,10 @@ window.PLANETENUHR_BODY_CONFIG = {
   "moon": {
     "template": "moonGlobeTemplate"
   },
+  "moonFarSide": {
+    "template": "moonFarSideGlobeTemplate",
+    "variantOf": "moon"
+  },
   "pluto": {
     "template": "plutoGlobeTemplate"
   },

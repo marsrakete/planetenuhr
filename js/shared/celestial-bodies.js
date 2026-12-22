@@ -101,7 +101,7 @@ window.PLANETENUHR_BODY_VISUALS = (() => {
    * @returns {void}
    */
   function update(svg, options = {}){
-    if (svg.dataset.body === 'moon') {
+    if (svg.dataset.body === 'moon' || svg.dataset.body === 'moonFarSide') {
       let phase = .5;
       if (Number.isFinite(options.phase)) phase = options.phase;
       svg.querySelector('[data-moon-shadow]').setAttribute('d', illuminatedPath(phase + .5));

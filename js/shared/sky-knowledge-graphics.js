@@ -64,8 +64,19 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS = (() => {
         svg.classList.add('knowledge-drawing-portrait');
       }
       if (scene.viewBox) svg.setAttribute('viewBox', scene.viewBox);
+      if (scene.lunarMap) svg.classList.add('knowledge-lunar-map');
       svg.setAttribute('aria-label', scene.caption[language]);
       if (scene.stages) renderStages(svg, scene, language);
+      /** Selects a numbered map location in both its marker and legend.
+       * @param {string} point Number of the chosen location. @returns {void}
+       */
+      function selectPoint(point){
+        svg.querySelectorAll('[data-lunar-point]').forEach(node => {
+          const selected=node.dataset.lunarPoint===point;
+          node.setAttribute('aria-pressed',String(selected));
+          node.classList.toggle('is-lunar-selected',selected);
+        });
+      }
       scene.shapes.forEach(shape => {
         const primitive = document.importNode(document.getElementById('knowledgeGraphic-' + shape.tag).content, true);
         const node = primitive.querySelector(shape.tag);
@@ -83,6 +94,38 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS = (() => {
           } else {
             node.textContent = shape.text[language];
           }
+        }
+        if(shape.lunarPoint){
+          svg.setAttribute('role','group');
+          node.dataset.lunarPoint=shape.lunarPoint;
+          node.setAttribute('role','button');
+          node.setAttribute('tabindex','0');
+          node.setAttribute('aria-pressed','false');
+          node.setAttribute('aria-label',shape.lunarName);
+          let startPointer=null;
+          node.addEventListener('pointerdown',event => {
+            if(event.pointerType==='touch' || event.pointerType==='pen'){
+              startPointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+            }
+          });
+          node.addEventListener('pointercancel',() => {startPointer=null;});
+          node.addEventListener('pointerup',event => {
+            const start=startPointer;
+            startPointer=null;
+            // SVG shapes do not consistently receive a synthesized click after touch input.
+            // A scroll gesture cancels the pointer; movement also prevents accidental selection.
+            if(start && start.id===event.pointerId && Math.hypot(event.clientX-start.x,event.clientY-start.y)<10){
+              event.preventDefault();
+              selectPoint(shape.lunarPoint);
+            }
+          });
+          node.addEventListener('click',() => selectPoint(shape.lunarPoint));
+          node.addEventListener('keydown',event => {
+            if(event.key==='Enter' || event.key===' '){
+              event.preventDefault();
+              selectPoint(shape.lunarPoint);
+            }
+          });
         }
         svg.appendChild(node);
       });

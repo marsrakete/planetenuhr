@@ -46,6 +46,12 @@
 }
 .knowledge-graphic figcaption { margin:7px 0 0; color:var(--muted); font-size:var(--font-note); line-height:var(--line-note); }
 .knowledge-drawing-portrait { max-width:320px; background:#090f20; }
+.knowledge-drawing [data-lunar-point] { cursor:pointer; touch-action:manipulation; }
+.knowledge-drawing circle.is-lunar-selected,
+.knowledge-drawing circle[data-lunar-point]:focus-visible { stroke:#fff; stroke-width:3px; }
+.knowledge-drawing rect.is-lunar-selected,
+.knowledge-drawing rect[data-lunar-point]:focus-visible { fill:#344961; stroke:#ffd36a; }
+.knowledge-drawing .lunar-legend-label { pointer-events:none; }
 .knowledge-drawing-history { max-width:440px; padding:4px; background:#070e20; }
 .knowledge-drawing-history [data-history-title] { font-size:20px; font-weight:700; fill:#f0f5ff; }
 .knowledge-drawing-history [data-history-time] { font-size:18px; fill:#bbcce7; }

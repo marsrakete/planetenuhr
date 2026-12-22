@@ -36,6 +36,9 @@ jobs:
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
 
+      - name: Check lunar knowledge maps and translations
+        run: npm run test:lunar
+
       - name: Run browser regression checks
         run: npm run test:browser
         env:

@@ -55,4 +55,7 @@ section>h2 {margin-bottom:4mm;font:24pt Bodoni}
 .dense figure .knowledge-drawing-portrait {width:53mm}
 .dense figcaption,.dense aside {font-size:9.25pt}
 .dense figure .knowledge-drawing:not(.knowledge-drawing-portrait) {width:99mm}
+figure .knowledge-drawing.knowledge-lunar-map,
+.compact figure .knowledge-drawing.knowledge-lunar-map,
+.dense figure .knowledge-drawing.knowledge-lunar-map {width:90mm;max-width:100%;margin-inline:auto}
 

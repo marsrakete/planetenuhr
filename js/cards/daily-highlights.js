@@ -92,7 +92,12 @@ window.PLANETENUHR_DAILY = (() => {
           if (event.category !== 'planet') return event;
           const title = event.title.toLocaleLowerCase();
           const names = dependencies.getTranslations();
-          const keys = Object.keys(window.PLANETENUHR_BODY_CONFIG).filter(body => body !== 'moon' && title.includes(names['planet_' + body].toLocaleLowerCase()));
+          const keys = Object.keys(window.PLANETENUHR_BODY_CONFIG).filter(body => {
+            if (body === 'moon' || window.PLANETENUHR_BODY_CONFIG[body].variantOf) return false;
+            const name = names['planet_' + body];
+            if (typeof name !== 'string') return false;
+            return title.includes(name.toLocaleLowerCase());
+          });
           const approach = conjunctions.find(item => keys.includes(item.a) && keys.includes(item.b) && Math.abs(model.dayDifference(event.date, item.dateKey)) <= config.mergeWindowDays);
           return {...event, approach, bodyKeys:keys};
         }
