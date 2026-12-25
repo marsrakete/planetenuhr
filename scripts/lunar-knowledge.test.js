@@ -12,6 +12,29 @@ const lunar=realm.window.PLANETENUHR_LUNAR;
 const data=realm.window.PLANETENUHR_LUNAR_KNOWLEDGE;
 const graphics=realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG;
 
+/** Verifies review coverage, mapped hemispheres and the two electrolysis outputs.
+ * No parameters. @returns {void}
+ */
+function verifyLunarReview(){
+  const entries=realm.window.PLANETENUHR_MNEMONICS.entries;
+  for(const record of realm.window.PLANETENUHR_LUNAR_TEXTS){
+    const entry=entries.find(item=>item.id===record.id);
+    let months=12;
+    if(['moon-habitat','moon-oxygen','moon-helium3'].includes(record.id))months=6;
+    assert.equal(entry.review.reviewIntervalMonths,months);
+    for(const lang of ['de','en','fr'])assert.equal(entry.review.language[lang],entry.reviewedOn);
+  }
+  for(const site of data.robots){
+    const farSide=site.name==='Chang’e 4';
+    assert.equal(lunar.project(site.lat,site.lon,180).visible,farSide);
+    assert.equal(lunar.project(site.lat,site.lon,0).visible,!farSide);
+  }
+  const labels=graphics.scenes['moon-oxygen'].shapes.map(shape=>shape.text);
+  assert.ok(labels.includes('A') && labels.includes('B'));
+  assert.ok(!labels.includes('4'));
+}
+test('Lunar reviews, lander hemispheres and electrolysis products',verifyLunarReview);
+
 test('orthographic lunar maps preserve north/east, limb and far-side visibility',()=>{
   const origin=lunar.project(0,0);
   assert.equal(origin.x,0);

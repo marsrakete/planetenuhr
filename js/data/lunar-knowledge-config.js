@@ -1,6 +1,8 @@
 /** Lunar coordinates, sources and static diagrams. North and east are positive. */
 window.PLANETENUHR_LUNAR_KNOWLEDGE = {
   "reviewedOn": "2026-12-25",
+  "reviewIntervalMonths": 12,
+  "technologyReviewMonths": 6,
   "craters": [
     {
       "name": "Tycho",
@@ -672,8 +674,8 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
           },
           "text": {
             "de": "Wasser nutzen",
-            "en": "Use /",
-            "fr": "Utiliser /"
+            "en": "Use water",
+            "fr": "Utiliser l’eau"
           }
         },
         {
@@ -684,9 +686,9 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
             "font-size": 12
           },
           "text": {
-            "de": "/ spalten",
-            "en": "split water",
-            "fr": "séparer l’eau"
+            "de": "oder spalten",
+            "en": "or split it",
+            "fr": "ou la décomposer"
           }
         },
         {
@@ -1205,9 +1207,9 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
     "moon-oxygen": {
       "viewBox": "0 0 360 398",
       "caption": {
-        "de": "Laborprinzip der Sauerstoffgewinnung. Sauerstoff ist in Mineralen gebunden; metallhaltige Produkte brauchen weitere Verarbeitung.",
-        "en": "Laboratory principle. Oxygen is bound in minerals; metal-bearing products need further processing.",
-        "fr": "Principe de laboratoire. L’oxygène est lié aux minéraux ; les produits métalliques demandent encore un traitement."
+        "de": "Bei der Elektrolyse entstehen zwei Produkte. An der Anode bildet sich Sauerstoff. Im Korb bleibt metallreiches Material zurück.",
+        "en": "Electrolysis yields two products. Oxygen forms at the anode and metal-rich material remains in the basket.",
+        "fr": "L’électrolyse donne deux produits. Du dioxygène se forme à l’anode et une matière riche en métaux reste dans le panier."
       },
       "shapes": [
         {
@@ -1461,7 +1463,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
             "text-anchor": "middle",
             "fill": "#112139"
           },
-          "text": "3"
+          "text": "A"
         },
         {
           "tag": "circle",
@@ -1563,7 +1565,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
             "text-anchor": "middle",
             "fill": "#112139"
           },
-          "text": "4"
+          "text": "B"
         },
         {
           "tag": "path",
@@ -1621,7 +1623,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
         {
           "tag": "path",
           "attrs": {
-            "d": "M 268 191 v 15 l -4 -4 m 4 4 l 4 -4",
+            "d": "M 268 187 V 207 l -4 -4 m 4 4 l 4 -4",
             "fill": "none",
             "stroke": "#ffd36a",
             "stroke-width": 1.5
@@ -1630,7 +1632,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
         {
           "tag": "path",
           "attrs": {
-            "d": "M 185 297 h -10 l 4 -4 m -4 4 l 4 4",
+            "d": "M 268 196 H 92 V 207 l -4 -4 m 4 4 l 4 -4",
             "fill": "none",
             "stroke": "#ffd36a",
             "stroke-width": 1.5
@@ -1764,8 +1766,8 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
             "font-size": 12
           },
           "text": {
-            "de": "erkunden ?",
-            "en": "deposits ?",
+            "de": "erkunden?",
+            "en": "deposits?",
             "fr": "le sol ?"
           }
         },
@@ -1885,8 +1887,8 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
             "font-size": 12
           },
           "text": {
-            "de": "trennen ?",
-            "en": "separate ?",
+            "de": "trennen?",
+            "en": "separate?",
             "fr": "séparer ?"
           }
         },
@@ -1984,8 +1986,8 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
             "font-size": 12
           },
           "text": {
-            "de": "Transport ?",
-            "en": "transport ?",
+            "de": "Transport?",
+            "en": "transport?",
             "fr": "transport ?"
           }
         },
@@ -2098,7 +2100,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
           },
           "text": {
             "de": "?",
-            "en": "plant ?",
+            "en": "plant?",
             "fr": "de fusion ?"
           }
         },
@@ -2151,12 +2153,6 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
   },
   "sources": {
     "moon-craters": [
-      {"label":"USGS · Tycho","url":"https://planetarynames.wr.usgs.gov/Feature/6163"},
-      {"label":"USGS · Copernicus","url":"https://planetarynames.wr.usgs.gov/Feature/1296"},
-      {"label":"USGS · Plato","url":"https://planetarynames.wr.usgs.gov/Feature/4757"},
-      {"label":"USGS · Clavius","url":"https://planetarynames.wr.usgs.gov/Feature/1236"},
-      {"label":"USGS · Aristarchus","url":"https://planetarynames.wr.usgs.gov/Feature/380"},
-      {"label":"USGS · Kepler","url":"https://planetarynames.wr.usgs.gov/Feature/2990"},
       {
         "label": "USGS · Lunar nomenclature (KMZ)",
         "url": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.kmz"
@@ -2167,6 +2163,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       }
     ],
     "moon-apollo-sites": [
+      {"label":"NASA · Surveyor 3 and Apollo 12","url":"https://science.nasa.gov/mission/surveyor-3/"},
       {
         "label": "NASA · Apollo landing coordinates",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html"
@@ -2177,6 +2174,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       }
     ],
     "moon-robot-sites": [
+      {"label":"NASA · Surveyor 3 and Apollo 12","url":"https://science.nasa.gov/mission/surveyor-3/"},
       {
         "label": "NASA · Lunar spacecraft locations",
         "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html"
@@ -2187,6 +2185,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       }
     ],
     "moon-south-pole": [
+      {"label":"NASA · Permanent Shadows","url":"https://science.nasa.gov/svs/permanent-shadows-on-the-moon/"},
       {
         "label": "NASA · Shackleton",
         "url": "https://science.nasa.gov/resource/shackleton-craters-illuminated-rim-shadowed-interior/"

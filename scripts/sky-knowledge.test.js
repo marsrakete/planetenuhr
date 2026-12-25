@@ -10,6 +10,20 @@ for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphi
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
 const cyclicIndex = realm.window.PLANETENUHR_KNOWLEDGE.cyclicIndex;
+test('Carbon diagram shows three neighbours in graphite and four in diamond', () => {
+  const scene = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes['cosmic-carbon'];
+  const bonds = [];
+  for (const shape of scene.shapes) {
+    if (shape.tag === 'path' && shape.attrs.d.startsWith('M 180 70 L ')) {
+      bonds.push(shape.attrs.d.match(/M 180 70 L /g).length);
+    }
+    if (shape.tag === 'path' && shape.attrs.d.startsWith('M 300 69 L ')) {
+      bonds.push(shape.attrs.d.match(/M 300 69 L /g).length);
+    }
+  }
+  assert.deepEqual(bonds, [3, 4]);
+});
+
 test('80 reviewed entries have unique ids, supported categories and complete language packs', () => {
   assert.equal(entries.length, 80);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
@@ -18,7 +32,12 @@ test('80 reviewed entries have unique ids, supported categories and complete lan
   }
   for (const entry of entries) {
     assert.ok(entry.id);
+    for (const area of ['science', 'graphics', 'sources']) {
+      assert.equal(entry.review[area], entry.reviewedOn, entry.id + ' ' + area);
+    }
+    assert.ok(entry.review.reviewIntervalMonths > 0, entry.id);
     for (const language of ['de','en','fr']) {
+      assert.equal(entry.review.language[language], entry.reviewedOn, entry.id + ' ' + language);
       const copy = entry.texts[language];
       assert.ok(copy.title && copy.explanation, entry.id + ' ' + language);
       for (const [key,value] of Object.entries(copy)) {
@@ -175,6 +194,10 @@ test('quantitative comparisons preserve their stated scales and localized compas
   assert.equal(jupiter.radius / earth.radius, 11);
   const times = scenes['venus-spin'].shapes.filter(shape => shape.tag === 'rect');
   assert.equal(times[0].attrs.width / times[1].attrs.width, 243 / 225);
+  assert.deepEqual(Array.from(times, bar => bar.attrs.width), [243,225,117]);
+  assert.equal(Math.round(1 / (1 / 243 + 1 / 225)), 117);
+  const density = scenes['saturn-density'].shapes.filter(shape => shape.tag === 'rect');
+  assert.ok(Math.abs(density[0].attrs.width / density[1].attrs.width - 687 / 1000) < 1e-10);
   const temperatures = scenes['venus-heat'].shapes.filter(shape => shape.tag === 'rect');
   assert.equal(temperatures[0].attrs.width, 430 * 0.6);
   assert.equal(temperatures[1].attrs.width, 467 * 0.6);
@@ -201,7 +224,7 @@ test('eight cosmology entries explain their assumptions, sources and quantities 
   assert.deepEqual(Array.from(cosmology, entry => entry.id).sort(),
     ['cosmic-history','cosmological-redshift','dark-energy','dark-matter','gravitational-lensing','hubble-constant','hubble-tension','universe-age']);
   for (const entry of cosmology) {
-    assert.equal(entry.reviewedOn,'2026-12-12');
+    assert.equal(entry.reviewedOn,entry.review.science);
     assert.ok(entry.sources.length >= 2);
     for (const language of ['de','en','fr']) {
       assert.ok(entry.texts[language].note.length > 60);
@@ -216,7 +239,14 @@ test('eight cosmology entries explain their assumptions, sources and quantities 
     assert.equal(late[index].attrs.cx - 45,2 * (early[index].attrs.cx - 45));
   }
   const estimates = scenes['hubble-tension'].shapes.filter(shape => shape.tag === 'circle');
-  assert.deepEqual(Array.from(estimates, shape => 60 + (shape.attrs.cx - 180) / 7.5),[67.5,73]);
+  assert.deepEqual(Array.from(estimates, shape => 60 + (shape.attrs.cx - 180) / 7.5),[67.4,73.04]);
+  const bars = scenes['hubble-tension'].shapes.filter(shape => shape.tag === 'path' && shape.attrs.d.includes('v 10'));
+  assert.equal(bars.length, 2);
+  for (const [index, uncertainty] of [0.5, 1.04].entries()) {
+    const [,left,, ,right] = bars[index].attrs.d.split(' ').map(Number);
+    assert.ok(Math.abs((right - left) / 15 - uncertainty) < 1e-8);
+    assert.ok(Math.abs((right + left) / 2 - estimates[index].attrs.cx) < 1e-8);
+  }
 });
 
 test('life entries remain interconnected while also linking to the wider knowledge collection', () => {
@@ -224,7 +254,12 @@ test('life entries remain interconnected while also linking to the wider knowled
   const ids = new Set(life.map(entry => entry.id));
   assert.deepEqual([...ids].sort(), ['dark-forest','drake-equation','fermi-paradox','radio-reach','seti-search','wow-signal']);
   for (const entry of life) {
-    assert.equal(entry.reviewedOn, '2026-12-12');
+    assert.equal(entry.reviewedOn, entry.review.science);
+    assert.equal(entry.review.reviewIntervalMonths, 12);
+    assert.ok(entry.sources.length >= 2);
+    for (const language of ['de','en','fr']) {
+      assert.equal(entry.review.language[language], entry.reviewedOn);
+    }
     assert.ok(entry.related.length >= 2);
     assert.equal(new Set(entry.related).size, entry.related.length);
     for (const language of ['de','en','fr']) assert.ok(entry.texts[language].note.length > 60);
@@ -285,3 +320,72 @@ test('gravity examples separate mass, force and scale reading with explicit plan
     });
   }
 });
+
+/** Checks mnemonic letters in every interface language. No parameters. @returns {void} */
+function checkMnemonicDiagrams() {
+  const config = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG;
+  for (const entry of entries) {
+    if (entry.kind !== 'mnemonic') continue;
+    assert.equal(entry.review.reviewIntervalMonths, 60);
+    if (!entry.id.startsWith('planet-order-')) continue;
+    const scene = config.scenes[config.entries[entry.id]];
+    const letters = scene.shapes.filter(shape => shape.tag === 'text').map(shape => shape.text);
+    assert.equal(letters.join(''), entry.original.text.split(' ').map(word => word[0].toUpperCase()).join(''));
+  }
+}
+test('Planet diagrams follow the original mnemonic in all languages', checkMnemonicDiagrams);
+
+/** Compares printed star positions and connections with the app catalogue. No parameters. @returns {void} */
+function checkStarCharts() {
+  const context = vm.createContext({window:{}});
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/data/phenomena-config.js'), 'utf8'), context);
+  const scenes = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes;
+  for (const [key,name,scale,dx,dy] of [
+    ['sirius','Canis Major',1.52,94,12],
+    ['regulus','Leo',2.85,24,-57],
+    ['betelgeuse','Orion',2.25,-8,-69]
+  ]) {
+    const chart = context.window.PLANETENUHR_PHENOMENA.constellations.find(item => item.name === name);
+    const shapes = scenes[key].shapes;
+    const points = new Map();
+    for (const [index,[x,y]] of chart.stars.entries()) {
+      if (key === 'betelgeuse' && ![0,1,2,3,10,11,12,13].includes(index)) continue;
+      const cx = Math.round(x * scale + dx);
+      const cy = Math.round(y * scale + dy);
+      assert.ok(shapes.some(({attrs}) => attrs.cx === cx && attrs.cy === cy), name + ' star ' + index);
+      points.set(index,[cx,cy]);
+    }
+    for (const [a,b] of chart.lines) {
+      if (!points.has(a) || !points.has(b)) continue;
+      const [x1,y1] = points.get(a);
+      const [x2,y2] = points.get(b);
+      assert.ok(shapes.some(({attrs}) => attrs.x1 === x1 && attrs.y1 === y1 &&
+        attrs.x2 === x2 && attrs.y2 === y2), name + ' connection ' + a + '-' + b);
+    }
+  }
+}
+test('Three star charts preserve catalogue positions and connections', checkStarCharts);
+
+/** Checks solar-system diagrams against their physical examples. No parameters. @returns {void} */
+function checkSolarSystemDiagrams() {
+  const scenes = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes;
+  const gap = scenes['kirkwood-gaps'].shapes;
+  const bins = gap.filter(shape => shape.tag === 'rect' && shape.attrs.fill === '#ffd36a');
+  assert.equal(bins.length, 2);
+  const centre = (bins[0].attrs.x + bins[1].attrs.x + bins[1].attrs.width) / 2;
+  assert.equal(gap.find(shape => shape.tag === 'text').attrs.x, centre);
+  for (const shape of gap) {
+    if (shape.tag === 'rect' && shape.attrs.fill === '#7dc9ff') {
+      for (const bin of bins) assert.ok(bin.attrs.height < shape.attrs.height);
+    }
+  }
+  const seasons = scenes['earth-seasons'].shapes;
+  for (const [index,declination] of [-23.4,23.4].entries()) {
+    const altitude = Math.round(90 - Math.abs(51 - declination));
+    for (const lang of ['de','en','fr']) assert.ok(seasons[index].text[lang].endsWith(altitude + '°'));
+  }
+  const discs = scenes['moon-apparent-size'].shapes.filter(shape => shape.body === 'moon' && shape.radius > 10);
+  assert.equal(discs.length, 2);
+  assert.equal(Math.round(100 * (discs[0].radius / discs[1].radius - 1)), 14);
+}
+test('Resonance marker, solstice altitudes and apparent lunar diameters match the examples', checkSolarSystemDiagrams);

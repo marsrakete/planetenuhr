@@ -3,6 +3,36 @@
  * Captions explain the scientific meaning and scale limits.
  * Sources live with the matching entries in mnemonics-config.js. No live sky positions.
  */
+{
+  /** Keeps the initials in the language of the original phrase.
+   * @param {string} earthInitial E for Erde or T for Terre.
+   * @returns {object} Shared planet diagram with phrase-specific labels.
+   */
+  function planetOrderDiagram(earthInitial) {
+    return {
+      caption: {"de":"Reihenfolge ab der Sonne; Größen und Abstände schematisch.","en":"Order outward from the Sun; sizes and distances are schematic.","fr":"Ordre en partant du Soleil ; tailles et distances schématiques."},
+      shapes: [
+        {"tag":"line","attrs":{"x1":23,"y1":35,"x2":335,"y2":35,"stroke":"#ffd36a"}},
+        {"tag":"path","attrs":{"d":"M 328 30 L 335 35 L 328 40","fill":"none","stroke":"#ffd36a"}},
+        {"tag":"g","attrs":{"transform":"translate(29 77)"},"body":"mercury","radius":11},
+        {"tag":"text","attrs":{"x":29,"y":112,"text-anchor":"middle"},"text":"M"},
+        {"tag":"g","attrs":{"transform":"translate(72 77)"},"body":"venus","radius":11},
+        {"tag":"text","attrs":{"x":72,"y":112,"text-anchor":"middle"},"text":"V"},
+        {"tag":"g","attrs":{"transform":"translate(115 77)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":11},
+        {"tag":"text","attrs":{"x":115,"y":112,"text-anchor":"middle"},"text":earthInitial},
+        {"tag":"g","attrs":{"transform":"translate(158 77)"},"body":"mars","radius":11},
+        {"tag":"text","attrs":{"x":158,"y":112,"text-anchor":"middle"},"text":"M"},
+        {"tag":"g","attrs":{"transform":"translate(201 77)"},"body":"jupiter","radius":11},
+        {"tag":"text","attrs":{"x":201,"y":112,"text-anchor":"middle"},"text":"J"},
+        {"tag":"g","attrs":{"transform":"translate(244 77)"},"body":"saturn","radius":11},
+        {"tag":"text","attrs":{"x":244,"y":112,"text-anchor":"middle"},"text":"S"},
+        {"tag":"g","attrs":{"transform":"translate(287 77)"},"body":"uranus","radius":11},
+        {"tag":"text","attrs":{"x":287,"y":112,"text-anchor":"middle"},"text":"U"},
+        {"tag":"g","attrs":{"transform":"translate(330 77)"},"body":"neptune","radius":11},
+        {"tag":"text","attrs":{"x":330,"y":112,"text-anchor":"middle"},"text":"N"}
+      ]
+    };
+  }
 window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
   entries: {
     "earth-sun-distance": "earth-sun-distance",
@@ -33,7 +63,7 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "arcturus-spica": "arcturus",
     "galilean-moons": "galilean",
     "moon-quarters-fr": "quarters",
-    "planet-order-fr": "planets",
+    "planet-order-fr": "planets-fr",
     "mercury-year": "mercury",
     "venus-heat": "venus-heat",
     "venus-rotation": "venus-spin",
@@ -92,10 +122,10 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "earth-seasons": {
-      caption:{"de":"Gelbe Pfeile zeigen das Sonnenlicht. Die Punkte markieren etwa 51° Nord. Die dünnen weißen Linien an den Punkten zeigen die Richtung des örtlichen Horizonts. Im Dezember fällt das Licht dort flacher ein als im Juni.","en":"Yellow arrows show sunlight. The dots mark about 51° north. Thin white lines at the dots show the local horizon. Sunlight arrives at a shallower angle in December than in June.","fr":"Les flèches jaunes indiquent la lumière solaire. Les points marquent environ 51° nord. Les traits blancs fins représentent l’horizon local. Les rayons sont plus rasants en décembre qu’en juin."},
-      shapes:[
-        {"tag":"text","attrs":{"x":89,"y":19,"text-anchor":"middle","font-size":14},"text":{"de":"Dezember","en":"December","fr":"Décembre"}},
-        {"tag":"text","attrs":{"x":263,"y":19,"text-anchor":"middle","font-size":14},"text":{"de":"Juni","en":"June","fr":"Juin"}},
+      caption: {"de":"Sonnenhöhe am Mittag der beiden Sonnenwenden bei 51° Nord. Die weißen Linien zeigen den örtlichen Horizont, die gelben Pfeile das einfallende Licht. Winkel gerundet.","en":"Solar altitude at noon on the two solstices at 51° north. White lines show the local horizon, yellow arrows the incoming sunlight. Angles are rounded.","fr":"Hauteur du Soleil à midi aux deux solstices à 51° nord. Les traits blancs indiquent l’horizon local et les flèches jaunes la lumière incidente. Angles arrondis."},
+      shapes: [
+        {"tag":"text","attrs":{"x":89,"y":19,"text-anchor":"middle","font-size":14},"text":{"de":"Dezember · 16°","en":"December · 16°","fr":"Décembre · 16°"}},
+        {"tag":"text","attrs":{"x":263,"y":19,"text-anchor":"middle","font-size":14},"text":{"de":"Juni · 62°","en":"June · 62°","fr":"Juin · 62°"}},
         {"tag":"g","attrs":{"transform":"translate(89 89)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":33},
         {"tag":"g","attrs":{"transform":"translate(263 89)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":33},
         {"tag":"path","attrs":{"d":"M 108 45 L 70 133 M 282 45 L 244 133","stroke":"#d2e7fa","stroke-width":1.3,"fill":"none"}},
@@ -173,17 +203,19 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "hubble-tension": {
-      caption:{"de":"Zwei Wege zum heutigen H₀: Hintergrundstrahlung plus Modell und die Entfernungsleiter. Gemeinsame Skala in km/s/Mpc mit gerundeten Beispielwerten. Unsicherheiten und Unterschiede einzelner Datensätze sind nicht dargestellt.","en":"Two routes to today’s H₀: background radiation plus a model, and the distance ladder. Shared km/s/Mpc scale with rounded example values. Uncertainties and differences among datasets are not shown.","fr":"Deux voies vers H₀ aujourd’hui : fond diffus avec modèle et échelle des distances. Échelle commune en km/s/Mpc, valeurs d’exemple arrondies. Incertitudes et différences entre jeux de données non représentées."},
+      caption:{"de":"Planck leitet H₀ aus der Hintergrundstrahlung ab, SH0ES nutzt die Entfernungsleiter. Punkte zeigen die Schätzwerte, Querbalken die Unsicherheit von jeweils einer Standardabweichung.","en":"Planck infers H₀ from the cosmic microwave background. SH0ES uses the distance ladder. Dots show estimates and horizontal bars span one standard deviation on either side.","fr":"Planck déduit H₀ du fond diffus cosmologique. SH0ES utilise l’échelle des distances. Les points indiquent les estimations et les barres s’étendent à un écart type de chaque côté."},
       shapes:[
         {"tag":"text","attrs":{"x":180,"y":22,"text-anchor":"middle","font-size":19},"text":{"de":"H₀ heute · km/s/Mpc","en":"H₀ today · km/s/Mpc","fr":"H₀ actuel · km/s/Mpc"}},
-        {"tag":"text","attrs":{"x":8,"y":66,"font-size":18},"text":{"de":"Hintergrund","en":"Background","fr":"Fond diffus"}},
-        {"tag":"text","attrs":{"x":8,"y":106,"font-size":18},"text":{"de":"Leiter","en":"Ladder","fr":"Échelle"}},
+        {"tag":"text","attrs":{"x":8,"y":66,"font-size":18},"text":"Planck"},
+        {"tag":"text","attrs":{"x":8,"y":106,"font-size":18},"text":"SH0ES"},
         {"tag":"line","attrs":{"x1":180,"y1":62,"x2":330,"y2":62,"stroke":"#344764"}},
         {"tag":"line","attrs":{"x1":180,"y1":102,"x2":330,"y2":102,"stroke":"#344764"}},
-        {"tag":"circle","attrs":{"cx":236.25,"cy":62,"r":5,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":277.5,"cy":102,"r":5,"fill":"#ffd36a"}},
-        {"tag":"text","attrs":{"x":236.25,"y":47,"text-anchor":"middle","font-size":18},"text":"≈ 67–68"},
-        {"tag":"text","attrs":{"x":277.5,"y":87,"text-anchor":"middle","font-size":18},"text":"≈ 73"},
+        {"tag":"path","attrs":{"d":"M 231.75 62 H 239.25 M 231.75 57 v 10 M 239.25 57 v 10","stroke":"#7dc9ff","stroke-width":1.6,"fill":"none"}},
+        {"tag":"circle","attrs":{"cx":235.5,"cy":62,"r":2.5,"fill":"#7dc9ff"}},
+        {"tag":"path","attrs":{"d":"M 270 102 H 285.6 M 270 97 v 10 M 285.6 97 v 10","stroke":"#ffd36a","stroke-width":1.6,"fill":"none"}},
+        {"tag":"circle","attrs":{"cx":277.8,"cy":102,"r":2.5,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":235.5,"y":47,"text-anchor":"middle","font-size":16},"text":{"de":"67,4 ± 0,5","en":"67.4 ± 0.5","fr":"67,4 ± 0,5"}},
+        {"tag":"text","attrs":{"x":277.8,"y":87,"text-anchor":"middle","font-size":16},"text":{"de":"73,04 ± 1,04","en":"73.04 ± 1.04","fr":"73,04 ± 1,04"}},
         {"tag":"path","attrs":{"d":"M 180 126 H 330 M 180 122 V 130 M 255 122 V 130 M 330 122 V 130","fill":"none","stroke":"#91a2c4"}},
         {"tag":"text","attrs":{"x":180,"y":151,"text-anchor":"middle","font-size":18},"text":"60"},
         {"tag":"text","attrs":{"x":255,"y":151,"text-anchor":"middle","font-size":18},"text":"70"},
@@ -452,21 +484,22 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "radio-reach": {
       caption: {"de":"Zwei Maßstäbe: links 100 Lichtjahre Radius im Nahbereich, rechts dieselbe Region innerhalb einer etwa 100.000 Lichtjahre großen Milchstraße. Dort ist sie winziger als ein Bildpunkt dieser Übersicht. Der gestrichelte Ring ist nur eine vergrößerte Suchhilfe. Sonnenposition schematisch.","en":"Two scales: left, a nearby radius of 100 light-years; right, the same region inside a roughly 100,000-light-year Milky Way. There it is smaller than a pixel in this overview. The dashed ring is only an enlarged locator. Sun position schematic.","fr":"Deux échelles : à gauche, un rayon proche de 100 années-lumière ; à droite, la même région dans une Voie lactée d’environ 100 000 années-lumière. Elle y est plus petite qu’un pixel de cette vue. Le cercle pointillé est un repère agrandi. Position solaire schématique."},
       shapes: [
-        {"tag":"text","attrs":{"x":180,"y":20,"text-anchor":"middle","font-size":18},"text":{"de":"100 Jahre → 100 Lichtjahre","en":"100 years → 100 light-years","fr":"100 ans → 100 années-lumière"}},
+        {"tag":"text","attrs":{"x":80,"y":21,"text-anchor":"middle","font-size":15},"text":{"de":"Nach 100 Jahren","en":"After 100 years","fr":"Après 100 ans"}},
         {"tag":"circle","attrs":{"cx":80,"cy":78,"r":42,"fill":"#7dc9ff","opacity":0.15}},
         {"tag":"circle","attrs":{"cx":80,"cy":78,"r":42,"fill":"none","stroke":"#7dc9ff"}},
+        {"tag":"path","attrs":{"d":"M 80 78 H 122 M 116 74 L 122 78 L 116 82","stroke":"#7dc9ff","stroke-width":2,"fill":"none"}},
         {"tag":"circle","attrs":{"cx":80,"cy":78,"r":4,"fill":"#ffd36a"}},
         {"tag":"path","attrs":{"d":"M 153 78 H 190 M 184 73 L 190 78 L 184 83","fill":"none","stroke":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":270,"cy":78,"r":65,"fill":"#344764","opacity":0.6}},
         {"tag":"path","attrs":{"d":"M 270 78 C 230 37 215 85 245 103 C 285 132 332 72 292 43 C 266 25 232 47 240 70","fill":"none","stroke":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":294,"cy":104,"r":0.13,"fill":"#7dc9ff"}},
         {"tag":"circle","attrs":{"cx":294,"cy":104,"r":7,"fill":"none","stroke":"#7dc9ff","stroke-dasharray":"2 3"}},
-        {"tag":"text","attrs":{"x":80,"y":149,"text-anchor":"middle","font-size":18},"text":{"de":"Nahbereich","en":"Nearby","fr":"Voisinage"}},
+        {"tag":"text","attrs":{"x":84,"y":149,"text-anchor":"middle","font-size":15},"text":{"de":"100 Lichtjahre","en":"100 light-years","fr":"100 années-lumière"}},
         {"tag":"text","attrs":{"x":270,"y":153,"text-anchor":"middle","font-size":18},"text":{"de":"Milchstraße","en":"Milky Way","fr":"Voie lactée"}}
       ]
     },
     "wow-signal": {
-      caption: {"de":"6EQUJ5 als sechs Messklassen: 6, 14, 26, 30, 19, 5. Höhere Balken bedeuten stärkeres Signal relativ zum Rauschen. Jeder Messzyklus dauerte rund zwölf Sekunden. Keine codierte Nachricht.","en":"6EQUJ5 as six measurement bins: 6, 14, 26, 30, 19, 5. Taller bars mean a stronger signal relative to noise. Each measurement cycle took about twelve seconds. Not an encoded message.","fr":"6EQUJ5 correspond à six classes : 6, 14, 26, 30, 19, 5. Les barres hautes indiquent un signal plus fort par rapport au bruit. Chaque cycle durait environ douze secondes. Pas un message codé."},
+      caption: {"de":"6EQUJ5 – Untergrenzen der Messklassen: 6, 14, 26, 30, 19, 5. Höhere Balken bedeuten stärkeres Signal relativ zum Rauschen. Jeder Messzyklus dauerte rund zwölf Sekunden. Keine codierte Nachricht.","en":"6EQUJ5 – lower bounds of the six bins: 6, 14, 26, 30, 19, 5. Taller bars mean a stronger signal relative to noise. Each measurement cycle took about twelve seconds. Not an encoded message.","fr":"6EQUJ5 – limites inférieures des six classes : 6, 14, 26, 30, 19, 5. Les barres hautes indiquent un signal plus fort par rapport au bruit. Chaque cycle durait environ douze secondes. Pas un message codé."},
       shapes: [
         {"tag":"text","attrs":{"x":180,"y":20,"text-anchor":"middle","font-size":18},"text":{"de":"Signalstärke relativ zum Rauschen","en":"Signal strength relative to noise","fr":"Intensité du signal / bruit"}},
         {"tag":"path","attrs":{"d":"M 32 35 V 120 H 330","fill":"none","stroke":"#91a2c4"}},
@@ -486,29 +519,8 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"text","attrs":{"x":285,"y":146,"text-anchor":"middle","font-size":18},"text":"5"}
       ]
     },
-    "planets": {
-      caption: {"de":"Reihenfolge ab der Sonne; Größen und Abstände schematisch.","en":"Order outward from the Sun; sizes and distances are schematic.","fr":"Ordre en partant du Soleil ; tailles et distances schématiques."},
-      shapes: [
-        {"tag":"line","attrs":{"x1":23,"y1":35,"x2":335,"y2":35,"stroke":"#ffd36a"}},
-        {"tag":"path","attrs":{"d":"M 328 30 L 335 35 L 328 40","fill":"none","stroke":"#ffd36a"}},
-        {"tag":"g","attrs":{"transform":"translate(29 77)"},"body":"mercury","radius":11},
-        {"tag":"text","attrs":{"x":29,"y":112,"text-anchor":"middle"},"text":"Me"},
-        {"tag":"g","attrs":{"transform":"translate(72 77)"},"body":"venus","radius":11},
-        {"tag":"text","attrs":{"x":72,"y":112,"text-anchor":"middle"},"text":"V"},
-        {"tag":"g","attrs":{"transform":"translate(115 77)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":11},
-        {"tag":"text","attrs":{"x":115,"y":112,"text-anchor":"middle"},"text":{"de":"E","en":"E","fr":"T"}},
-        {"tag":"g","attrs":{"transform":"translate(158 77)"},"body":"mars","radius":11},
-        {"tag":"text","attrs":{"x":158,"y":112,"text-anchor":"middle"},"text":"Ma"},
-        {"tag":"g","attrs":{"transform":"translate(201 77)"},"body":"jupiter","radius":11},
-        {"tag":"text","attrs":{"x":201,"y":112,"text-anchor":"middle"},"text":"J"},
-        {"tag":"g","attrs":{"transform":"translate(244 77)"},"body":"saturn","radius":11},
-        {"tag":"text","attrs":{"x":244,"y":112,"text-anchor":"middle"},"text":"S"},
-        {"tag":"g","attrs":{"transform":"translate(287 77)"},"body":"uranus","radius":11},
-        {"tag":"text","attrs":{"x":287,"y":112,"text-anchor":"middle"},"text":"U"},
-        {"tag":"g","attrs":{"transform":"translate(330 77)"},"body":"neptune","radius":11},
-        {"tag":"text","attrs":{"x":330,"y":112,"text-anchor":"middle"},"text":"N"}
-      ]
-    },
+    "planets": planetOrderDiagram("E"),
+    "planets-fr": planetOrderDiagram("T"),
     "compass": {
       caption: {"de":"Im Uhrzeigersinn: Norden, Osten, Süden, Westen.","en":"Clockwise: north, east, south, west.","fr":"Dans le sens horaire : nord, est, sud, ouest."},
       shapes: [
@@ -611,22 +623,23 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"text","attrs":{"x":180,"y":41,"text-anchor":"middle"},"text":{"de":"1 Jahr Lichtweg","en":"1 year of light travel","fr":"1 an de trajet lumineux"}}
       ]
     },
+    // Stereographic J2000 positions centred on RA 194°, Dec +27°. North left, east down.
     "arcturus": {
-      caption: {"de":"Vom gebogenen Griff des Großen Wagens zu Arktur, dann weiter zu Spica. Nur eine schematische Suchhilfe, keine maßstäbliche Sternkarte.","en":"Follow the Big Dipper’s handle arc to Arcturus, then continue to Spica. A schematic guide, not a scaled star chart.","fr":"Suivre l’arc du manche de la Grande Casserole vers Arcturus, puis Spica. Repère schématique, pas une carte à l’échelle."},
+      caption: {"de":"Folge dem Bogen vom Ende der Deichsel über Arktur zu Spica. Drehe die Karte so, dass der Große Wagen am Himmel genauso liegt.","en":"Follow the arc from the tip of the handle through Arcturus to Spica. Turn the chart to match the Big Dipper in the sky.","fr":"Suis la courbe du manche vers Arcturus puis Spica. Tourne la carte pour orienter la Grande Casserole comme dans le ciel."},
       shapes: [
-        {"tag":"path","attrs":{"d":"M 33 40 L 61 35 L 75 55 L 47 59 Z M 75 55 L 99 67 L 119 90 L 136 102","fill":"none","stroke":"#91a2c4"}},
-        {"tag":"circle","attrs":{"cx":33,"cy":40,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":61,"cy":35,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":75,"cy":55,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":47,"cy":59,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":99,"cy":67,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":119,"cy":90,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":136,"cy":102,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"path","attrs":{"d":"M 136 102 Q 205 143 303 56","fill":"none","stroke":"#ffd36a","stroke-dasharray":"4 4"}},
-        {"tag":"circle","attrs":{"cx":213,"cy":112,"r":6,"fill":"#f09a7d"}},
-        {"tag":"circle","attrs":{"cx":303,"cy":56,"r":5,"fill":"#7dc9ff"}},
-        {"tag":"text","attrs":{"x":209,"y":141,"text-anchor":"middle"},"text":{"de":"Arktur","en":"Arcturus","fr":"Arcturus"}},
-        {"tag":"text","attrs":{"x":309,"y":35,"text-anchor":"middle"},"text":"Spica"}
+        {"tag":"path","attrs":{"d":"M 44 24 L 64 16 L 81 41 L 70 55 Z M 70 55 L 76 75 L 78 91 L 98 106","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":44,"cy":24,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":64,"cy":16,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":81,"cy":41,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":70,"cy":55,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":76,"cy":75,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":78,"cy":91,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":98,"cy":106,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"path","attrs":{"d":"M 98 106 Q 145 142 203 143 Q 264 144 320 104","fill":"none","stroke":"#ffd36a","stroke-dasharray":"4 4"}},
+        {"tag":"circle","attrs":{"cx":203,"cy":143,"r":6,"fill":"#f09a7d"}},
+        {"tag":"circle","attrs":{"cx":320,"cy":104,"r":5,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":203,"y":121,"text-anchor":"middle"},"text":{"de":"Arktur","en":"Arcturus","fr":"Arcturus"}},
+        {"tag":"text","attrs":{"x":313,"y":85,"text-anchor":"middle"},"text":"Spica"}
       ]
     },
     "galilean": {
@@ -646,12 +659,12 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "mercury": {
-      caption: {"de":"Ein Umlauf Merkurs um die Sonne: rund 88 Erdentage. Bahn und Körpergrößen schematisch.","en":"One Mercury orbit around the Sun: about 88 Earth days. Orbit and sizes are schematic.","fr":"Une révolution de Mercure autour du Soleil : environ 88 jours terrestres. Orbite et tailles schématiques."},
+      caption: {"de":"Ein Sonnenumlauf dauert rund 88 Erdentage. Zwei Umläufe ergeben einen Sonnentag. Bahn und Körpergrößen schematisch.","en":"One Mercury orbit around the Sun: about 88 Earth days. Orbit and sizes are schematic.","fr":"Une révolution de Mercure autour du Soleil : environ 88 jours terrestres. Orbite et tailles schématiques."},
       shapes: [
         {"tag":"ellipse","attrs":{"cx":180,"cy":68,"rx":112,"ry":43,"fill":"none","stroke":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":180,"cy":68,"r":14,"fill":"#ffd36a"}},
         {"tag":"g","attrs":{"transform":"translate(280 49)"},"body":"mercury","radius":8},
-        {"tag":"path","attrs":{"d":"M 90 42 L 96 29 L 103 42","fill":"none","stroke":"#ffd36a"}},
+        {"tag":"path","attrs":{"d":"M 104 31 L 96 40 L 110 41","fill":"none","stroke":"#ffd36a"}},
         {"tag":"text","attrs":{"x":180,"y":135,"text-anchor":"middle","font-size":17},"text":{"de":"88 Erdentage","en":"88 Earth days","fr":"88 jours terrestres"}},
         {"tag":"text","attrs":{"x":294,"y":29,"text-anchor":"middle"},"text":{"de":"Merkur","en":"Mercury","fr":"Mercure"}}
       ]
@@ -668,14 +681,17 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "venus-spin": {
-      caption: {"de":"Venus: eine Eigendrehung relativ zu den Sternen dauert rund 243 Erdentage, ein Sonnenumlauf 225. Das ist nicht die Länge ihres Sonnentages.","en":"Venus: one rotation relative to the stars takes about 243 Earth days, one orbit 225. This is not its solar-day length.","fr":"Vénus : une rotation par rapport aux étoiles dure environ 243 jours terrestres, une révolution 225. Ce n’est pas la durée du jour solaire."},
+      caption: {"de":"Venus in Erdentagen. Eine Eigendrehung bezieht sich auf die Sterne, ein Sonnentag reicht von einem Sonnenmittag zum nächsten.","en":"Venus in Earth days. Rotation is measured relative to the stars. A solar day runs from one solar noon to the next.","fr":"Durées en jours terrestres sur Vénus. La rotation se mesure par rapport aux étoiles. Un jour solaire sépare deux midis solaires successifs."},
       shapes: [
-        {"tag":"text","attrs":{"x":24,"y":25,"text-anchor":"start"},"text":{"de":"Eigendrehung","en":"Rotation","fr":"Rotation"}},
-        {"tag":"rect","attrs":{"x":24,"y":36,"width":243,"height":18,"fill":"#f09a7d","rx":4}},
-        {"tag":"text","attrs":{"x":277,"y":50,"text-anchor":"start","font-size":11},"text":{"de":"243 Tage","en":"243 days","fr":"243 jours"}},
-        {"tag":"text","attrs":{"x":24,"y":87,"text-anchor":"start"},"text":{"de":"Sonnenumlauf","en":"Orbit","fr":"Révolution"}},
-        {"tag":"rect","attrs":{"x":24,"y":98,"width":225,"height":18,"fill":"#ffd36a","rx":4}},
-        {"tag":"text","attrs":{"x":259,"y":112,"text-anchor":"start","font-size":11},"text":{"de":"225 Tage","en":"225 days","fr":"225 jours"}}
+        {"tag":"text","attrs":{"x":24,"y":21,"text-anchor":"start","font-size":16},"text":{"de":"Eigendrehung","en":"Rotation","fr":"Rotation"}},
+        {"tag":"rect","attrs":{"x":24,"y":28,"width":243,"height":15,"rx":3,"fill":"#f09a7d"}},
+        {"tag":"text","attrs":{"x":275,"y":41,"text-anchor":"start","font-size":15},"text":"243"},
+        {"tag":"text","attrs":{"x":24,"y":70,"text-anchor":"start","font-size":16},"text":{"de":"Sonnenumlauf","en":"Orbit","fr":"Révolution"}},
+        {"tag":"rect","attrs":{"x":24,"y":77,"width":225,"height":15,"rx":3,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":257,"y":90,"text-anchor":"start","font-size":15},"text":"225"},
+        {"tag":"text","attrs":{"x":24,"y":119,"text-anchor":"start","font-size":16},"text":{"de":"Sonnentag","en":"Solar day","fr":"Jour solaire"}},
+        {"tag":"rect","attrs":{"x":24,"y":126,"width":117,"height":15,"rx":3,"fill":"#ffd36a"}},
+        {"tag":"text","attrs":{"x":149,"y":139,"text-anchor":"start","font-size":15},"text":"117"}
       ]
     },
     "earth": {
@@ -706,7 +722,7 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "jupiter-size": {
-      caption: {"de":"Durchmesser im ungefähren Verhältnis 11 : 1. Der Abstand zwischen Erde und Jupiter ist frei gewählt.","en":"Diameters in an approximate 11:1 ratio. The separation between Earth and Jupiter is arbitrary.","fr":"Diamètres dans un rapport approximatif de 11 à 1. L’écart entre la Terre et Jupiter est arbitraire."},
+      caption: {"de":"Erde und Jupiter im Durchmesservergleich, rund 1 : 11. Der Abstand zwischen Erde und Jupiter ist frei gewählt.","en":"Earth and Jupiter have a diameter ratio of about 1:11. The separation between Earth and Jupiter is arbitrary.","fr":"Rapport des diamètres de la Terre et de Jupiter, environ 1 à 11. L’écart entre la Terre et Jupiter est arbitraire."},
       shapes: [
         {"tag":"g","attrs":{"transform":"translate(85 74)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":4},
         {"tag":"g","attrs":{"transform":"translate(244 74)"},"body":"jupiter","radius":44},
@@ -725,27 +741,14 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "saturn-density": {
-      caption: {"de":"Gleiche Volumina, symbolische Massepunkte: Saturn hat im Mittel weniger Masse pro Volumen als Wasser. Kein Experiment mit einem Wasserbecken.","en":"Equal volumes, symbolic mass dots: Saturn has less average mass per volume than water. Not an experiment in a pool.","fr":"Volumes égaux, points de masse symboliques : Saturne a moins de masse moyenne par volume que l’eau. Pas une expérience dans un bassin."},
+      caption: {"de":"Masse in Gramm für je einen Liter. Der Saturnwert ist aus der mittleren Dichte des ganzen Planeten berechnet. Die Wassermasse ist gerundet.","en":"Mass in grams for one litre each. The Saturn value uses the average density of the whole planet. The mass of water is rounded.","fr":"Masse en grammes pour un litre de chaque substance. Le calcul pour Saturne utilise la masse volumique moyenne de la planète entière. La masse de l’eau est arrondie."},
       shapes: [
-        {"tag":"rect","attrs":{"x":58,"y":30,"width":78,"height":78,"fill":"none","rx":4,"stroke":"#ffd36a"}},
-        {"tag":"rect","attrs":{"x":224,"y":30,"width":78,"height":78,"fill":"none","rx":4,"stroke":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":77,"cy":51,"r":4,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":117,"cy":51,"r":4,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":97,"cy":69,"r":4,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":77,"cy":89,"r":4,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":117,"cy":89,"r":4,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":243,"cy":49,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":263,"cy":49,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":283,"cy":49,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":243,"cy":69,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":263,"cy":69,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":283,"cy":69,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":243,"cy":89,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":263,"cy":89,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"circle","attrs":{"cx":283,"cy":89,"r":4,"fill":"#7dc9ff"}},
-        {"tag":"text","attrs":{"x":180,"y":78,"text-anchor":"middle","font-size":27},"text":"<"},
-        {"tag":"text","attrs":{"x":97,"y":137,"text-anchor":"middle"},"text":{"de":"Saturn · Mittel","en":"Saturn · average","fr":"Saturne · moyenne"}},
-        {"tag":"text","attrs":{"x":263,"y":137,"text-anchor":"middle"},"text":{"de":"Wasser","en":"Water","fr":"Eau"}}
+        {"tag":"text","attrs":{"x":24,"y":34,"text-anchor":"start","font-size":16},"text":{"de":"Saturn · Mittel","en":"Saturn · average","fr":"Saturne · moyenne"}},
+        {"tag":"rect","attrs":{"x":24,"y":41,"width":164.88,"height":15,"rx":3,"fill":"#f09a7d"}},
+        {"tag":"text","attrs":{"x":196.88,"y":54,"text-anchor":"start","font-size":15},"text":"687 g"},
+        {"tag":"text","attrs":{"x":24,"y":101,"text-anchor":"start","font-size":16},"text":{"de":"Wasser","en":"Water","fr":"Eau"}},
+        {"tag":"rect","attrs":{"x":24,"y":108,"width":240,"height":15,"rx":3,"fill":"#7dc9ff"}},
+        {"tag":"text","attrs":{"x":272,"y":121,"text-anchor":"start","font-size":15},"text":"1000 g"}
       ]
     },
     "uranus": {
@@ -767,7 +770,7 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"ellipse","attrs":{"cx":180,"cy":68,"rx":112,"ry":43,"fill":"none","stroke":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":180,"cy":68,"r":14,"fill":"#ffd36a"}},
         {"tag":"g","attrs":{"transform":"translate(280 49)"},"body":"neptune","radius":8},
-        {"tag":"path","attrs":{"d":"M 90 42 L 96 29 L 103 42","fill":"none","stroke":"#ffd36a"}},
+        {"tag":"path","attrs":{"d":"M 104 31 L 96 40 L 110 41","fill":"none","stroke":"#ffd36a"}},
         {"tag":"text","attrs":{"x":180,"y":135,"text-anchor":"middle","font-size":17},"text":{"de":"165 Erdenjahre","en":"165 Earth years","fr":"165 années terrestres"}},
         {"tag":"text","attrs":{"x":294,"y":29,"text-anchor":"middle"},"text":{"de":"Neptun","en":"Neptune","fr":"Neptune"}}
       ]
@@ -775,74 +778,95 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "sirius": {
       caption: {"de":"Sirius im Großen Hund hervorgehoben. Schematische Linienfigur; keine maßstäbliche Sternkarte und keine Helligkeitsskala.","en":"Sirius highlighted in Canis Major. Schematic stick figure, not a scaled star chart or brightness scale.","fr":"Sirius mise en évidence dans le Grand Chien. Figure schématique, sans échelle de position ni d’éclat."},
       shapes: [
-        {"tag":"line","attrs":{"x1":131,"y1":44,"x2":91,"y2":47,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":131,"y1":44,"x2":169,"y2":36,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":131,"y1":44,"x2":179,"y2":92,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":179,"y1":92,"x2":157,"y2":121,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":179,"y1":92,"x2":221,"y2":126,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":91,"y1":47,"x2":81,"y2":126,"stroke":"#91a2c4"}},
-        {"tag":"circle","attrs":{"cx":131,"cy":44,"r":6,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":91,"cy":47,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":169,"cy":36,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":179,"cy":92,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":157,"cy":121,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":221,"cy":126,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":81,"cy":126,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"line","attrs":{"x1":167,"y1":32,"x2":155,"y2":52,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":155,"y1":52,"x2":165,"y2":60,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":165,"y1":60,"x2":179,"y2":58,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":179,"y1":58,"x2":156,"y2":97,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":156,"y1":97,"x2":150,"y2":111,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":150,"y1":111,"x2":142,"y2":113,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":142,"y1":113,"x2":132,"y2":128,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":162,"y1":125,"x2":158,"y2":119,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":158,"y1":119,"x2":150,"y2":111,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":158,"y1":119,"x2":167,"y2":97,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":167,"y1":97,"x2":190,"y2":72,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":190,"y1":72,"x2":191,"y2":92,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":190,"y1":72,"x2":208,"y2":65,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":190,"y1":72,"x2":179,"y2":58,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":162,"y1":125,"x2":173,"y2":144,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":208,"y1":132,"x2":162,"y2":125,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":165,"y1":60,"x2":167,"y2":32,"stroke":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":167,"cy":32,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":155,"cy":52,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":165,"cy":60,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":179,"cy":58,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":156,"cy":97,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":150,"cy":111,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":142,"cy":113,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":132,"cy":128,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":162,"cy":125,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":158,"cy":119,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":167,"cy":97,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":190,"cy":72,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":191,"cy":92,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":208,"cy":65,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":173,"cy":144,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":208,"cy":132,"r":3,"fill":"#e9f0ff"}},
         {"tag":"text","attrs":{"x":180,"y":18,"text-anchor":"middle"},"text":{"de":"Großer Hund","en":"Canis Major","fr":"Grand Chien"}},
-        {"tag":"text","attrs":{"x":144,"y":48,"text-anchor":"start","fill":"#ffd36a"},"text":"Sirius"}
+        {"tag":"text","attrs":{"x":194,"y":52,"text-anchor":"start","fill":"#ffd36a"},"text":"Sirius"}
       ]
     },
     "regulus": {
       caption: {"de":"Regulus am Fuß der Sichel im Löwen hervorgehoben. Schematische Linienfigur; keine maßstäbliche Sternkarte oder Helligkeitsskala.","en":"Regulus highlighted at the foot of Leo’s sickle. Schematic stick figure, not a scaled star chart or brightness scale.","fr":"Régulus mise en évidence au pied de la faucille du Lion. Figure schématique, sans échelle de position ni d’éclat."},
       shapes: [
-        {"tag":"line","attrs":{"x1":244,"y1":121,"x2":244,"y2":87,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":244,"y1":87,"x2":222,"y2":64,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":222,"y1":64,"x2":226,"y2":41,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":226,"y1":41,"x2":261,"y2":29,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":261,"y1":29,"x2":280,"y2":45,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":222,"y1":64,"x2":129,"y2":56,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":129,"y1":56,"x2":65,"y2":108,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":65,"y1":108,"x2":129,"y2":101,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":129,"y1":101,"x2":244,"y2":121,"stroke":"#91a2c4"}},
-        {"tag":"circle","attrs":{"cx":244,"cy":121,"r":6,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":244,"cy":87,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":222,"cy":64,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":226,"cy":41,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":261,"cy":29,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":280,"cy":45,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":129,"cy":56,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":129,"cy":101,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":65,"cy":108,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"line","attrs":{"x1":61,"y1":112,"x2":125,"y2":110,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":125,"y1":110,"x2":238,"y2":136,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":238,"y1":136,"x2":238,"y2":102,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":238,"y1":102,"x2":217,"y2":81,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":217,"y1":81,"x2":127,"y2":74,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":127,"y1":74,"x2":61,"y2":112,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":217,"y1":81,"x2":222,"y2":55,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":222,"y1":55,"x2":260,"y2":35,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":260,"y1":35,"x2":272,"y2":50,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":127,"y1":74,"x2":125,"y2":110,"stroke":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":238,"cy":136,"r":5,"fill":"#ffd36a"}},
+        {"tag":"circle","attrs":{"cx":61,"cy":112,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":125,"cy":110,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":238,"cy":102,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":217,"cy":81,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":127,"cy":74,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":222,"cy":55,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":260,"cy":35,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":272,"cy":50,"r":3,"fill":"#e9f0ff"}},
         {"tag":"text","attrs":{"x":180,"y":18,"text-anchor":"middle"},"text":{"de":"Löwe","en":"Leo","fr":"Lion"}},
-        {"tag":"text","attrs":{"x":257,"y":125,"text-anchor":"start","fill":"#ffd36a"},"text":{"de":"Regulus","en":"Regulus","fr":"Régulus"}}
+        {"tag":"text","attrs":{"x":251,"y":141,"text-anchor":"start","fill":"#ffd36a"},"text":{"de":"Regulus","en":"Regulus","fr":"Régulus"}}
       ]
     },
     "betelgeuse": {
       caption: {"de":"Beteigeuze an Orions Schulter hervorgehoben. Sternbild und Größenvergleich mit der Sonne sind schematisch, kein messbarer Größenmaßstab.","en":"Betelgeuse highlighted at Orion’s shoulder. Constellation and comparison with the Sun are schematic, not a measurable size scale.","fr":"Bételgeuse mise en évidence à l’épaule d’Orion. Constellation et comparaison au Soleil schématiques, sans échelle mesurable."},
       shapes: [
-        {"tag":"line","attrs":{"x1":64,"y1":39,"x2":102,"y2":25,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":102,"y1":25,"x2":137,"y2":43,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":64,"y1":39,"x2":92,"y2":86,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":137,"y1":43,"x2":112,"y2":76,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":112,"y1":76,"x2":102,"y2":81,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":102,"y1":81,"x2":92,"y2":86,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":92,"y1":86,"x2":65,"y2":128,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":112,"y1":76,"x2":145,"y2":120,"stroke":"#91a2c4"}},
-        {"tag":"line","attrs":{"x1":65,"y1":128,"x2":145,"y2":120,"stroke":"#91a2c4"}},
-        {"tag":"circle","attrs":{"cx":64,"cy":39,"r":6,"fill":"#ffd36a"}},
-        {"tag":"circle","attrs":{"cx":137,"cy":43,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":112,"cy":76,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":102,"cy":81,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":92,"cy":86,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":65,"cy":128,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":145,"cy":120,"r":3,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":102,"cy":25,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"line","attrs":{"x1":91,"y1":83,"x2":97,"y2":79,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":97,"y1":79,"x2":103,"y2":74,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":71,"y1":32,"x2":91,"y2":83,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":91,"y1":83,"x2":81,"y2":127,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":81,"y1":127,"x2":127,"y2":118,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":127,"y1":118,"x2":103,"y2":74,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":103,"y1":74,"x2":112,"y2":38,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":112,"y1":38,"x2":98,"y2":18,"stroke":"#91a2c4"}},
+        {"tag":"line","attrs":{"x1":98,"y1":18,"x2":71,"y2":32,"stroke":"#91a2c4"}},
+        {"tag":"circle","attrs":{"cx":71,"cy":32,"r":5,"fill":"#f09a7d"}},
+        {"tag":"circle","attrs":{"cx":91,"cy":83,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":97,"cy":79,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":103,"cy":74,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":81,"cy":127,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":127,"cy":118,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":112,"cy":38,"r":3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":98,"cy":18,"r":3,"fill":"#e9f0ff"}},
         {"tag":"text","attrs":{"x":100,"y":149,"text-anchor":"middle"},"text":"Orion"},
         {"tag":"circle","attrs":{"cx":262,"cy":62,"r":31,"fill":"#f09a7d"}},
         {"tag":"circle","attrs":{"cx":262,"cy":125,"r":3,"fill":"#ffd36a"}},
         {"tag":"text","attrs":{"x":262,"y":16,"text-anchor":"middle"},"text":{"de":"Beteigeuze","en":"Betelgeuse","fr":"Bételgeuse"}},
         {"tag":"text","attrs":{"x":262,"y":149,"text-anchor":"middle"},"text":{"de":"Sonne","en":"Sun","fr":"Soleil"}},
-        {"tag":"line","attrs":{"x1":72,"y1":39,"x2":223,"y2":50,"stroke":"#f09a7d","stroke-dasharray":"3 4"}}
+        {"tag":"path","attrs":{"d":"M 74 28 L 88 9 H 157 L 224 50","fill":"none","stroke":"#f09a7d","stroke-dasharray":"3 4"}}
       ]
     },
     "proxima": {
@@ -868,7 +892,8 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"line","attrs":{"x1":170,"y1":70,"x2":170,"y2":78,"stroke":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":178,"cy":68,"r":4,"fill":"#ffd36a"}},
         {"tag":"text","attrs":{"x":245,"y":65,"text-anchor":"start"},"text":{"de":"Polarstern","en":"Polaris","fr":"Polaire"}},
-        {"tag":"text","attrs":{"x":170,"y":149,"text-anchor":"middle"},"text":"N"}
+        {"tag":"text","attrs":{"x":170,"y":149,"text-anchor":"middle"},"text":"N"},
+        {"tag":"line","attrs":{"x1":184,"y1":68,"x2":239,"y2":60,"stroke":"#ffd36a"}}
       ]
     },
     "sunlight": {
@@ -918,7 +943,7 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     "pulsar-beam": {
       caption: {"de":"Die gestrichelte Linie ist die Drehachse. Die Strahlen stehen schräg dazu und schwenken mit dem Stern. Ein Puls erreicht uns, wenn ein Strahl über die Erde streicht. Schematische Ansicht.","en":"The dashed line is the spin axis. The tilted beams sweep around as the star turns. We receive a pulse when a beam sweeps past Earth. Schematic view.","fr":"La ligne pointillée représente l’axe de rotation. Les faisceaux inclinés tournent avec l’étoile. Une impulsion nous parvient lorsqu’un faisceau balaie la Terre. Vue schématique."},
       shapes: [
-        {"tag":"path","attrs":{"d":"M 132 82 L 34 105 L 40 119 Z M 132 82 L 298 17 L 304 43 Z","fill":"#ffd36a"}},
+        {"tag":"path","attrs":{"d":"M 132 82 L 34 105 L 38 119 Z M 132 82 L 301 17 L 305 42 Z","fill":"#ffd36a"}},
         {"tag":"line","attrs":{"x1":132,"y1":17,"x2":132,"y2":146,"stroke":"#d1e0ff","stroke-dasharray":"4 4"}},
         {"tag":"circle","attrs":{"cx":132,"cy":82,"r":19,"fill":"#a8beff","stroke":"#e8f1ff","stroke-width":2}},
         {"tag":"path","attrs":{"d":"M 107 52 C 83 60 84 36 107 31 M 99 27 L 107 31 L 100 36","fill":"none","stroke":"#7dc9ff","stroke-width":2}},
@@ -941,7 +966,7 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "supernova-ejecta": {
-      caption: {"de":"Links ein massereicher Stern, rechts ausgeworfenes Gas. Die Pfeile zeigen die Ausbreitung. O und S stehen für Sauerstoff und Schwefel. Schematische Größen und Farben.","en":"A massive star on the left and expelled gas on the right. The arrows show its expansion. O and S stand for oxygen and sulfur. Sizes and colours are schematic.","fr":"Une étoile massive à gauche et le gaz éjecté à droite. Les flèches indiquent l’expansion. O et S désignent l’oxygène et le soufre. Tailles et couleurs schématiques."},
+      caption: {"de":"Kernkollaps eines massereichen Sterns. Die Pfeile zeigen, wie sich das Gas ausbreitet. O und S stehen für Sauerstoff und Schwefel. Größen und Farben sind schematisch.","en":"Core collapse in a massive star. Arrows show the gas expanding. O and S stand for oxygen and sulphur. Sizes and colours are schematic.","fr":"Effondrement du cœur d’une étoile massive. Les flèches indiquent l’expansion du gaz. O et S désignent l’oxygène et le soufre. Tailles et couleurs schématiques."},
       shapes: [
         {"tag":"circle","attrs":{"cx":69,"cy":70,"r":32,"fill":"#d67e66","stroke":"#f0a965","stroke-width":3}},
         {"tag":"circle","attrs":{"cx":69,"cy":70,"r":13,"fill":"#ffd36a"}},
@@ -966,7 +991,43 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"path","attrs":{"d":"M 96 69 H 124 M 118 64 L 124 69 L 118 74 M 231 69 H 256 M 250 64 L 256 69 L 250 74","fill":"none","stroke":"#e1e9f8","stroke-width":2}},
         {"tag":"text","attrs":{"x":55,"y":134,"text-anchor":"middle","font-size":18},"text":{"de":"Ruheform","en":"At rest","fr":"Au repos"}},
         {"tag":"text","attrs":{"x":180,"y":134,"text-anchor":"middle","font-size":18},"text":{"de":"waagerecht","en":"horizontal","fr":"horizontal"}},
-        {"tag":"text","attrs":{"x":303,"y":134,"text-anchor":"middle","font-size":18},"text":{"de":"senkrecht","en":"vertical","fr":"vertical"}}
+        {"tag":"text","attrs":{"x":303,"y":134,"text-anchor":"middle","font-size":18},"text":{"de":"senkrecht","en":"vertical","fr":"vertical"}},
+        {"tag":"circle","attrs":{"cx":84,"cy":69,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":80,"cy":84,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":70,"cy":94,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":55,"cy":98,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":41,"cy":94,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":30,"cy":84,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":26,"cy":69,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":30,"cy":55,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":40,"cy":44,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":55,"cy":40,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":70,"cy":44,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":80,"cy":54,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":220,"cy":69,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":215,"cy":79,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":200,"cy":85,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":88,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":160,"cy":85,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":145,"cy":79,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":140,"cy":69,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":145,"cy":60,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":160,"cy":53,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":50,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":200,"cy":53,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":215,"cy":59,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":322,"cy":69,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":319,"cy":89,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":313,"cy":104,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":303,"cy":109,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":294,"cy":104,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":287,"cy":89,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":284,"cy":69,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":287,"cy":49,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":294,"cy":34,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":303,"cy":29,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":313,"cy":34,"r":2.3,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":319,"cy":49,"r":2.3,"fill":"#e9f0ff"}}
       ]
     },
     "white-dwarf": {
@@ -1025,9 +1086,9 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "kirkwood-gaps": {
-      caption: {"de":"Schematisches Histogramm: Bei der 3:1-Resonanz mit Jupiter gibt es weniger Asteroidenbahnen dieser Größe.","en":"Schematic histogram: fewer asteroid orbits have the size corresponding to Jupiter’s 3:1 resonance.","fr":"Histogramme schématique : à la résonance 3:1 avec Jupiter, les orbites de cette taille sont moins nombreuses."},
+      caption: {"de":"Jeder Balken zählt Asteroiden in einem Bereich der großen Halbachse, einem Maß für die Bahngröße. Der Einbruch bei 3:1 ist schematisch. Es gibt dort keinen leeren Ring im All.","en":"Each bar counts asteroids in a range of semi-major axes, a measure of orbit size. The dip at 3:1 is schematic. There is no empty ring in space.","fr":"Chaque barre représente le nombre d’astéroïdes dans un intervalle de demi-grands axes, une mesure de la taille des orbites. Le creux à 3:1 est schématique. Il ne correspond pas à un anneau vide dans l’espace."},
       shapes: [
-        {"tag":"rect","attrs":{"x":124,"y":33,"width":28,"height":83,"fill":"#3e2e33","rx":4}},
+        {"tag":"rect","attrs":{"x":136,"y":33,"width":28,"height":83,"fill":"#3e2e33","rx":4}},
         {"tag":"line","attrs":{"x1":34,"y1":116,"x2":331,"y2":116,"stroke":"#91a2c4"}},
         {"tag":"line","attrs":{"x1":34,"y1":43,"x2":34,"y2":116,"stroke":"#91a2c4"}},
         {"tag":"rect","attrs":{"x":40,"y":99,"width":10,"height":16,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
@@ -1036,9 +1097,9 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"rect","attrs":{"x":82,"y":66,"width":10,"height":49,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":96,"y":52,"width":10,"height":63,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":110,"y":45,"width":10,"height":70,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
-        {"tag":"rect","attrs":{"x":124,"y":72,"width":10,"height":43,"fill":"#ffd36a","opacity":0.78,"rx":1}},
+        {"tag":"rect","attrs":{"x":124,"y":72,"width":10,"height":43,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":138,"y":104,"width":10,"height":11,"fill":"#ffd36a","opacity":0.78,"rx":1}},
-        {"tag":"rect","attrs":{"x":152,"y":108,"width":10,"height":7,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
+        {"tag":"rect","attrs":{"x":152,"y":108,"width":10,"height":7,"fill":"#ffd36a","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":166,"y":76,"width":10,"height":39,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":180,"y":54,"width":10,"height":61,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":194,"y":43,"width":10,"height":72,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
@@ -1050,8 +1111,8 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"rect","attrs":{"x":278,"y":82,"width":10,"height":33,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":292,"y":92,"width":10,"height":23,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
         {"tag":"rect","attrs":{"x":306,"y":98,"width":10,"height":17,"fill":"#7dc9ff","opacity":0.78,"rx":1}},
-        {"tag":"line","attrs":{"x1":137,"y1":29,"x2":137,"y2":104,"stroke":"#ffd36a","stroke-dasharray":"3 4"}},
-        {"tag":"text","attrs":{"x":137,"y":21,"font-size":14,"text-anchor":"middle"},"text":{"de":"3:1 mit Jupiter","en":"3:1 with Jupiter","fr":"3:1 avec Jupiter"}},
+        {"tag":"line","attrs":{"x1":150,"y1":29,"x2":150,"y2":104,"stroke":"#ffd36a","stroke-dasharray":"3 4"}},
+        {"tag":"text","attrs":{"x":150,"y":21,"font-size":14,"text-anchor":"middle"},"text":{"de":"3:1 mit Jupiter","en":"3:1 with Jupiter","fr":"3:1 avec Jupiter"}},
         {"tag":"text","attrs":{"x":183,"y":141,"font-size":14,"text-anchor":"middle"},"text":{"de":"Kleinere → größere Bahnen","en":"Smaller → larger orbits","fr":"Orbites plus petites → plus grandes"}}
       ]
     },
@@ -1117,12 +1178,12 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "moon-libration": {
-      caption: {"de":"Zwei Ansichten zu verschiedenen Zeiten. Die markierten Randstreifen kommen abwechselnd in Sicht. Die Verschiebung ist überzeichnet.","en":"Two views at different times. The marked strips at the limb come into view in turn. Motion is exaggerated.","fr":"Deux vues à des moments différents. Les bandes marquées au bord se dévoilent tour à tour. Le déplacement est amplifié."},
+      caption: {"de":"Die gelben Streifen markieren abwechselnd sichtbare Randgebiete. Verfolge den runden Krater unten auf beiden Scheiben. Die seitliche Libration ist stark überzeichnet, die Oberflächenmerkmale sind erfunden.","en":"Yellow strips show areas that come into view in turn. Follow the round crater near the bottom of each disc. The side-to-side libration is exaggerated and the surface features are illustrative.","fr":"Les bandes jaunes indiquent les régions visibles à tour de rôle. Suis le cratère rond au bas de chaque disque. La libration en longitude est exagérée et les reliefs sont fictifs."},
       shapes: [
         {"tag":"circle","attrs":{"cx":91,"cy":70,"r":41,"fill":"#aebaca","stroke":"#e9f0ff"}},
         {"tag":"circle","attrs":{"cx":269,"cy":70,"r":41,"fill":"#aebaca","stroke":"#e9f0ff"}},
-        {"tag":"path","attrs":{"d":"M 91 29 C 47 32 41 96 91 111 C 73 97 61 74 75 49 Z","fill":"#5b839c"}},
-        {"tag":"path","attrs":{"d":"M 269 29 C 313 32 319 96 269 111 C 287 97 299 74 285 49 Z","fill":"#5b839c"}},
+        {"tag":"path","attrs":{"d":"M 91 29 A 41 41 0 0 0 91 111 A 32 41 0 0 1 91 29 Z","fill":"#ffd36a"}},
+        {"tag":"path","attrs":{"d":"M 269 29 A 41 41 0 0 1 269 111 A 32 41 0 0 0 269 29 Z","fill":"#ffd36a"}},
         {"tag":"path","attrs":{"d":"M 96 45 Q 118 46 123 61 Q 112 74 107 69 L 93 75 Q 82 66 96 45 Z","fill":"#68788d"}},
         {"tag":"path","attrs":{"d":"M 241 45 Q 263 46 268 61 Q 257 74 252 69 L 238 75 Q 227 66 241 45 Z","fill":"#68788d"}},
         {"tag":"circle","attrs":{"cx":107,"cy":88,"r":7,"fill":"#8292a7","stroke":"#cad4e3"}},
@@ -1150,15 +1211,15 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "comet-tails": {
-      caption: {"de":"Zwei Positionen auf derselben Kometenbahn. Der blaue Ionenschweif weist jeweils von der Sonne weg. Der helle Staubschweif krümmt sich.","en":"Two positions on the same comet orbit. The blue ion tail points away from the Sun at both positions. The pale dust tail curves.","fr":"Deux positions sur la même orbite. La queue ionique bleue s’éloigne du Soleil dans les deux cas. La queue de poussière claire se courbe."},
+      caption: {"de":"Von links nach rechts passiert der Komet die Sonne. Der blaue Ionenschweif zeigt an beiden Orten von ihr weg. Der helle Staubschweif ist gekrümmt. Bahn und Schweiflängen sind schematisch.","en":"The comet passes the Sun from left to right. At both positions the blue ion tail points away from the Sun. The pale dust tail curves. The orbit and tail lengths are schematic.","fr":"La comète passe près du Soleil de gauche à droite. Aux deux positions, la queue ionique bleue pointe à l’opposé du Soleil. La queue de poussière claire est courbe. Orbite et longueurs schématiques."},
       shapes: [
-        {"tag":"path","attrs":{"d":"M 23 28 C 127 43 123 117 180 117 C 237 117 233 43 337 28","fill":"none","stroke":"#91a2c4","stroke-dasharray":"5 5","opacity":0.65}},
-        {"tag":"path","attrs":{"d":"M 77 42 L 90 44 L 83 32 M 274 42 L 286 43 L 280 51","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"path","attrs":{"d":"M 37 17.05 Q 180 202.95 323 17.05","fill":"none","stroke":"#91a2c4","stroke-dasharray":"5 5","opacity":0.65}},
+        {"tag":"path","attrs":{"d":"M 61 59 L 74 59 L 74 46 M 285 46 L 298 46 L 298 59","fill":"none","stroke":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":180,"cy":55,"r":15,"fill":"#ffd36a"}},
-        {"tag":"path","attrs":{"d":"M 115 71 L 36 90 L 113 67 Z M 246 70 L 325 90 L 245 66 Z","fill":"#7dc9ff","opacity":0.76}},
-        {"tag":"path","attrs":{"d":"M 114 72 Q 78 101 27 107 Q 76 94 109 68 Z M 247 73 Q 278 110 339 112 Q 287 100 252 68 Z","fill":"#e8c89f","opacity":0.74}},
-        {"tag":"circle","attrs":{"cx":114,"cy":70,"r":5,"fill":"#e9f0ff"}},
-        {"tag":"circle","attrs":{"cx":246,"cy":70,"r":5,"fill":"#e9f0ff"}},
+        {"tag":"path","attrs":{"d":"M 113 88 L 48 125.4 L 115 92.4 Z M 245 92.4 L 312 125.4 L 247 88 Z","fill":"#7dc9ff","opacity":0.76}},
+        {"tag":"path","attrs":{"d":"M 115 88 Q 67 106 21 84 Q 64 115 114 93 Z M 243 91 Q 264 113 274 126 Q 277 112 248 88 Z","fill":"#e8c89f","opacity":0.74}},
+        {"tag":"circle","attrs":{"cx":114,"cy":90.2,"r":5,"fill":"#e9f0ff"}},
+        {"tag":"circle","attrs":{"cx":246,"cy":90.2,"r":5,"fill":"#e9f0ff"}},
         {"tag":"line","attrs":{"x1":39,"y1":138,"x2":57,"y2":138,"stroke":"#7dc9ff","stroke-width":3}},
         {"tag":"text","attrs":{"x":64,"y":142,"font-size":13,"text-anchor":"start"},"text":{"de":"Ionenschweif","en":"Ion tail","fr":"Queue ionique"}},
         {"tag":"line","attrs":{"x1":200,"y1":138,"x2":218,"y2":138,"stroke":"#e8c89f","stroke-width":3}},
@@ -1174,8 +1235,8 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
         {"tag":"circle","attrs":{"cx":80,"cy":74,"r":10,"fill":"#ffd36a"}},
         {"tag":"g","attrs":{"transform":"translate(113 66)","class":"knowledge-earth-unshadowed"},"body":"earth","radius":8},
         {"tag":"g","attrs":{"transform":"translate(136 74)"},"body":"mars","radius":9},
-        {"tag":"path","attrs":{"d":"M 59 52 L 68 52 L 64 45 M 54 43 L 60 39 L 51 37","fill":"none","stroke":"#91a2c4"}},
-        {"tag":"path","attrs":{"d":"M 118 68 L 141 76 L 157 81","fill":"none","stroke":"#91a2c4","stroke-dasharray":"3 4"}},
+        {"tag":"path","attrs":{"d":"M 70 46 L 63 54 L 74 55 M 55 34 L 48 43 L 60 44","fill":"none","stroke":"#91a2c4"}},
+        {"tag":"path","attrs":{"d":"M 113 66 L 159 82","fill":"none","stroke":"#91a2c4","stroke-dasharray":"3 4"}},
         {"tag":"circle","attrs":{"cx":195,"cy":48,"r":1.8,"fill":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":227,"cy":63,"r":1.8,"fill":"#91a2c4"}},
         {"tag":"circle","attrs":{"cx":248,"cy":36,"r":1.8,"fill":"#91a2c4"}},
@@ -1192,35 +1253,33 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "stellar-absorption": {
-      caption: {"de":"Weißes Licht wird im Prisma aufgefächert. Die dunklen Linien markieren absorbierte Wellenlängen. Farben und Linien sind schematisch.","en":"White light spreads out through a prism. Dark lines mark absorbed wavelengths. Colours and lines are schematic.","fr":"Le prisme décompose la lumière blanche. Les raies sombres indiquent les longueurs d’onde absorbées. Couleurs et raies schématiques."},
+      caption: {"de":"Im Glasprisma wird violettes Licht stärker abgelenkt als rotes. Rechts ist das Spektrum vergrößert. Die dunklen Linien sind Beispiele ohne Wellenlängenskala.","en":"The glass prism bends violet light more than red light. The enlarged spectrum on the right shows illustrative dark lines without a wavelength scale.","fr":"Le prisme de verre dévie davantage le violet que le rouge. Le spectre agrandi à droite montre des exemples de raies sombres sans échelle de longueur d’onde."},
       shapes: [
-        {"tag":"line","attrs":{"x1":22,"y1":62,"x2":81,"y2":62,"stroke":"#e9f0ff","stroke-width":3}},
-        {"tag":"path","attrs":{"d":"M 94 34 L 60 100 L 128 100 Z","fill":"#253d59","stroke":"#7dc9ff"}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 38","fill":"none","stroke":"#7760da","stroke-width":1.8}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 46","fill":"none","stroke":"#5179ed","stroke-width":1.8}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 54","fill":"none","stroke":"#35aae4","stroke-width":1.8}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 62","fill":"none","stroke":"#67c486","stroke-width":1.8}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 70","fill":"none","stroke":"#eed362","stroke-width":1.8}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 78","fill":"none","stroke":"#f6aa5d","stroke-width":1.8}},
-        {"tag":"path","attrs":{"d":"M 108 65 L 160 86","fill":"none","stroke":"#e16762","stroke-width":1.8}},
-        {"tag":"rect","attrs":{"x":159,"y":36,"width":25,"height":50,"fill":"#7760da"}},
-        {"tag":"rect","attrs":{"x":184,"y":36,"width":25,"height":50,"fill":"#5179ed"}},
-        {"tag":"rect","attrs":{"x":209,"y":36,"width":25,"height":50,"fill":"#35aae4"}},
-        {"tag":"rect","attrs":{"x":234,"y":36,"width":25,"height":50,"fill":"#67c486"}},
-        {"tag":"rect","attrs":{"x":259,"y":36,"width":25,"height":50,"fill":"#eed362"}},
-        {"tag":"rect","attrs":{"x":284,"y":36,"width":25,"height":50,"fill":"#f6aa5d"}},
-        {"tag":"rect","attrs":{"x":309,"y":36,"width":25,"height":50,"fill":"#e16762"}},
-        {"tag":"rect","attrs":{"x":175,"y":36,"width":2,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":188,"y":36,"width":4,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":214,"y":36,"width":2,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":232,"y":36,"width":5,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":262,"y":36,"width":3,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":283,"y":36,"width":4,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":311,"y":36,"width":2,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"rect","attrs":{"x":326,"y":36,"width":4,"height":50,"fill":"#0d1930","opacity":0.92}},
-        {"tag":"text","attrs":{"x":94,"y":127,"font-size":14,"text-anchor":"middle"},"text":{"de":"Prisma","en":"Prism","fr":"Prisme"}},
-        {"tag":"text","attrs":{"x":246,"y":119,"font-size":14,"text-anchor":"middle"},"text":{"de":"Absorptionslinien","en":"Absorption lines","fr":"Raies d’absorption"}},
-        {"tag":"path","attrs":{"d":"M 247 107 L 263 89","fill":"none","stroke":"#91a2c4"}}
+        {"tag":"line","attrs":{"x1":12,"y1":61,"x2":61,"y2":47,"stroke":"#e9f0ff","stroke-width":2}},
+        {"tag":"path","attrs":{"d":"M 80 10 L 37 94 L 123 94 Z","fill":"#253d59","stroke":"#7dc9ff"}},
+        {"tag":"line","attrs":{"x1":61,"y1":47,"x2":99,"y2":47,"stroke":"#e9f0ff","stroke-width":2}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":57,"stroke":"#e16762"}},
+        {"tag":"rect","attrs":{"x":190,"y":51,"width":140,"height":11.2,"fill":"#e16762"}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":68,"stroke":"#f6aa5d"}},
+        {"tag":"rect","attrs":{"x":190,"y":62,"width":140,"height":11.2,"fill":"#f6aa5d"}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":79,"stroke":"#eed362"}},
+        {"tag":"rect","attrs":{"x":190,"y":73,"width":140,"height":11.2,"fill":"#eed362"}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":90,"stroke":"#67c486"}},
+        {"tag":"rect","attrs":{"x":190,"y":84,"width":140,"height":11.2,"fill":"#67c486"}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":101,"stroke":"#35aae4"}},
+        {"tag":"rect","attrs":{"x":190,"y":95,"width":140,"height":11.2,"fill":"#35aae4"}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":112,"stroke":"#5179ed"}},
+        {"tag":"rect","attrs":{"x":190,"y":106,"width":140,"height":11.2,"fill":"#5179ed"}},
+        {"tag":"line","attrs":{"x1":99,"y1":47,"x2":190,"y2":123,"stroke":"#7760da"}},
+        {"tag":"rect","attrs":{"x":190,"y":117,"width":140,"height":11.2,"fill":"#7760da"}},
+        {"tag":"rect","attrs":{"x":190,"y":59,"width":140,"height":2.5,"fill":"#071020"}},
+        {"tag":"rect","attrs":{"x":190,"y":68,"width":140,"height":2.5,"fill":"#071020"}},
+        {"tag":"rect","attrs":{"x":190,"y":85,"width":140,"height":2.5,"fill":"#071020"}},
+        {"tag":"rect","attrs":{"x":190,"y":89,"width":140,"height":2.5,"fill":"#071020"}},
+        {"tag":"rect","attrs":{"x":190,"y":108,"width":140,"height":2.5,"fill":"#071020"}},
+        {"tag":"rect","attrs":{"x":190,"y":121,"width":140,"height":2.5,"fill":"#071020"}},
+        {"tag":"text","attrs":{"x":80,"y":119,"text-anchor":"middle","font-size":15},"text":{"de":"Prisma","en":"Prism","fr":"Prisme"}},
+        {"tag":"text","attrs":{"x":260,"y":148,"text-anchor":"middle","font-size":15},"text":{"de":"Absorptionslinien","en":"Absorption lines","fr":"Raies d’absorption"}}
       ]
     },
     "coronagraph": {
@@ -1285,35 +1344,23 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
       ]
     },
     "cosmic-carbon": {
-      caption: {"de":"Holz enthält Kohlenstoff. Die Gitter zeigen schematisch die Schichten im Graphit und die räumlichen Bindungen im Diamanten.","en":"Wood contains carbon. The diagrams show graphite’s layers and diamond’s three-dimensional bonds.","fr":"Le bois contient du carbone. Les schémas montrent les couches du graphite et les liaisons tridimensionnelles du diamant."},
+      caption: {"de":"Das Modell zeigt die direkten Nachbarn eines Kohlenstoffatoms. Im Graphit sind es drei in derselben Schicht, im Diamant vier im Raum.","en":"The model shows the nearest neighbours of a carbon atom. In graphite there are three in one sheet. In diamond there are four in three dimensions.","fr":"Le modèle montre les voisins directs d’un atome de carbone. Dans le graphite, il en a trois dans un même feuillet. Dans le diamant, il en a quatre dans l’espace."},
       shapes: [
         {"tag":"path","attrs":{"d":"M 118 26 V 110 M 240 26 V 110","fill":"none","stroke":"#344764"}},
         {"tag":"path","attrs":{"d":"M -38 -3 C -39 -23 -23 -35 -3 -36 C 21 -40 39 -24 40 -6 C 43 14 29 32 9 36 C -14 42 -35 29 -38 -3Z","fill":"#70452e","stroke":"#b17c54","transform":"translate(59 68) scale(0.99)"}},
         {"tag":"circle","attrs":{"cx":0,"cy":0,"r":33,"fill":"#cb975f","stroke":"#e1b380","transform":"translate(59 68) scale(0.99)"}},
         {"tag":"path","attrs":{"d":"M -27 1 C -30 -18 -14 -29 3 -28 C 21 -27 31 -14 28 1 C 27 17 10 29 -5 26 C -18 25 -27 15 -27 1Z M -21 0 C -22 -12 -10 -23 2 -22 C 15 -22 24 -12 23 0 C 22 13 10 22 -2 21 C -13 21 -20 11 -21 0Z M -15 1 C -16 -9 -7 -16 2 -16 C 12 -16 18 -8 17 0 C 16 9 8 15 0 15 C -9 15 -15 9 -15 1Z M -9 0 C -8 -9 3 -13 9 -7 C 17 3 4 14 -5 8 C -8 6 -9 3 -9 0Z M -3 1 Q 2 -5 6 0 Q 5 5 1 5 M 15 14 L 30 25","fill":"none","stroke":"#805137","transform":"translate(59 68) scale(0.99)"}},
-        {"tag":"path","attrs":{"d":"M 141 55 L 158 42 H 191 L 220 52 L 201 66 H 167Z M 158 42 L 167 66 M 191 42 L 201 66 M 150 49 L 210 59 M 141 73 L 158 60 M 141 73 L 167 84 H 201 L 220 70 M 148 77 L 210 77 M 141 91 L 167 103 H 201 L 220 89 M 155 98 L 208 97","fill":"none","stroke":"#879bb4"}},
-        {"tag":"circle","attrs":{"cx":141,"cy":55,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":158,"cy":42,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":191,"cy":42,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":220,"cy":52,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":167,"cy":66,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":201,"cy":66,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":141,"cy":73,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":220,"cy":70,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":167,"cy":84,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":201,"cy":84,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":141,"cy":91,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":220,"cy":89,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":167,"cy":103,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"circle","attrs":{"cx":201,"cy":103,"r":2.4,"fill":"#c0cddd"}},
-        {"tag":"path","attrs":{"d":"M 300 69 L 300 38 L 270 57 L 300 69 L 322 52 L 300 38 M 300 69 L 304 96 L 270 82 L 270 57 M 304 96 L 332 83 L 322 52 M 300 69 L 332 83","fill":"none","stroke":"#79afd1"}},
-        {"tag":"circle","attrs":{"cx":300,"cy":69,"r":3.8,"fill":"#b8e4ff"}},
-        {"tag":"circle","attrs":{"cx":300,"cy":38,"r":3.8,"fill":"#b8e4ff"}},
-        {"tag":"circle","attrs":{"cx":270,"cy":57,"r":3.8,"fill":"#b8e4ff"}},
-        {"tag":"circle","attrs":{"cx":322,"cy":52,"r":3.8,"fill":"#b8e4ff"}},
-        {"tag":"circle","attrs":{"cx":304,"cy":96,"r":3.8,"fill":"#b8e4ff"}},
-        {"tag":"circle","attrs":{"cx":270,"cy":82,"r":3.8,"fill":"#b8e4ff"}},
-        {"tag":"circle","attrs":{"cx":332,"cy":83,"r":3.8,"fill":"#b8e4ff"}},
+        {"tag":"path","attrs":{"d":"M 180 70 L 152 86 M 180 70 L 208 86 M 180 70 L 180 38","fill":"none","stroke":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":70,"r":3.6,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":152,"cy":86,"r":3.6,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":208,"cy":86,"r":3.6,"fill":"#c0cddd"}},
+        {"tag":"circle","attrs":{"cx":180,"cy":38,"r":3.6,"fill":"#c0cddd"}},
+        {"tag":"path","attrs":{"d":"M 300 69 L 300 35 M 300 69 L 268 78 M 300 69 L 327 91 M 300 69 L 310 59","fill":"none","stroke":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":300,"cy":69,"r":3.6,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":300,"cy":35,"r":3.6,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":268,"cy":78,"r":3.6,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":327,"cy":91,"r":3.6,"fill":"#b8e4ff"}},
+        {"tag":"circle","attrs":{"cx":310,"cy":59,"r":3.6,"fill":"#b8e4ff"}},
         {"tag":"text","attrs":{"x":59,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Holz","en":"Wood","fr":"Bois"}},
         {"tag":"text","attrs":{"x":180,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Graphit","en":"Graphite","fr":"Graphite"}},
         {"tag":"text","attrs":{"x":300,"y":132,"font-size":15,"text-anchor":"middle"},"text":{"de":"Diamant","en":"Diamond","fr":"Diamant"}}
@@ -1392,3 +1439,5 @@ window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG = {
     }
   }
 };
+
+}

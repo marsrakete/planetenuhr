@@ -165,7 +165,14 @@ window.PLANETENUHR_LUNAR = (() => {
       if(knowledge.entries.some(entry=>entry.id===record.id)) continue;
       const related=[];
       for(const offset of [1,2]) related.push(texts[(i+offset)%texts.length].id);
-      knowledge.entries.push({id:record.id,kind:'solar_system',reviewedOn:data.reviewedOn,
+      const date=data.reviewedOn;
+      let reviewIntervalMonths=data.reviewIntervalMonths;
+      if(['moon-habitat','moon-oxygen','moon-helium3'].includes(record.id)){
+        reviewIntervalMonths=data.technologyReviewMonths;
+      }
+      const review={science:date,graphics:date,sources:date,
+        language:{de:date,en:date,fr:date},reviewIntervalMonths};
+      knowledge.entries.push({id:record.id,kind:'solar_system',reviewedOn:date,review,
         texts:{de:record.de,en:record.en,fr:record.fr},related,
         sources:data.sources[record.id]});
       graphics.entries[record.id]=record.id;
