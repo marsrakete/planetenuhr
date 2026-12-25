@@ -19,7 +19,9 @@ window.PLANETENUHR_MNEMONICS = {
         "en":{"title":"Gravitational constant G: How strongly does mass attract?","subtitle":"G sets the strength of the mutual attraction of masses: capital G is the same constant everywhere.","explanation":"Newton’s law is F = G · m₁ · m₂ / r². F is the attractive force in newtons (N), m₁ and m₂ are the two masses, and r is their centre-to-centre distance. G is about 6.67430 × 10⁻¹¹ N·m²/kg².","closing":"Doubling one mass at the same distance doubles the force. Doubling the distance with the same masses leaves one quarter of the force. Both bodies pull equally strongly on each other.","note":"G is not lowercase g: g is the local gravitational acceleration, which varies among worlds and locations. This law applies to point masses or outside spherically symmetric bodies; light bending and strong gravitational fields require Einstein’s relativity."},
         "fr":{"title":"Constante gravitationnelle G : quelle attraction entre masses ?","subtitle":"G fixe l’intensité de l’attraction mutuelle des masses : le grand G est la même constante partout.","explanation":"La loi de Newton est F = G · m₁ · m₂ / r². F est la force d’attraction en newtons (N), m₁ et m₂ les deux masses, et r la distance entre leurs centres. G vaut environ 6,67430 × 10⁻¹¹ N·m²/kg².","closing":"Doubler une masse à distance égale double la force. Doubler la distance à masses égales divise la force par quatre. Les deux corps s’attirent avec des forces de même intensité.","note":"G n’est pas le petit g : g est l’accélération locale de la pesanteur, variable selon l’astre et le lieu. Cette loi s’applique aux masses ponctuelles ou à l’extérieur de corps sphériques symétriques ; la déviation de la lumière et les champs forts exigent la relativité d’Einstein."}
       },
-      "sources":[{"label":"NIST · CODATA 2022 constants","url":"https://physics.nist.gov/cuu/pdf/all.pdf"},{"label":"NASA · Gravity definitions","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html"}]
+      "sources":[{"label":"NIST · CODATA 2022 constants","url":"https://physics.nist.gov/cuu/pdf/all.pdf"},{"label":"NASA · Gravity definitions","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html"},
+        {"label":"University of Alabama · Universal gravitation","url":"https://pages.physics.ua.edu/faculty/fabi/ph101/classnotes/9Grav101.pdf"}
+      ]
     },
     {
       "id":"weight-on-worlds", "kind":"physics", "reviewedOn":"2026-12-12",
@@ -50,7 +52,10 @@ window.PLANETENUHR_MNEMONICS = {
         "en":{"title":"Hubble tension: Two routes, two answers?","subtitle":"Different measurement methods yield different values for today’s expansion rate of the universe; the reason remains unresolved.","explanation":"One route builds a distance ladder from nearby anchors, variable stars and supernovae. Another interprets the cosmic microwave background using a cosmological model. Typical rounded results are about 73 versus 67–68 km/s/Mpc. This discrepancy is called the Hubble tension.","closing":"Both routes estimate today’s expansion rate. The second does not simply measure an ancient Hubble constant: it uses the early universe to infer the present value.","note":"An open research question as of December 2026. Results depend on data, methods and model assumptions. Systematic errors and new physics are being investigated; the graphic is not a full uncertainty analysis."},
         "fr":{"title":"Tension de Hubble : deux voies, deux résultats ?","subtitle":"Différentes méthodes donnent des valeurs différentes du taux d’expansion actuel de l’Univers ; la raison reste inexpliquée.","explanation":"Une méthode construit une échelle des distances avec des repères proches, des étoiles variables et des supernovas. Une autre interprète le fond diffus cosmologique avec un modèle. Les résultats typiques arrondis sont proches de 73 contre 67–68 km/s/Mpc. Cet écart est la tension de Hubble.","closing":"Les deux méthodes estiment l’expansion actuelle. La seconde ne mesure pas simplement une ancienne constante : elle déduit la valeur actuelle à partir de l’Univers primordial.","note":"Question ouverte, bilan de décembre 2026. Les résultats dépendent des données, des méthodes et des hypothèses. Erreurs systématiques et nouvelle physique sont étudiées ; le dessin n’est pas une analyse complète des incertitudes."}
       },
-      "sources":[{"label":"NIST · Hubble tension","url":"https://www.nist.gov/measuring-cosmos/how-fast-universe-expanding"},{"label":"NASA · Two measurement approaches","url":"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/"}]
+      "sources":[{"label":"NIST · Hubble tension","url":"https://www.nist.gov/measuring-cosmos/how-fast-universe-expanding"},{"label":"NASA · Two measurement approaches","url":"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/"},
+        {"label":"Planck 2018 VI · Cosmological parameters","url":"https://arxiv.org/abs/1807.06209"},
+        {"label":"Riess et al. · SH0ES","url":"https://arxiv.org/abs/2112.04510"}
+      ]
     },
     {
       "id":"cosmological-redshift", "kind":"cosmology", "reviewedOn":"2026-12-12",
@@ -60,7 +65,7 @@ window.PLANETENUHR_MNEMONICS = {
         "en":{"title":"Redshift: Light stretches with space","explanation":"Light travelling through the expanding cosmos has its wavelength stretched. Cosmological redshift z compares received and emitted wavelengths: z = (received wavelength / emitted wavelength) − 1. In this example, 400 nanometres becomes 800 nanometres: z = 1.","closing":"At z = 1, the cosmic length scale has doubled since emission. Longer wavelengths may lie in invisible infrared: the light need not look visibly red.","note":"This is expansion of space, not just ordinary Doppler motion. Converting redshift to distance also requires a cosmological model; v = c · z is not a general conversion at large redshift."},
         "fr":{"title":"Décalage vers le rouge : la lumière s’étire","explanation":"La longueur d’onde de la lumière s’étire lorsqu’elle traverse l’Univers en expansion. Le décalage cosmologique z compare longueurs d’onde reçue et émise : z = (longueur d’onde reçue / longueur d’onde émise) − 1. Dans l’exemple, 400 nanomètres deviennent 800 nanomètres : z = 1.","closing":"À z = 1, l’échelle cosmique des longueurs a doublé depuis l’émission. Les longueurs d’onde peuvent atteindre l’infrarouge invisible : la lumière ne paraît pas forcément rouge à l’œil.","note":"Il s’agit de l’expansion de l’espace, pas simplement d’un effet Doppler ordinaire. Une distance exige aussi un modèle cosmologique ; v = c · z n’est pas une conversion générale aux grands décalages."}
       },
-      "sources":[{"label":"NASA · Cosmological Redshift","url":"https://science.nasa.gov/asset/webb/what-is-cosmological-redshift/"},{"label":"UCLA · Cosmology FAQ","url":"https://astro.ucla.edu/~wright/cosmology_faq.html"}]
+      "sources":[{"label":"NASA · Cosmological Redshift","url":"https://science.nasa.gov/asset/webb/what-is-cosmological-redshift/"},{"label":"Hogg · Distance measures in cosmology","url":"https://arxiv.org/abs/astro-ph/9905116"}]
     },
     {
       "id":"universe-age", "kind":"cosmology", "reviewedOn":"2026-12-12",
@@ -250,7 +255,8 @@ window.PLANETENUHR_MNEMONICS = {
         {
           "label": "Goethe-Institut · Planeten-Merksatz",
           "url": "https://www.goethe.de/prj/dlp/dlapi/v1/index.cfm?endpoint=%2Ftlm%2Fdownload&file_ID=2161&tlm_ID=382"
-        }
+        },
+        {"label":"NASA · Planets","url":"https://science.nasa.gov/solar-system/planets/"}
       ],
       "original": {
         "language": "de",
@@ -314,7 +320,7 @@ window.PLANETENUHR_MNEMONICS = {
       "sources": [
         {
           "label": "ESERO Germany · Mondphasen",
-          "url": "https://esero.de/wp-interface/wp-content/uploads/Erde_Weltall_Mondphasen_Daumenkino_MOND.pdf"
+          "url": "https://esero.de/files/8f615a1d-2aab-4584-9dd8-63a4fbcba7a0/download/erde_weltall_mondphasen_daumenkino_mond.pdf"
         }
       ],
       "original": {
@@ -359,17 +365,17 @@ window.PLANETENUHR_MNEMONICS = {
       "kind": "mnemonic",
       "texts": {
         "de": {
-          "title": "Die Farbe verrät die Temperatur",
-          "explanation": "Gemeint ist die Oberflächentemperatur. Die Farbe allein sagt nicht, wie groß oder insgesamt leuchtkräftig ein Stern ist."
+          "title": "Die Eigenfarbe verrät die Temperatur",
+          "explanation": "Gemeint ist die Oberflächentemperatur. Die Farbe allein sagt nicht, wie groß oder insgesamt leuchtkräftig ein Stern ist. Interstellarer Staub kann einen Stern röter erscheinen lassen."
         },
         "en": {
-          "title": "Colour reveals temperature",
-          "explanation": "This refers to surface temperature. Colour alone does not tell you a star’s size or total luminosity.",
+          "title": "Intrinsic colour reveals temperature",
+          "explanation": "This refers to surface temperature. Colour alone does not tell you a star’s size or total luminosity. Interstellar dust can make a star appear redder.",
           "subtitle": "Blue stars have hotter surfaces than red stars."
         },
         "fr": {
-          "title": "La couleur révèle la température",
-          "explanation": "Il s’agit de la température de surface. La couleur seule n’indique ni la taille ni la luminosité totale d’une étoile.",
+          "title": "La couleur intrinsèque révèle la température",
+          "explanation": "Il s’agit de la température de surface. La couleur seule n’indique ni la taille ni la luminosité totale d’une étoile. La poussière interstellaire peut faire paraître une étoile plus rouge.",
           "subtitle": "Les étoiles bleues ont des surfaces plus chaudes que les rouges."
         }
       },
@@ -377,7 +383,8 @@ window.PLANETENUHR_MNEMONICS = {
         {
           "label": "NASA · Stars",
           "url": "https://science.nasa.gov/exoplanets/stars/"
-        }
+        },
+        {"label":"NASA · Interstellar reddening","url":"https://science.nasa.gov/missions/hubble/hubble-captures-a-cluster-in-the-heart-of-the-milky-way/"}
       ],
       "original": {
         "language": "de",
@@ -509,7 +516,8 @@ window.PLANETENUHR_MNEMONICS = {
         {
           "label": "Wikilivres · Liste de mnémoniques",
           "url": "https://fr.wikibooks.org/wiki/Liste_de_mn%C3%A9moniques#Ordre_des_quatre_lunes_principales_de_Jupiter"
-        }
+        },
+        {"label":"NASA · Galilean satellites","url":"https://science.nasa.gov/photojournal/the-galilean-satellites/"}
       ]
     },
     {
@@ -520,7 +528,7 @@ window.PLANETENUHR_MNEMONICS = {
         "de": {
           "title": "Erstes oder letztes Viertel?",
           "explanation": "Beim ersten Viertel ist die rechte Hälfte hell: Denke dir links einen Strich nach unten dazu – ein p. Beim letzten Viertel ist links hell: Ein Strich rechts nach oben ergibt ein d.",
-          "subtitle": "p wie erstes, d wie letztes Viertel.",
+          "subtitle": "p wie premier (erstes Viertel), d wie dernier (letztes Viertel).",
           "note": "Orientierung für nördliche mittlere Breiten. Den Mond aufrecht gedacht betrachten; am Himmel kann er gekippt erscheinen."
         },
         "en": {
@@ -856,7 +864,7 @@ window.PLANETENUHR_MNEMONICS = {
         },
         {
           "label": "IAU · Canis Major",
-          "url": "https://iauarchive.eso.org/public/images/detail/cma/"
+          "url": "https://commons.wikimedia.org/wiki/File:Canis_Major_IAU.svg"
         }
       ]
     },
@@ -885,7 +893,7 @@ window.PLANETENUHR_MNEMONICS = {
         },
         {
           "label": "IAU · Leo",
-          "url": "https://iauarchive.eso.org/public/images/detail/leo/"
+          "url": "https://commons.wikimedia.org/wiki/File:Leo_IAU.svg"
         }
       ]
     },
@@ -914,7 +922,7 @@ window.PLANETENUHR_MNEMONICS = {
         },
         {
           "label": "IAU · Orion",
-          "url": "https://iauarchive.eso.org/public/images/detail/ori/"
+          "url": "https://commons.wikimedia.org/wiki/File:Orion_IAU.svg"
         }
       ]
     },
@@ -978,15 +986,15 @@ window.PLANETENUHR_MNEMONICS = {
       "texts": {
         "de": {
           "title": "Wir sehen die Sonne mit rund acht Minuten Verzögerung.",
-          "explanation": "Von der Sonnenoberfläche zur Erde braucht Licht im Mittel etwa 8 Minuten und 20 Sekunden. Die genaue Zeit ändert sich mit dem Erdabstand."
+          "explanation": "Das Sonnenlicht braucht bis zur Erde im Mittel etwa 8 Minuten und 20 Sekunden. Die genaue Zeit ändert sich mit dem Erdabstand."
         },
         "en": {
           "title": "We see the Sun with a delay of about eight minutes.",
-          "explanation": "Light takes about 8 minutes and 20 seconds on average from the Sun’s surface to Earth. The exact time varies with Earth’s distance."
+          "explanation": "Light takes about 8 minutes and 20 seconds on average from the Sun to Earth. The exact time varies with Earth’s distance."
         },
         "fr": {
           "title": "Nous voyons le Soleil avec environ huit minutes de retard.",
-          "explanation": "La lumière met en moyenne environ 8 minutes et 20 secondes de la surface du Soleil à la Terre. La durée exacte varie avec la distance."
+          "explanation": "La lumière met en moyenne environ 8 minutes et 20 secondes pour aller du Soleil à la Terre. La durée exacte varie avec la distance."
         }
       },
       "sources": [
@@ -1002,23 +1010,24 @@ window.PLANETENUHR_MNEMONICS = {
       "kind": "star",
       "texts": {
         "de": {
-          "title": "Die Farbe eines Sterns verrät seine Oberflächentemperatur.",
-          "explanation": "Blaue Sterne haben heißere Oberflächen als rote Sterne. Dabei ist „heißer“ keine Aussage über die Gesamtleuchtkraft."
+          "title": "Die Eigenfarbe eines Sterns verrät seine Oberflächentemperatur.",
+          "explanation": "Blaue Sterne haben heißere Oberflächen als rote Sterne. Dabei ist „heißer“ keine Aussage über die Gesamtleuchtkraft. Interstellarer Staub kann einen Stern röter erscheinen lassen."
         },
         "en": {
-          "title": "A star’s colour reveals its surface temperature.",
-          "explanation": "Blue stars have hotter surfaces than red stars. “Hotter” does not describe total luminosity."
+          "title": "A star’s intrinsic colour reveals its surface temperature.",
+          "explanation": "Blue stars have hotter surfaces than red stars. “Hotter” does not describe total luminosity. Interstellar dust can make a star appear redder."
         },
         "fr": {
-          "title": "La couleur d’une étoile révèle sa température de surface.",
-          "explanation": "Les étoiles bleues ont des surfaces plus chaudes que les rouges. « Plus chaude » ne décrit pas la luminosité totale."
+          "title": "La couleur intrinsèque d’une étoile révèle sa température de surface.",
+          "explanation": "Les étoiles bleues ont des surfaces plus chaudes que les rouges. « Plus chaude » ne décrit pas la luminosité totale. La poussière interstellaire peut faire paraître une étoile plus rouge."
         }
       },
       "sources": [
         {
           "label": "NASA · Stars",
           "url": "https://science.nasa.gov/exoplanets/stars/"
-        }
+        },
+        {"label":"NASA · Interstellar reddening","url":"https://science.nasa.gov/missions/hubble/hubble-captures-a-cluster-in-the-heart-of-the-milky-way/"}
       ]
     },
     {
@@ -1281,11 +1290,13 @@ window.PLANETENUHR_MNEMONICS = {
       "related": ["meteor-shower-radiant","meteor-terms"],
       "kind": "solar_system",
       "texts": {
-        "de": {"title":"Kometen haben zwei Schweife","explanation":"In Sonnennähe gibt ein Komet Gas und Staub ab. Der Sonnenwind drückt ionisiertes Gas von der Sonne weg und erzeugt den geraden Ionenschweif. Beim Staub wirken Sonnenlicht und die Bewegung der Teilchen auf ihren Bahnen zusammen. Sein Schweif ist oft gekrümmt."},
-        "en": {"title":"Comets have two tails","explanation":"Near the Sun, a comet releases gas and dust. The solar wind pushes ionized gas away from the Sun, making a straight ion tail. Sunlight and the dust particles’ orbital motion shape the dust tail, which often curves."},
-        "fr": {"title":"Les comètes ont deux queues","explanation":"Près du Soleil, une comète libère du gaz et de la poussière. Le vent solaire repousse le gaz ionisé loin du Soleil et forme une queue ionique droite. La lumière solaire et le mouvement orbital des grains façonnent la queue de poussière, souvent courbée."}
+        "de": {"title":"Warum Kometen oft zwei Schweife haben","explanation":"In Sonnennähe gibt ein Komet Gas und Staub ab. Der Sonnenwind drückt ionisiertes Gas von der Sonne weg und erzeugt den geraden Ionenschweif. Beim Staub wirken Sonnenlicht und die Bewegung der Teilchen auf ihren Bahnen zusammen. Sein Schweif ist oft gekrümmt."},
+        "en": {"title":"Why comets often have two tails","explanation":"Near the Sun, a comet releases gas and dust. The solar wind pushes ionized gas away from the Sun, making a straight ion tail. Sunlight and the dust particles’ orbital motion shape the dust tail, which often curves."},
+        "fr": {"title":"Pourquoi les comètes ont souvent deux queues","explanation":"Près du Soleil, une comète libère du gaz et de la poussière. Le vent solaire repousse le gaz ionisé loin du Soleil et forme une queue ionique droite. La lumière solaire et le mouvement orbital des grains façonnent la queue de poussière, souvent courbée."}
       },
-      "sources": [{"label":"NASA · Comets, the Sun, and You","url":"https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"}]
+      "sources": [{"label":"NASA · Comets, the Sun, and You","url":"https://science.nasa.gov/learning-resources/science-activation/helio-and-you-comets-the-sun-and-you/"},
+        {"label":"NASA · Hale-Bopp","url":"https://pwg.gsfc.nasa.gov/istp/events/halebopp/disconnect/"}
+      ]
     },
     {
       "id": "mars-retrograde",
@@ -1358,14 +1369,15 @@ window.PLANETENUHR_MNEMONICS = {
       "related": ["cosmic-carbon","earth-life","cosmic-iron"],
       "kind": "material",
       "texts": {
-        "de": {"title":"Seltener als Gold?","subtitle":"Warum Holz im Universum etwas Besonderes ist","explanation":"Gold und winzige Diamanten kommen auch außerhalb der Erde vor. Holz entsteht beim Wachstum verholzender Pflanzen. Die Erde ist der einzige bekannte Himmelskörper mit Bäumen.","closing":"Was auf der Erde alltäglich ist, kann im Kosmos eine Kostbarkeit sein.","note":"Ob es anderswo Holz gibt, wissen wir nicht."},
-        "en": {"title":"Rarer than gold?","subtitle":"Why wood is special in the universe","explanation":"Gold and tiny diamonds occur beyond Earth. Wood forms as woody plants grow. Earth is the only world known to have trees.","closing":"What is commonplace on Earth may be precious in the cosmos.","note":"We do not know whether wood exists elsewhere."},
-        "fr": {"title":"Plus rare que l’or ?","subtitle":"Pourquoi le bois est singulier dans l’Univers","explanation":"L’or et de minuscules diamants existent hors de la Terre. Le bois se forme pendant la croissance des plantes ligneuses. La Terre est le seul astre connu où poussent des arbres.","closing":"Ce qui est ordinaire sur Terre peut être précieux dans le cosmos.","note":"On ignore si le bois existe ailleurs."}
+        "de": {"title":"Seltener als Gold?","subtitle":"Warum Holz im Universum etwas Besonderes ist","explanation":"Gold und winzige Diamanten kommen auch außerhalb der Erde vor. Holz entsteht beim Wachstum verholzender Pflanzen. Die Erde ist der einzige bekannte Himmelskörper mit Bäumen.","closing":"Was auf der Erde alltäglich ist, kann im Kosmos eine Kostbarkeit sein.","note":"Wir wissen nicht, ob es anderswo Holz gibt. Wie häufig es im Vergleich zu Gold ist, lässt sich deshalb nicht sagen."},
+        "en": {"title":"Rarer than gold?","subtitle":"Why wood is special in the universe","explanation":"Gold and tiny diamonds occur beyond Earth. Wood forms as woody plants grow. Earth is the only world known to have trees.","closing":"What is commonplace on Earth may be precious in the cosmos.","note":"We do not know whether wood exists elsewhere, so we cannot compare its cosmic abundance with that of gold."},
+        "fr": {"title":"Plus rare que l’or ?","subtitle":"Pourquoi le bois est singulier dans l’Univers","explanation":"L’or et de minuscules diamants existent hors de la Terre. Le bois se forme pendant la croissance des plantes ligneuses. La Terre est le seul astre connu où poussent des arbres.","closing":"Ce qui est ordinaire sur Terre peut être précieux dans le cosmos.","note":"On ignore si le bois existe ailleurs. Impossible donc de comparer son abondance dans l’Univers à celle de l’or."}
       },
       "sources": [
         {"label":"NASA · Cosmic gold","url":"https://science.nasa.gov/universe/stars/neutron-stars/magnetars/where-does-gold-come-from-nasa-data-has-clues/"},
         {"label":"NASA · Meteoritic nanodiamonds","url":"https://ntrs.nasa.gov/citations/20030111202"},
-        {"label":"NASA · Astrobiology","url":"https://astrobiology.nasa.gov/about/"}
+        {"label":"NASA · Astrobiology","url":"https://astrobiology.nasa.gov/about/"},
+        {"label":"Vascular Cambium · Wood formation","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8416278/"}
       ]
     },
     {
@@ -1407,7 +1419,7 @@ window.PLANETENUHR_MNEMONICS = {
       ],
       "texts": {
         "de": {
-          "title": "Im Winter ist die Erde näher an der Sonne",
+          "title": "Im Nordwinter ist die Erde näher an der Sonne",
           "explanation": "Anfang Januar ist die Erde der Sonne am nächsten: rund 147 Millionen Kilometer. Anfang Juli ist sie am weitesten entfernt: rund 152 Millionen Kilometer. Das sind etwa fünf Millionen Kilometer Unterschied. Auf der Nordhalbkugel ist es ausgerechnet dann Winter, wenn die Erde der Sonne am nächsten ist."
         },
         "en": {
@@ -1440,8 +1452,8 @@ window.PLANETENUHR_MNEMONICS = {
       ],
       "texts": {
         "de": {
-          "title": "Warum ist es bei uns trotzdem Winter?",
-          "explanation": "Die Erdachse ist um rund 23,4° gegen die Senkrechte auf der Erdbahn geneigt. Im Dezember neigt sich die Nordhalbkugel von der Sonne weg. Bei uns steht die Sonne mittags tiefer. Ihre Strahlen treffen flacher auf den Boden und verteilen sich auf eine größere Fläche. Außerdem bleibt die Sonne kürzer über dem Horizont. So bekommt der Boden pro Tag weniger Sonnenenergie. Auf der Südhalbkugel ist es zur selben Zeit Sommer, obwohl beide Halbkugeln praktisch gleich weit von der Sonne entfernt sind."
+          "title": "Warum ist auf der Nordhalbkugel trotzdem Winter?",
+          "explanation": "Die Erdachse ist um rund 23,4° gegen die Senkrechte auf der Erdbahn geneigt. Im Dezember neigt sich die Nordhalbkugel von der Sonne weg. In mittleren nördlichen Breiten steht die Sonne mittags tiefer. Ihre Strahlen treffen flacher auf den Boden und verteilen sich auf eine größere Fläche. Außerdem bleibt die Sonne kürzer über dem Horizont. So bekommt der Boden pro Tag weniger Sonnenenergie. Auf der Südhalbkugel ist es zur selben Zeit Sommer, obwohl beide Halbkugeln praktisch gleich weit von der Sonne entfernt sind."
         },
         "en": {
           "title": "Why is it still winter in the north?",

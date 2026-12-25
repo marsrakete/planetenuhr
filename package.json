@@ -1,12 +1,14 @@
 {
   "name": "planetenuhr",
   "private": true,
-  "version": "1.75.157",
+  "version": "1.75.158",
   "description": "Static astronomy dashboard with build-time validation checks.",
   "scripts": {
     "test": "node --test scripts/*.test.js",
     "test:browser": "node scripts/browser-regression.cjs",
     "check:encoding": "node scripts/check-encoding.js",
+    "check:knowledge-sources": "node scripts/check-knowledge-sources.cjs",
+    "check:knowledge-sources": "node scripts/check-knowledge-sources.cjs",
     "test:explorer": "node --test scripts/astronomy-explorer.test.js",
     "check:calendar-sources": "node scripts/check-calendar-sources.js",
     "check:calendar-sources:strict": "node scripts/check-calendar-sources.js --strict --check-links",

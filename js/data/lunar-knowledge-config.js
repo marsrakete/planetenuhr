@@ -1,6 +1,6 @@
 /** Lunar coordinates, sources and static diagrams. North and east are positive. */
 window.PLANETENUHR_LUNAR_KNOWLEDGE = {
-  "reviewedOn": "2026-12-22",
+  "reviewedOn": "2026-12-25",
   "craters": [
     {
       "name": "Tycho",
@@ -12,18 +12,18 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       "name": "Copernicus",
       "lat": 9.6,
       "lon": -20.1,
-      "diameter": 93
+      "diameter": 96
     },
     {
       "name": "Plato",
       "lat": 51.6,
-      "lon": -9.3,
+      "lon": -9.4,
       "diameter": 101
     },
     {
       "name": "Clavius",
-      "lat": -58.8,
-      "lon": -14.1,
+      "lat": -58.6,
+      "lon": -14.7,
       "diameter": 231
     },
     {
@@ -36,7 +36,7 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       "name": "Kepler",
       "lat": 8.1,
       "lon": -38,
-      "diameter": 30
+      "diameter": 29
     }
   ],
   "apollo": [
@@ -2151,9 +2151,15 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
   },
   "sources": {
     "moon-craters": [
+      {"label":"USGS · Tycho","url":"https://planetarynames.wr.usgs.gov/Feature/6163"},
+      {"label":"USGS · Copernicus","url":"https://planetarynames.wr.usgs.gov/Feature/1296"},
+      {"label":"USGS · Plato","url":"https://planetarynames.wr.usgs.gov/Feature/4757"},
+      {"label":"USGS · Clavius","url":"https://planetarynames.wr.usgs.gov/Feature/1236"},
+      {"label":"USGS · Aristarchus","url":"https://planetarynames.wr.usgs.gov/Feature/380"},
+      {"label":"USGS · Kepler","url":"https://planetarynames.wr.usgs.gov/Feature/2990"},
       {
-        "label": "USGS · Lunar nomenclature",
-        "url": "https://planetarynames.wr.usgs.gov/Page/MOON/target"
+        "label": "USGS · Lunar nomenclature (KMZ)",
+        "url": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.kmz"
       },
       {
         "label": "NASA · Observing the Moon",
@@ -2211,6 +2217,8 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       }
     ],
     "moon-habitat": [
+      {"label":"Lunar regolith radiation shielding · Review","url":"https://pubmed.ncbi.nlm.nih.gov/42296993/"},
+      {"label":"Cosmic rays in a lunar habitat","url":"https://pubmed.ncbi.nlm.nih.gov/20095856/"},
       {
         "label": "ESA · Living off the land",
         "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/Living_off_the_land"
@@ -2231,6 +2239,8 @@ window.PLANETENUHR_LUNAR_KNOWLEDGE = {
       }
     ],
     "moon-helium3": [
+      {"label":"NASA · Lunar helium-3 mining concepts","url":"https://ntrs.nasa.gov/citations/20210012628"},
+      {"label":"Energy · Lunar helium-3 extraction (2026)","url":"https://doi.org/10.1016/j.energy.2026.142258"},
       {
         "label": "ESA · Helium-3",
         "url": "https://www.esa.int/Enabling_Support/Preparing_for_the_Future/Space_for_Earth/Energy/Helium-3_mining_on_the_lunar_surface"
