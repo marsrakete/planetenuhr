@@ -17,6 +17,12 @@ defaults:
     shell: bash
 
 jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build-validation.yml
+
   prepare:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -47,7 +53,11 @@ jobs:
       - name: Stage the committed static site
         run: |
           mkdir "$RUNNER_TEMP/site"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+          git archive HEAD -- index.html version.json site.webmanifest LICENSE \
+            favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png favicon-192x192.png \
+            android-chrome-192x192.png android-chrome-512x512.png apple-touch-icon.png \
+            js css assets ics templates/celestial-bodies.html templates/fictional-missions.html \
+            templates/rocket-launches.html templates/three-body.html | tar -x -C "$RUNNER_TEMP/site"
           cp -R books "$RUNNER_TEMP/site/books"
           cp assets/images/planetenuhr-og.svg "$RUNNER_TEMP/site/assets/images/planetenuhr-og.svg"
           cp image_og.jpg "$RUNNER_TEMP/site/image_og.jpg"
@@ -83,7 +93,7 @@ jobs:
           path: ${{ runner.temp }}/site
 
   deploy:
-    needs: prepare
+    needs: [validate, prepare]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

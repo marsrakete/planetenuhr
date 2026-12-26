@@ -349,8 +349,14 @@ bsky: https://bsky.app/profile/marsrakete.de
 - `npm test` führt alle Unit- und Modulvertragstests in `scripts/*.test.js` aus.
 - `npm run build:og-image` erzeugt `assets/images/planetenuhr-og.svg` und `image_og.jpg` aus `templates/planetenuhr-og.svg` und den gemeinsamen Planeten in `templates/celestial-bodies.html` (1200 × 630 Pixel). Schriftdateien und JPG-Qualität stehen in `config/og-image.config.json`; der Export verwendet das Verfahren aus Threadline mit Resvg und Sharp.
 - `TZ=Europe/Berlin npm run validate:repo` erzeugt das OG-Bild und prüft Encoding, Dateien, Kalenderartefakte und Versionskonsistenz. Die Kalenderartefakte verwenden die Berliner Kalenderzeitzone; GitHub Actions setzt sie ausdrücklich.
-- Für Browsertests: `npm install --no-save --package-lock=false playwright@1.57.0`, dann `npx playwright install chromium webkit` und `npm run test:browser`.
+- Für Browsertests lokal und in der CI dieselbe Playwright-Version mit `npm ci` installieren. Anschließend `npx playwright install chromium webkit` und `npm run test:browser` ausführen.
 - Mit `PLANETENUHR_TEST_BROWSERS=chromium,webkit` werden beide Engines geprüft. Für vorhandene lokale Installationen unterstützen die Tests `PLANETENUHR_PLAYWRIGHT` und `PLANETENUHR_CHROMIUM_EXECUTABLE`.
+
+Bei Monats- und Jahressprüngen gilt der Kalender des gewählten Beobachtungsorts. Fehlt der Tag im Zielmonat, wählt die App dessen letzten Tag.
+
+Auf `main` ruft „Publish Planetenuhr“ die „Build Validation“ als wiederverwendbaren Workflow auf. Erst wenn die Validierung und die Vorbereitung einschließlich der Buchtests erfolgreich waren, veröffentlicht GitHub Pages die Website. Das gilt auch für manuelle und zeitgesteuerte Läufe. Andere Branches, Tags und Pull Requests starten die Validierung separat.
+
+Das Pages-Paket enthält die App, ihre Laufzeitvorlagen, Kalender, Bilder, Symbole, Lizenz, Versionsdatei und die generierten Bücher. Entwicklungsskripte, Tests und Screenshots bleiben im Repository.
 
 GitHub Actions führt die Build-Prüfung, alle Unit-Tests und die Browserregressionen aus. Die Browsertests prüfen den tatsächlichen Dashboardstart und sammeln JavaScript-Fehler. Sie testen Deutsch, Englisch und Französisch, Ortswechsel zwischen Berlin, New York und Sydney sowie Browserzeitzonen, die von der gewählten Ortszeitzone abweichen. Externe Datenquellen bleiben für reproduzierbare Tests blockiert.
 

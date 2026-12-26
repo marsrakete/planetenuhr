@@ -1532,6 +1532,10 @@ async function checkExternalContentConsent(browser, origin){
     await page.clock.setSystemTime(new Date('2028-11-24T12:00:00Z'));
     await page.reload({waitUntil:'networkidle'});
     await auroraSettings.waitFor();
+    // Each control is enabled after its IndexedDB read, even when the panel is closed.
+    const enabled = page.locator(':enabled');
+    await auroraCheck.and(enabled).waitFor({state:'attached'});
+    await blueskyCheck.and(enabled).waitFor({state:'attached'});
     assert.equal(await auroraSettings.getAttribute('aria-expanded'), 'false', 'An old revocation stays in force');
     assert.equal(await blueskySettings.getAttribute('aria-expanded'), 'false');
     assert.equal(await auroraCheck.isChecked(), false);
@@ -2837,7 +2841,13 @@ async function checkSharedGeometryArtwork(browser, origin){
   try {
     for (const [date, expectedTilt] of [['20260621',-1],['20261221',1]]) {
       templateRequests.length = 0;
-      await page.goto(origin + '/?topic=all&lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'});
+      // Finish the local feed before another navigation can abort it in WebKit.
+      const [feed] = await Promise.all([
+        page.waitForResponse(origin + '/assets/rocket-launches/week.json'),
+        page.goto(origin + '/?topic=all&lang=de&date=' + date + '&place=berlin', {waitUntil:'domcontentloaded'})
+      ]);
+      assert.equal(feed.status(), 200);
+      assert.equal(await feed.finished(), null);
       await page.locator('#innerPhasesPanel [data-phase-night]').last().waitFor({state:'attached'});
       const result = await page.evaluate(() => {
         const season = document.querySelector('#seasonMap > svg');

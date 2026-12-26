@@ -39,7 +39,7 @@ function fixture(width = 1280){
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/core/dashboard-layout.js'), 'utf8'), realm);
   const layout = realm.window.PLANETENUHR_LAYOUT.create({window:browser,
     document:{scrollingElement:scroll,querySelector:selector => {if (selector === '.grid') {return grid;} return null;}},
-    syncDateMobilePanel(){},refresh(){}
+    syncDateMobilePanel(){},refresh(){layout.requestMasonryLayout();}
   });
   /** Delivers all currently queued animation frames once.
    * No parameters. @returns {void}
@@ -99,6 +99,33 @@ test('observation is desktop-only and unchanged or suppressed resize deliveries 
   f.browser.innerWidth = 761; f.layout.syncMasonryObservation();
   assert.equal(f.observed.length, 4);
 });
+
+/** Ensures user input cancels queued and repeated corrections, even without a visible card.
+ * No parameters. @returns {void}
+ */
+function verifyScrollRelease(){
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+    for (const anchored of [true, false]) {
+      const f = fixture(375);
+      f.layout.initMasonryLayout();
+      f.flush();
+      if (!anchored) f.cards.length = 0;
+      f.layout.refreshDateDrivenTilesWithAnchor();
+      if (anchored) f.cards[0].top += 40;
+      f.scroll.scrollTop = 850;
+      for (const listener of f.listeners.get(type)) listener();
+      f.flush();
+      f.layout.updateMasonryLayout();
+      assert.equal(f.scroll.scrollTop, 850, type);
+      assert.deepEqual(f.scrollCalls, [], type);
+      f.layout.refreshDateDrivenTilesWithAnchor();
+      if (anchored) f.cards[0].top += 20;
+      f.flush();
+      assert.ok(f.scrollCalls.length > 0, 'next date update must restore its own position');
+    }
+  }
+}
+test('New input releases the previous date scroll position', verifyScrollRelease);
 
 test('pending viewport corrections can be released before opening a detail view', () => {
   const f = fixture();

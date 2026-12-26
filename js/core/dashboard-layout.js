@@ -390,16 +390,17 @@ window.PLANETENUHR_LAYOUT = (() => {
         runWithDeferredMasonryLayout(() => {
           options.refresh(reason);
         }, () => {
-          if (anchor) {
+          // A new interaction or a later date change can supersede this queued callback.
+          if (anchor && persistentViewportAnchor?.anchor === anchor) {
             restoreViewportAnchor(anchor);
-          } else {
+          } else if (persistentScrollPosition?.position === scrollPosition) {
             restorePageScrollPosition(scrollPosition);
           }
         });
       });
     }
 
-    /** Releases a date update's saved scroll position when a detail-view interaction starts.
+    /** Releases a date update's saved position when a new interaction starts.
      * No parameters. @returns {void}
      */
     function releasePendingViewportRestoration(){
@@ -469,6 +470,10 @@ window.PLANETENUHR_LAYOUT = (() => {
         return;
       }
       initialized = true;
+      // Capture before button handlers so a new date click can still save its own anchor.
+      for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+        window.addEventListener(type, releasePendingViewportRestoration, {capture:true, passive:true});
+      }
       if ('ResizeObserver' in window) {
         masonryObserver = new ResizeObserver(handleMasonryResize);
         syncMasonryObservation();

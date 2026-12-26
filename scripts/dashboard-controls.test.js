@@ -118,15 +118,44 @@ function controlsFixture(iso = '2026-10-27T12:00:00Z'){
   return {controls,state,nodes,timers,events,getNode,dispatch,getRenders:() => renders};
 }
 
-test('controls wire once, retain bounds and preserve native month rollover', () => {
+/** Exercises month and year buttons across device zones and local midnight.
+ * No parameters. @returns {void}
+ */
+function verifyCalendarSteps(){
+  const originalZone = process.env.TZ;
+  try {
+    for (const zone of ['Europe/Berlin', 'Asia/Tokyo', 'America/Los_Angeles']) {
+      process.env.TZ = zone;
+      for (const [iso, city, button, expected] of [
+        ['2026-02-28T18:00:00Z', 'tokyo', 'NextMonth', '2026-03-31T18:00:00.000Z'],
+        ['2026-03-31T10:00:00Z', 'berlin', 'PrevMonth', '2026-02-28T11:00:00.000Z'],
+        ['2026-03-31T10:00:00Z', 'berlin', 'NextMonth', '2026-04-30T10:00:00.000Z'],
+        ['2024-01-31T09:00:00Z', 'berlin', 'NextMonth', '2024-02-29T09:00:00.000Z'],
+        ['2024-02-29T09:00:00Z', 'berlin', 'NextYear', '2025-02-28T09:00:00.000Z'],
+        ['2024-02-29T09:00:00Z', 'berlin', 'PrevYear', '2023-02-28T09:00:00.000Z']
+      ]) {
+        const fixture = controlsFixture(iso);
+        fixture.state.setLocationKey(city);
+        fixture.controls.wire();
+        fixture.dispatch('btnSolar' + button, 'click');
+        assert.equal(fixture.state.getDate().toISOString(), expected, zone + ' ' + city + ' ' + button);
+      }
+    }
+  } finally {
+    if (originalZone === undefined) delete process.env.TZ;
+    else process.env.TZ = originalZone;
+  }
+}
+test('Month and year steps use the selected location in every device zone', verifyCalendarSteps);
+
+test('controls wire once, retain bounds and clamp to the last day of February', () => {
   const fixture = controlsFixture('2026-01-31T12:00:00Z');
   fixture.controls.wire();
   fixture.controls.wire();
   assert.equal(fixture.getNode('btnSolarNext').listeners.click.length, 1);
   assert.equal(fixture.events.length, 1);
   fixture.dispatch('btnSolarNextMonth','click');
-  assert.equal(fixture.state.getDate().getMonth(), 2);
-  assert.equal(fixture.state.getDate().getDate(), 3);
+  assert.equal(fixture.state.getDayOffset(), 28);
   fixture.getNode('solarDateSlider').max = '32';
   fixture.dispatch('btnSolarNextYear','click');
   assert.equal(fixture.state.getDayOffset(), 32);

@@ -540,20 +540,21 @@ window.PLANETENUHR_DATE_CONTROLS = (() => {
       dependencies.refresh();
     }
 
-    /** Applies the existing native month rollover and bounded offset.
-     * @param {number} months Existing control argument.
+    /** Moves by local calendar months, clamping to the last valid target day.
+     * @param {number} months Signed number of months, including year steps.
      * @returns {void}
      */
     function stepSolarDateByMonths(months){
       stopSolarAutoplay();
       stopTimeAutoplay();
-      const current = context.getDate();
-      const shifted = new Date(current);
-      shifted.setMonth(shifted.getMonth() + months);
-      const timeZone = window.PLANETENUHR_DATE_TIME.locationTimeZoneId(context.getLocation());
-      const nextOffset = window.PLANETENUHR_DATE_TIME.calendarDayDifferenceInZone(
-        dependencies.getNow(), shifted, timeZone
-      );
+      const clock = window.PLANETENUHR_DATE_TIME;
+      const timeZone = clock.locationTimeZoneId(context.getLocation());
+      const parts = clock.datePartsInZone(context.getDate(), timeZone);
+      // Use UTC only as a calendar grid. Local daylight saving changes must not affect day counts.
+      const currentDay = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+      const target = new Date(Date.UTC(Number(parts.year), Number(parts.month) + months, 0));
+      target.setUTCDate(Math.min(Number(parts.day), target.getUTCDate()));
+      const nextOffset = context.getDayOffset() + (target.getTime() - currentDay) / 86400000;
       const slider = document.getElementById('solarDateSlider');
       const minimum = Number(slider.min);
       const maximum = Number(slider.max);
