@@ -206,42 +206,19 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       });
     }
 
-    /** Positions the initial deep-link card after layout has settled.
-     * @param {string} [key=requestedCardKey] Explicit destination key or fragment without the hash.
-     * @returns {void}
-     */
-    function scrollToRequestedCard(key = requestedCardKey){
-      if (!key) {
-        return;
-      }
-      const card = cardElementFromParameter(key);
-      if (!card) {
-        return;
-      }
-      withVisibleCard(card, () => {
-        card.scrollIntoView({behavior:'auto',block:'start',inline:'nearest'});
-      });
-    }
-
     /** Keeps a deep link aligned while late dashboard content changes the grid.
      * @param {Promise} ready Resolves when the asynchronously mounted cards are ready.
      * @param {Function} scheduleLayout Queues a callback after the grid is measured.
+     * @param {AbortSignal} signal Ends initial alignment on the first dashboard interaction.
      * @returns {Promise<void>} Resolves when initial positioning has been scheduled.
      */
-    async function positionInitialCard(ready, scheduleLayout){
+    async function positionInitialCard(ready, scheduleLayout, signal){
       const key = requestedCardKey;
-      if (!key) return;
-      const controller = new window.AbortController();
-      const {signal} = controller;
-      for (const type of ['pointerdown','touchstart','wheel','keydown','pagehide']){
-        window.addEventListener(type, () => controller.abort(), {capture:true, passive:true, signal});
-      }
+      if (!key || signal.aborted) return;
       await ready;
+      if (signal.aborted || requestedCardKey !== key) return;
       const card = cardElementFromParameter(key);
-      if (!card || signal.aborted || requestedCardKey !== key) {
-        controller.abort();
-        return;
-      }
+      if (!card) return;
 
       /** Aligns the target below the sticky controls until the visitor takes over.
        * No parameters. @returns {void}
@@ -254,18 +231,18 @@ window.PLANETENUHR_CARD_NAVIGATION = (() => {
       }
 
       scheduleLayout(() => {
-        if (signal.aborted) return;
+        if (signal.aborted || requestedCardKey !== key) return;
         withVisibleCard(card, () => {
+          if (signal.aborted || requestedCardKey !== key) return;
           align();
           // Deferred grid passes, font loads and native fragment scrolling can move the target again.
           for (const delay of [120,320,800,1600]) window.setTimeout(align,delay);
-          window.setTimeout(() => controller.abort(),1700);
         });
       });
     }
 
     return {positionInitialCard,setRequestedCardKey,getRequestedCardKey,cardElementFromParameter,applyCardAnchorIds,
-      syncUrlState,selectDashboardTopic,dailyHighlightCardUrl,openDailyHighlightCard,scrollToRequestedCard};
+      syncUrlState,selectDashboardTopic,dailyHighlightCardUrl,openDailyHighlightCard};
   }
   return {create,normalizeCardToken};
 })();

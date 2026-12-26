@@ -35,7 +35,8 @@ function fixture(width = 1280){
       disconnect(){disconnects += 1;}
     }
   };
-  const realm = vm.createContext({window:{},WeakMap,Math,Array,parseFloat});
+  browser.AbortController = AbortController;
+  const realm = vm.createContext({window:browser,WeakMap,Math,Array,parseFloat});
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js/core/dashboard-layout.js'), 'utf8'), realm);
   const layout = realm.window.PLANETENUHR_LAYOUT.create({window:browser,
     document:{scrollingElement:scroll,querySelector:selector => {if (selector === '.grid') {return grid;} return null;}},
@@ -104,7 +105,7 @@ test('observation is desktop-only and unchanged or suppressed resize deliveries 
  * No parameters. @returns {void}
  */
 function verifyScrollRelease(){
-  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click']) {
     for (const anchored of [true, false]) {
       const f = fixture(375);
       f.layout.initMasonryLayout();
@@ -121,11 +122,30 @@ function verifyScrollRelease(){
       f.layout.refreshDateDrivenTilesWithAnchor();
       if (anchored) f.cards[0].top += 20;
       f.flush();
-      assert.ok(f.scrollCalls.length > 0, 'next date update must restore its own position');
+      assert.deepEqual(f.scrollCalls, [], 'later date updates must respect the first input');
+      assert.equal(f.scroll.scrollTop, 850);
     }
   }
 }
 test('New input releases the previous date scroll position', verifyScrollRelease);
+
+/** Covers early interaction and late card-size callbacks. No parameters. @returns {void} */
+function verifyEarlyInput(){
+  const f = fixture();
+  let renders = 0;
+  f.layout.renderWithViewportAnchor(() => { renders += 1; });
+  for (const listener of f.listeners.get('wheel')) listener();
+  f.cards[0].top += 150;
+  f.layout.initMasonryLayout();
+  f.flush();
+  f.layout.renderWithViewportAnchor(() => { renders += 1; });
+  f.layout.refreshDateDrivenTilesWithAnchor();
+  f.cards[0].top += 80;
+  f.flush();
+  assert.equal(renders, 2);
+  assert.deepEqual(f.scrollCalls, []);
+}
+test('Input before initialization cancels queued and future automatic positioning', verifyEarlyInput);
 
 test('pending viewport corrections can be released before opening a detail view', () => {
   const f = fixture();

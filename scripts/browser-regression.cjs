@@ -43,6 +43,47 @@ async function serveDashboard(route, origin, prefix = ''){
   }
 }
 
+/** Delays the three-body deep link until the visitor has moved the dashboard.
+ * @param {import('playwright').Browser} browser Browser engine.
+ * @param {string} origin Local dashboard origin.
+ * @returns {Promise<void>} Resolves after checking scroll position and the first scenario click.
+ */
+async function checkInitialViewport(browser, origin){
+  const page = await browser.newPage({viewport:{width:1440,height:900}});
+  const errors = [];
+  const template = Promise.withResolvers();
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('**/*', async route => {
+    if (new URL(route.request().url()).pathname === '/templates/three-body.html') {
+      await template.promise;
+    }
+    await serveDashboard(route, origin);
+  });
+  try {
+    await page.goto(origin + '/?lang=de&topic=all&card=three_body', {waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => document.documentElement.scrollHeight > 4000);
+    await page.mouse.move(700, 500);
+    await page.mouse.wheel(0, 360);
+    await page.waitForFunction(() => window.scrollY > 0);
+    const position = await page.evaluate(() => window.scrollY);
+    template.resolve();
+    const solar = page.locator('button[data-scenario="solar-system"]');
+    await solar.waitFor();
+    // Cover the last scheduled deep-link correction at 1600 ms.
+    await page.waitForTimeout(1800);
+    assert.equal(await page.evaluate(() => window.scrollY), position, 'Late card stole the viewport');
+    await solar.evaluate(button => button.scrollIntoView({block:'center'}));
+    const before = await page.evaluate(() => window.scrollY);
+    await solar.click();
+    assert.equal(await solar.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.evaluate(() => window.scrollY), before);
+    assert.deepEqual(errors, []);
+  } finally {
+    template.resolve();
+    await page.close();
+  }
+}
+
 /** Checks real application wiring across languages, locations and browser zones.
  * @param {import('playwright').Browser} browser Browser engine.
  * @param {string} url Dashboard origin.
@@ -3234,6 +3275,7 @@ async function main(){
     }
     const browser = await playwright[engine].launch(options);
     try {
+      await checkInitialViewport(browser,url);
       await checkDashboardTopics(browser,url);
       await checkRocketLaunches(browser,url);
       await checkMoonNodesArtwork(browser,url);

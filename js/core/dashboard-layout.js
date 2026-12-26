@@ -1,5 +1,17 @@
 window.PLANETENUHR_LAYOUT = (() => {
   'use strict';
+  // Listen before the dashboard starts loading templates. The signal lasts for this document only.
+  const initialViewport = new window.AbortController();
+  const initialViewportSignal = initialViewport.signal;
+
+  /** Ends automatic viewport alignment on the first interaction. No parameters. @returns {void} */
+  function endInitialAlignment(){
+    initialViewport.abort();
+  }
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click', 'pagehide']) {
+    window.addEventListener(type, endInitialAlignment, {capture:true, passive:true, signal:initialViewportSignal});
+  }
+
   /** Creates one owner for grid measurement, observation and viewport restoration.
    * @param {object} options Window, document, viewport-control callback and refresh callback.
    * @returns {object} Explicit layout methods; initialization is idempotent.
@@ -321,7 +333,7 @@ window.PLANETENUHR_LAYOUT = (() => {
      * @returns {void}
      */
     function restorePageScrollPosition(position){
-      if (!position) {
+      if (initialViewportSignal.aborted || !position) {
         return;
       }
       const element = pageScrollElement();
@@ -335,6 +347,7 @@ window.PLANETENUHR_LAYOUT = (() => {
      * @returns {void}
      */
     function restoreViewportAnchor(anchor){
+      if (initialViewportSignal.aborted) return;
       if (!anchor || !anchor.element || !anchor.element.isConnected) return;
       const delta = anchor.element.getBoundingClientRect().top - anchor.top;
       if (Math.abs(delta) > 0.5) {
@@ -357,6 +370,11 @@ window.PLANETENUHR_LAYOUT = (() => {
      * @returns {void}
      */
     function renderWithViewportAnchor(callback){
+      if (initialViewportSignal.aborted) {
+        callback();
+        scheduleMasonryLayout();
+        return;
+      }
       const anchor = captureViewportAnchor();
       callback();
       if (anchor) {
@@ -371,6 +389,12 @@ window.PLANETENUHR_LAYOUT = (() => {
      * @returns {void}
      */
     function refreshDateDrivenTilesWithAnchor(reason = 'date'){
+      if (initialViewportSignal.aborted) {
+        withSuppressedMasonryObserver(() => {
+          runWithDeferredMasonryLayout(() => options.refresh(reason));
+        });
+        return;
+      }
       const anchor = captureViewportAnchor();
       const scrollPosition = capturePageScrollPosition();
       if (anchor) {
@@ -470,10 +494,7 @@ window.PLANETENUHR_LAYOUT = (() => {
         return;
       }
       initialized = true;
-      // Capture before button handlers so a new date click can still save its own anchor.
-      for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
-        window.addEventListener(type, releasePendingViewportRestoration, {capture:true, passive:true});
-      }
+      initialViewportSignal.addEventListener('abort', releasePendingViewportRestoration, {once:true});
       if ('ResizeObserver' in window) {
         masonryObserver = new ResizeObserver(handleMasonryResize);
         syncMasonryObservation();
@@ -503,5 +524,5 @@ window.PLANETENUHR_LAYOUT = (() => {
 
     return { visibleGridCards, masonryCardHeight, scheduleDeferredMasonryPasses, requestMasonryLayout, runWithDeferredMasonryLayout, updateMasonryLayout, scheduleMasonryLayout, withSuppressedMasonryObserver, updateSingleCardMasonryLayout, captureViewportAnchor, pageScrollElement, capturePageScrollPosition, restorePageScrollPosition, restoreViewportAnchor, renderWithViewportAnchor, refreshDateDrivenTilesWithAnchor, releasePendingViewportRestoration, syncMasonryObservation, observeCard, handleMasonryResize, initMasonryLayout };
   }
-  return {create};
+  return {create, initialViewportSignal};
 })();

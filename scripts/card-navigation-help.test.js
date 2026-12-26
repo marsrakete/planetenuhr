@@ -21,25 +21,29 @@ test('initial deep links follow layout changes until the first manual interactio
     id:'skyCalendarCard', getAttribute:() => 'sky_calendar',
     getClientRects:() => [{}], getBoundingClientRect:() => ({top:position})
   };
+  const input = new AbortController();
   const navigation = realm.window.PLANETENUHR_CARD_NAVIGATION.create({
     window:browser, document:{querySelectorAll:() => [card]}
   });
   const schedule = callback => callback();
   navigation.setRequestedCardKey('unknown');
-  await navigation.positionInitialCard(Promise.resolve(),schedule);
+  await navigation.positionInitialCard(Promise.resolve(),schedule,input.signal);
   assert.equal(timers.length,0);
   navigation.setRequestedCardKey('sky_calendar');
-  await navigation.positionInitialCard(Promise.resolve(),schedule);
+  await navigation.positionInitialCard(Promise.resolve(),schedule,input.signal);
   assert.equal(position,204);
   position += 500;
   timers.shift()();
   assert.equal(position,204);
-  browser.dispatchEvent(new Event('wheel'));
+  input.abort();
   position = -200;
   for (const callback of timers) callback();
   assert.equal(position,-200);
-  const pending = navigation.positionInitialCard(Promise.resolve(),schedule);
-  browser.dispatchEvent(new Event('pointerdown'));
+  await navigation.positionInitialCard(Promise.resolve(),schedule,input.signal);
+  assert.equal(position,-200);
+  const delayed = new AbortController();
+  const pending = navigation.positionInitialCard(Promise.resolve(),schedule,delayed.signal);
+  delayed.abort();
   await pending;
   assert.equal(position,-200);
 });

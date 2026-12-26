@@ -1197,16 +1197,7 @@ async function initializeDashboard(){
       model:window.PLANETENUHR_THREE_BODY_MODEL,
       language:lang, copy:t,
       updateLayout:dashboardLayout.updateSingleCardMasonryLayout
-    }).then(card => {
-      if (card && cardNavigation.getRequestedCardKey() === 'three_body') {
-        dashboardTopics.revealCard(card);
-      }
-      registerLoadedCard(card);
-      if (card && cardNavigation.getRequestedCardKey() === 'three_body') {
-        cardNavigation.scrollToRequestedCard('three_body');
-      }
-      return card;
-    }).catch(error => console.warn('Three-body card unavailable:',error));
+    }).then(registerLoadedCard).catch(error => console.warn('Three-body card unavailable:',error));
     cardNavigation.applyCardAnchorIds();
     await applyInitialUrlState();
     dateLocationControls.populateLocationSelector();
@@ -1303,8 +1294,9 @@ async function initializeDashboard(){
     });
     if (cardNavigation.getRequestedCardKey()) {
       cardNavigation.positionInitialCard(
-        Promise.all([fictionalMissionCardReady,rocketLaunchCardReady]),
-        dashboardLayout.scheduleMasonryLayout
+        Promise.all([fictionalMissionCardReady,rocketLaunchCardReady,threeBodyCardReady]),
+        dashboardLayout.scheduleMasonryLayout,
+        window.PLANETENUHR_LAYOUT.initialViewportSignal
       ).catch(window.reportError.bind(window));
     }
     setInterval(refreshDynamicTiles, 1800000);
