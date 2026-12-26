@@ -9,6 +9,22 @@ for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphi
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), realm, {filename:file});
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
+const {reviewReport} = require('./check-knowledge-sources.cjs');
+
+/** Checks real dates and the catalogue getter after adding cards. No parameters. @returns {void} */
+function validateCatalogue() {
+  const catalogue = realm.window.PLANETENUHR_MNEMONICS;
+  assert.doesNotThrow(() => reviewReport(entries));
+  assert.equal(catalogue.reviewedOn, entries.map(entry => entry.reviewedOn).sort()[0]);
+  const sample = Object.create(catalogue);
+  sample.entries = [];
+  assert.equal(sample.reviewedOn, null);
+  sample.entries.push({reviewedOn:'2026-03-01'}, {reviewedOn:'2026-02-01'});
+  assert.equal(sample.reviewedOn, '2026-02-01');
+  sample.entries.push({});
+  assert.equal(sample.reviewedOn, null);
+}
+test('Review dates are valid and catalogue includes later additions', validateCatalogue);
 const cyclicIndex = realm.window.PLANETENUHR_KNOWLEDGE.cyclicIndex;
 test('Carbon diagram shows three neighbours in graphite and four in diamond', () => {
   const scene = realm.window.PLANETENUHR_KNOWLEDGE_GRAPHICS_CONFIG.scenes['cosmic-carbon'];

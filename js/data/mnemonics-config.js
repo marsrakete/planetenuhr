@@ -8,7 +8,17 @@
  * Regional limitations belong to the visible localized notes.
  */
 window.PLANETENUHR_MNEMONICS = {
-  "reviewedOn": "2026-10-19",
+  /** Stand des gesamten Katalogs einschließlich nachgeladener Karten.
+   * Keine Parameter. @returns {string|null} Ältestes Prüfdatum oder null bei fehlenden Angaben.
+   */
+  get reviewedOn() {
+    let oldest = null;
+    for (const entry of this.entries) {
+      if (!entry.reviewedOn) return null;
+      if (!oldest || entry.reviewedOn < oldest) oldest = entry.reviewedOn;
+    }
+    return oldest;
+  },
   "entries": [
     {
       "id":"gravitational-constant", "kind":"physics", "reviewedOn":"2026-12-25",
