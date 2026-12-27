@@ -9,6 +9,25 @@ for (const file of ['js/data/mnemonics-config.js', 'js/data/sky-knowledge-graphi
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), realm, {filename:file});
 }
 const entries = realm.window.PLANETENUHR_MNEMONICS.entries;
+/** Verifies coverage and prerequisite ordering in the common app/book catalogue.
+ * No parameters. @returns {void}
+ */
+function readingSequence(){
+  const ids = Array.from(entries, entry => entry.id);
+  assert.deepEqual(ids, Array.from(realm.window.PLANETENUHR_MNEMONICS.readingOrder));
+  assert.equal(new Set(ids).size, 100);
+  assert.deepEqual(ids.slice(0, 3), ['meteor-terms', 'compass', 'polaris-north']);
+  for (const [before, after] of [['weight-on-worlds', 'gravitational-constant'],
+    ['stellar-fusion', 'supernovae'], ['cosmological-redshift', 'hubble-constant'],
+    ['hubble-constant', 'hubble-tension'], ['radio-reach', 'drake-equation'],
+    ['binary-stars', 'stellar-mass-transfer'], ['stellar-mass-transfer', 'novae'],
+    ['white-dwarf', 'novae'], ['star-formation', 'stellar-fusion'],
+    ['moon-tidal-locking', 'moon-libration'], ['quasars', 'blazars'],
+    ['exoplanet-detection', 'habitable-zone']]) {
+    assert.ok(ids.indexOf(before) < ids.indexOf(after), before + ' before ' + after);
+  }
+}
+test('Common reading sequence starts with observations and introduces prerequisites first', readingSequence);
 const {reviewReport} = require('./check-knowledge-sources.cjs');
 
 /** Checks real dates and the catalogue getter after adding cards. No parameters. @returns {void} */
@@ -40,10 +59,10 @@ test('Carbon diagram shows three neighbours in graphite and four in diamond', ()
   assert.deepEqual(bonds, [3, 4]);
 });
 
-test('80 reviewed entries have unique ids, supported categories and complete language packs', () => {
-  assert.equal(entries.length, 80);
+test('100 reviewed entries have unique ids, supported categories and complete language packs', () => {
+  assert.equal(entries.length, 100);
   assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length);
-  for (const [kind,count] of [['mnemonic',11],['planet',11],['solar_system',21],['star',14],['extreme',4],['material',3],['life',6],['cosmology',8],['physics',2]]) {
+  for (const [kind,count] of [['mnemonic',11],['planet',14],['solar_system',26],['star',22],['extreme',8],['material',3],['life',6],['cosmology',8],['physics',2]]) {
     assert.equal(entries.filter(entry => entry.kind === kind).length, count);
   }
   for (const entry of entries) {

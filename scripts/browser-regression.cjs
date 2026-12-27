@@ -740,7 +740,8 @@ async function checkKnowledgeDiagrams(browser, url){
       const shown = await card.evaluate(node => {
         const entries = window.PLANETENUHR_MNEMONICS.entries;
         const labels = window.PLANETENUHR_TRANSLATIONS[document.documentElement.lang];
-        const diagramEntries = new Map(entries.filter(entry => ['extreme', 'material'].includes(entry.kind)).map(entry => [entry.id, entry]));
+        const additionalDiagrams = ["hypervelocity-stars","binary-stars","stellar-mass-transfer","novae","exoplanet-detection","habitable-zone","tides","moon-tidal-locking","star-formation","planetary-nebulae","star-clusters","auroras","planetary-rings","solar-eclipses"];
+        const diagramEntries = new Map(entries.filter(entry => ['extreme', 'material'].includes(entry.kind) || additionalDiagrams.includes(entry.id)).map(entry => [entry.id, entry]));
         const rendered = [];
         const seenIds = [];
         let voyagerArtwork = [];
@@ -779,7 +780,7 @@ async function checkKnowledgeDiagrams(browser, url){
       });
       assert.deepEqual(shown.seenIds, configuredIds, language + ' fixed configuration order');
       assert.equal(await card.getAttribute('data-knowledge-id'), firstId, language + ' wraps after a full cycle');
-      assert.deepEqual(shown.rendered.map(entry => entry.id).sort(), ['black-holes','cosmic-carbon','cosmic-iron','cosmic-wood','gravitational-waves','neutron-stars-pulsars','supernovae']);
+      assert.deepEqual(shown.rendered.map(entry => entry.id).sort(), ["auroras","binary-stars","black-holes","blazars","compact-binaries","cosmic-carbon","cosmic-iron","cosmic-wood","exoplanet-detection","gravitational-waves","habitable-zone","hypervelocity-stars","magnetars","moon-tidal-locking","neutron-stars-pulsars","novae","planetary-nebulae","planetary-rings","quasars","solar-eclipses","star-clusters","star-formation","stellar-mass-transfer","supernovae","tides"]);
       for (const entry of shown.rendered) {
         assert.ok(entry.category && entry.caption && entry.sources && entry.fits, language + ' ' + entry.id);
         assert.equal(entry.subtitle, entry.id.startsWith('cosmic-'));

@@ -8,6 +8,109 @@
  * Regional limitations belong to the visible localized notes.
  */
 window.PLANETENUHR_MNEMONICS = {
+  // Shared reading sequence for the app and all book editions, including lunar additions.
+  "readingOrder": [
+    "meteor-terms",
+    "compass",
+    "polaris-north",
+    "moon-brackets",
+    "moon-quarters-fr",
+    "moon-apparent-size",
+    "red-lunar-eclipse",
+    "solar-eclipses",
+    "earth-seasons",
+    "earth-sun-distance",
+    "planet-order-de",
+    "meteor-shower-radiant",
+    "solstice-sunset",
+    "dipper-polaris",
+    "regulus-leo",
+    "planet-order-fr",
+    "mercury-year",
+    "venus-heat",
+    "venus-rotation",
+    "mars-rust",
+    "jupiter-size",
+    "jupiter-spin",
+    "galilean-moons",
+    "saturn-density",
+    "planetary-rings",
+    "uranus-tilt",
+    "neptune-year",
+    "rogue-planets",
+    "exoplanet-detection",
+    "habitable-zone",
+    "asteroid-belt",
+    "kirkwood-gaps",
+    "comet-tails",
+    "mars-retrograde",
+    "tides",
+    "moon-tidal-locking",
+    "moon-libration",
+    "moon-craters",
+    "moon-apollo-sites",
+    "moon-robot-sites",
+    "moon-south-pole",
+    "moon-water-ice",
+    "moon-regolith",
+    "moon-habitat",
+    "moon-oxygen",
+    "moon-helium3",
+    "sunlight-delay",
+    "light-year",
+    "proxima-neighbor",
+    "weight-on-worlds",
+    "gravitational-constant",
+    "heliopause-boundary",
+    "voyager-heliopause",
+    "sirius-brightness",
+    "star-colors",
+    "stellar-temperature",
+    "spectral-classes",
+    "stellar-absorption",
+    "sun-age",
+    "star-formation",
+    "stellar-fusion",
+    "brown-dwarfs",
+    "star-clusters",
+    "binary-stars",
+    "stellar-mass-transfer",
+    "solar-filament",
+    "eruptive-prominence",
+    "auroras",
+    "coronagraph",
+    "betelgeuse-supergiant",
+    "white-dwarf",
+    "planetary-nebulae",
+    "novae",
+    "supernovae",
+    "neutron-stars-pulsars",
+    "magnetars",
+    "black-holes",
+    "hypervelocity-stars",
+    "quasars",
+    "blazars",
+    "compact-binaries",
+    "gravitational-waves",
+    "cosmic-iron",
+    "cosmic-carbon",
+    "cosmic-wood",
+    "cosmic-history",
+    "cosmological-redshift",
+    "hubble-constant",
+    "universe-age",
+    "hubble-tension",
+    "gravitational-lensing",
+    "dark-matter",
+    "dark-energy",
+    "earth-life",
+    "radio-reach",
+    "seti-search",
+    "wow-signal",
+    "drake-equation",
+    "fermi-paradox",
+    "dark-forest"
+  ],
   /** Stand des gesamten Katalogs einschließlich nachgeladener Karten.
    * Keine Parameter. @returns {string|null} Ältestes Prüfdatum oder null bei fehlenden Angaben.
    */
@@ -20,6 +123,976 @@ window.PLANETENUHR_MNEMONICS = {
     return oldest;
   },
   "entries": [
+    {
+      "id": "blazars",
+      "kind": "extreme",
+      "related": [
+        "quasars",
+        "black-holes"
+      ],
+      "texts": {
+        "de": {
+          "title": "Was unterscheidet einen Blazar von einem Quasar?",
+          "explanation": "Stell dir vor, du siehst eine Taschenlampe zuerst von der Seite und dann direkt im Lichtkegel. Ähnlich wichtig ist die Blickrichtung bei einem Blazar. So nennen wir einen aktiven Galaxienkern, dessen Jet fast genau zur Erde zeigt. Die Teilchen im Jet bewegen sich nahezu mit Lichtgeschwindigkeit. Dadurch wird ihre Strahlung in Flugrichtung gebündelt. Wir sehen den Jet besonders hell und können rasche Helligkeitswechsel beobachten.",
+          "note": "Beim Quasar geht es um die enorme Leuchtkraft des Kerns, beim Blazar um den Blick in den Jet. Ein Objekt kann beides sein."
+        },
+        "en": {
+          "title": "How does a blazar differ from a quasar?",
+          "explanation": "Imagine looking at a torch from the side and then straight into its beam. Viewing direction matters just as much for a blazar. A blazar is an active galactic nucleus with a jet pointing almost straight at Earth. Particles in the jet travel at nearly the speed of light. This concentrates their radiation in the direction of motion. The jet looks especially bright to us and we can see rapid changes in brightness.",
+          "note": "Quasar describes an exceptionally luminous nucleus. Blazar describes our view down a jet. One object can be both."
+        },
+        "fr": {
+          "title": "Quelle différence entre un blazar et un quasar ?",
+          "explanation": "Imagine une lampe de poche vue de côté, puis dans l’axe du faisceau. L’angle de vue compte aussi pour un blazar. On appelle ainsi un noyau actif de galaxie dont un jet pointe presque droit vers la Terre. Les particules du jet se déplacent presque à la vitesse de la lumière. Leur rayonnement se concentre donc dans le sens du mouvement. Le jet nous paraît très brillant et son éclat peut varier rapidement.",
+          "note": "Le terme quasar souligne la luminosité exceptionnelle du noyau. Le terme blazar indique que nous regardons presque dans l’axe du jet. Un objet peut être les deux."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Extreme Blazars",
+          "url": "https://www.nasa.gov/universe/nasas-fermi-discovers-the-most-extreme-blazars-yet/"
+        },
+        {
+          "label": "NASA Fermi · Active Galactic Nuclei",
+          "url": "https://fermi.gsfc.nasa.gov/science/eteu/agn/"
+        },
+        {
+          "label": "Giommi et al. · A simplified view of blazars",
+          "url": "https://arxiv.org/abs/1205.0647"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "hypervelocity-stars",
+      "kind": "star",
+      "related": [
+        "binary-stars",
+        "black-holes",
+        "supernovae"
+      ],
+      "texts": {
+        "de": {
+          "title": "Kann ein Stern aus der Milchstraße fliegen?",
+          "explanation": "Ja. Hypergeschwindigkeitssterne können schnell genug sein, um die Anziehung unserer Galaxie zu überwinden. Eine mögliche Schleuder ist ihr zentrales Schwarzes Loch. Kommt ihm ein Doppelstern zu nahe, kann das Paar auseinandergerissen werden. Ein Stern bleibt gefangen, der andere gewinnt Bewegungsenergie und fliegt davon. Auch Supernovae und Begegnungen mehrerer Sterne können Sterne stark beschleunigen.",
+          "note": "Schnell bedeutet nicht automatisch ungebunden. Entscheidend ist die örtliche Fluchtgeschwindigkeit im Schwerefeld der gesamten Galaxie."
+        },
+        "en": {
+          "title": "Can a star escape the Milky Way?",
+          "explanation": "Yes. Hypervelocity stars can travel fast enough to escape our galaxy’s gravity. Its central black hole is one possible slingshot. If a binary star approaches too closely, the pair can be torn apart. One star remains captured while the other gains kinetic energy and flies away. Supernovae and encounters between several stars can also accelerate stars strongly.",
+          "note": "Fast does not automatically mean unbound. What matters is the local escape speed in the gravitational field of the whole galaxy."
+        },
+        "fr": {
+          "title": "Une étoile peut-elle s’échapper de la Voie lactée ?",
+          "explanation": "Oui. Les étoiles hypervéloces peuvent aller assez vite pour échapper à l’attraction de notre galaxie. Son trou noir central peut servir de fronde. Si une étoile binaire s’en approche trop, le couple peut se séparer. Une étoile reste captive, tandis que l’autre gagne de l’énergie cinétique et s’enfuit. Les supernovas et les rencontres entre plusieurs étoiles peuvent aussi fortement accélérer des étoiles.",
+          "note": "Une grande vitesse ne garantit pas une fuite. Il faut dépasser la vitesse de libération locale dans le champ gravitationnel de toute la galaxie."
+        }
+      },
+      "sources": [
+        {
+          "label": "Brown · Hypervelocity Stars (Review)",
+          "url": "https://lweb.cfa.harvard.edu/~wbrown/Files/ARAA2015.pdf"
+        },
+        {
+          "label": "Brown et al. · Gaia and Hypervelocity Stars",
+          "url": "https://iopscience.iop.org/article/10.3847/1538-4357/aadb8e"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "binary-stars",
+      "kind": "star",
+      "related": [
+        "stellar-mass-transfer",
+        "compact-binaries",
+        "exoplanet-detection"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wie tanzen zwei Sterne umeinander?",
+          "explanation": "In einem echten Doppelsternsystem hält die Schwerkraft zwei Sterne zusammen. Beide umlaufen ihren gemeinsamen Schwerpunkt. Der massereichere Stern zieht dabei die kleinere Bahn. Manche Paare lassen sich im Teleskop trennen. Andere verraten sich durch wechselnde Verschiebungen ihrer Spektrallinien. Blicken wir fast entlang der Bahnebene, können sich die Sterne gegenseitig verdecken und das gemeinsame Licht wird schwächer.",
+          "note": "Zwei nahe Lichtpunkte am Himmel müssen kein Paar sein. Ein optischer Doppelstern kann aus weit voneinander entfernten Sternen bestehen."
+        },
+        "en": {
+          "title": "How do two stars dance around each other?",
+          "explanation": "In a true binary system, gravity binds two stars together. Both orbit their common centre of mass. The more massive star follows the smaller orbit. Some pairs can be resolved through a telescope. Others reveal themselves through changing shifts in their spectral lines. When we look nearly along the orbital plane, the stars can eclipse each other and their combined light dims.",
+          "note": "Two nearby points of light need not be a pair. An optical double can consist of stars that are far apart in space."
+        },
+        "fr": {
+          "title": "Comment deux étoiles dansent-elles ensemble ?",
+          "explanation": "Dans un véritable système binaire, la gravité lie deux étoiles. Toutes deux tournent autour de leur centre de masse commun. L’étoile la plus massive décrit la plus petite orbite. Certains couples se distinguent au télescope. D’autres se révèlent par les déplacements de leurs raies spectrales. Si nous regardons presque dans le plan orbital, les étoiles peuvent s’éclipser et leur éclat total diminue.",
+          "note": "Deux points lumineux voisins ne forment pas forcément un couple. Une étoile double optique peut réunir des astres très éloignés dans l’espace."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Binary Star Systems",
+          "url": "https://imagine.gsfc.nasa.gov/science/objects/binary_stars1.html"
+        },
+        {
+          "label": "ESA · How Gaia Detects Binary Stars",
+          "url": "https://www.esa.int/media/how-gaia-detects-binary-stars"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "stellar-mass-transfer",
+      "kind": "star",
+      "related": [
+        "binary-stars",
+        "novae",
+        "neutron-stars-pulsars"
+      ],
+      "texts": {
+        "de": {
+          "title": "Kann ein Stern seinen Nachbarn anzapfen?",
+          "explanation": "Wächst ein Stern in einem engen Doppelsternsystem stark an, kann Gas zum Begleiter hinüberströmen. Dabei überschreitet es die Roche-Grenzfläche, die den gravitativen Einflussbereich im mitrotierenden System umschließt. Das Gas kann eine heiße Scheibe bilden. Bei Röntgendoppelsternen mit einem Neutronenstern oder Schwarzen Loch als Empfänger wird es besonders stark erhitzt. Der Austausch verändert Masse, Entwicklung und Umlaufbahn beider Partner.",
+          "note": "Getrennte Systeme füllen ihre Roche-Grenzflächen nicht aus. Bei halbgetrennten füllt ein Stern seine aus. Kontaktsysteme besitzen eine gemeinsame äußere Hülle."
+        },
+        "en": {
+          "title": "Can a star siphon gas from its neighbour?",
+          "explanation": "When a star expands greatly in a close binary, gas can flow towards its companion. It crosses the Roche lobe, the boundary of its gravitational domain in the rotating system. The gas can form a hot disc. In X-ray binaries with a neutron star or black hole receiving the gas, it becomes especially hot. The exchange changes the partners’ masses, evolution and orbit.",
+          "note": "Detached systems do not fill their Roche lobes. In a semi-detached system one star fills its lobe. Contact systems share an outer envelope."
+        },
+        "fr": {
+          "title": "Une étoile peut-elle prélever du gaz à sa voisine ?",
+          "explanation": "Lorsqu’une étoile gonfle dans un couple serré, du gaz peut s’écouler vers sa compagne. Il franchit le lobe de Roche, limite de son domaine gravitationnel dans le système en rotation. Le gaz peut former un disque chaud. Dans une binaire X dont le receveur est une étoile à neutrons ou un trou noir, il chauffe particulièrement. L’échange modifie les masses, l’évolution et l’orbite du couple.",
+          "note": "Dans un système détaché, aucun lobe de Roche n’est rempli. Dans un système semi-détaché, un seul l’est. Un couple en contact partage une enveloppe externe."
+        }
+      },
+      "sources": [
+        {
+          "label": "ESO · The Brightest Stars Don’t Live Alone",
+          "url": "https://www.eso.org/public/news/eso1230/"
+        },
+        {
+          "label": "NASA · X-ray Binary Stars",
+          "url": "https://imagine.gsfc.nasa.gov/science/objects/binary_stars1.html"
+        },
+        {
+          "label": "Penn State · Accretion in Binary Systems",
+          "url": "https://courses.ems.psu.edu/astro801/content/l6_p6.html"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "novae",
+      "kind": "star",
+      "related": [
+        "white-dwarf",
+        "stellar-mass-transfer",
+        "supernovae"
+      ],
+      "texts": {
+        "de": {
+          "title": "Warum leuchtet plötzlich ein neuer Stern auf?",
+          "explanation": "Eine klassische Nova ist kein neugeborener Stern. Ein Weißer Zwerg sammelt wasserstoffreiches Gas von einem Begleiter auf seiner Oberfläche. Unter zunehmendem Druck und hoher Temperatur setzt dort eine rasch anwachsende Kernfusion ein. Die Hülle wird teilweise ins All geschleudert und das System leuchtet stark auf. Der Weiße Zwerg bleibt erhalten und kann später erneut Material ansammeln.",
+          "note": "Nova und Supernova sind verschiedene Ereignisse. Eine klassische Nova zerstört den Weißen Zwerg nicht. Wiederkehrende Novae können mehrfach ausbrechen."
+        },
+        "en": {
+          "title": "Why does a new star suddenly appear?",
+          "explanation": "A classical nova is not a newborn star. A white dwarf collects hydrogen-rich gas from a companion on its surface. As pressure and temperature rise, runaway nuclear fusion begins there. Part of the accumulated envelope is expelled into space and the system brightens dramatically. The white dwarf survives and can later collect more material.",
+          "note": "Novae and supernovae are different events. A classical nova does not destroy the white dwarf. Recurrent novae can erupt repeatedly."
+        },
+        "fr": {
+          "title": "Pourquoi une nouvelle étoile apparaît-elle soudain ?",
+          "explanation": "Une nova classique n’est pas une étoile qui vient de naître. Une naine blanche accumule à sa surface du gaz riche en hydrogène provenant d’une compagne. Quand pression et température augmentent, une fusion nucléaire s’emballe dans cette couche. Une partie de l’enveloppe accumulée est éjectée et le système devient très lumineux. La naine blanche survit et peut ensuite recueillir de nouveau du gaz.",
+          "note": "Nova et supernova sont des événements différents. Une nova classique ne détruit pas la naine blanche. Les novae récurrentes peuvent connaître plusieurs éruptions."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · What’s a Nova?",
+          "url": "https://science.nasa.gov/universe/whats-a-nova-inside-the-chaos-of-erupting-and-exploding-stars/"
+        },
+        {
+          "label": "NASA · Stars in an Exoplanet World",
+          "url": "https://science.nasa.gov/exoplanets/stars/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "compact-binaries",
+      "kind": "extreme",
+      "related": [
+        "binary-stars",
+        "gravitational-waves",
+        "neutron-stars-pulsars"
+      ],
+      "texts": {
+        "de": {
+          "title": "Was passiert, wenn zwei Sternreste zusammenrücken?",
+          "explanation": "Auch Weiße Zwerge, Neutronensterne und Schwarze Löcher können Paare bilden. Beim Umlauf tragen Gravitationswellen Energie aus dem System fort. Bei genügend engen Paaren schrumpft die Bahn merklich und die Umläufe werden schneller. Schließlich können die Partner verschmelzen. Das Signal verrät Eigenschaften der beteiligten Körper. Bei der Neutronensternverschmelzung GW170817 wurden zusätzlich Licht und andere elektromagnetische Strahlung beobachtet.",
+          "note": "Nicht jede Verschmelzung leuchtet auf. Zwei Schwarze Löcher ohne umgebendes Gas lassen keinen vergleichbaren Lichtblitz erwarten. Bei Weißen Zwergen kann auch stabiler Massentransfer einsetzen."
+        },
+        "en": {
+          "title": "What happens when two stellar remnants draw closer?",
+          "explanation": "White dwarfs, neutron stars and black holes can also form pairs. As they orbit, gravitational waves carry energy away. In sufficiently close pairs, the orbit shrinks appreciably and the stars circle faster. Eventually the partners may merge. The signal reveals properties of the bodies involved. The neutron star merger GW170817 was also observed in light and other electromagnetic radiation.",
+          "note": "Not every merger lights up. Two black holes without surrounding gas are not expected to produce a comparable flash. White dwarf pairs can instead begin stable mass transfer."
+        },
+        "fr": {
+          "title": "Que se passe-t-il quand deux restes d’étoiles se rapprochent ?",
+          "explanation": "Les naines blanches, les étoiles à neutrons et les trous noirs peuvent aussi former des couples. Pendant leur révolution, les ondes gravitationnelles emportent de l’énergie. Pour des couples assez serrés, l’orbite rétrécit sensiblement et la révolution s’accélère. Les partenaires peuvent finir par fusionner. Le signal révèle leurs propriétés. La fusion d’étoiles à neutrons GW170817 a également été observée en lumière et dans d’autres rayonnements électromagnétiques.",
+          "note": "Toutes les fusions ne produisent pas de lumière. Deux trous noirs sans gaz environnant ne devraient pas donner d’éclair comparable. Deux naines blanches peuvent aussi entamer un transfert de masse stable."
+        }
+      },
+      "sources": [
+        {
+          "label": "LIGO · Colliding Stars and Black Holes",
+          "url": "https://ligo.org/science-summaries/s6pe/"
+        },
+        {
+          "label": "LIGO · Multi-messenger GW170817",
+          "url": "https://ligo.org/science-summaries/gw170817mma/"
+        },
+        {
+          "label": "LISA Consortium · White Dwarf Binaries",
+          "url": "https://www.lisamission.org/compact-object-binary/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "exoplanet-detection",
+      "kind": "planet",
+      "related": [
+        "rogue-planets",
+        "habitable-zone",
+        "binary-stars"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wie findet man einen Planeten, den man nicht sehen kann?",
+          "explanation": "Planeten anderer Sterne heißen Exoplaneten. Sie hinterlassen Spuren im Licht ihres Sterns. Zieht er von uns aus vor dessen Scheibe vorbei, sinkt die gemessene Helligkeit etwas. Das heißt Transit. Außerdem umlaufen Stern und Planet einen gemeinsamen Schwerpunkt. Die Bewegung des Sterns zu uns und von uns weg verschiebt seine Spektrallinien. Diese Radialgeschwindigkeitsmethode liefert eine Untergrenze der Planetenmasse. Zusammen mit einem Transit lässt sich die Masse genauer bestimmen.",
+          "note": "Nicht jede Bahn ermöglicht einen Transit. Wiederholte Messungen und zusätzliche Prüfungen unterscheiden Planeten von Flecken auf Sternen oder unbemerkten Doppelsternen."
+        },
+        "en": {
+          "title": "How do we find a planet we cannot see?",
+          "explanation": "Planets around other stars are called exoplanets. They can reveal themselves through their stars. When it crosses the stellar disc as seen from Earth, the measured brightness dips slightly. This is a transit. Star and planet also orbit a common centre of mass. The star’s motion towards and away from us shifts its spectral lines. This radial velocity method gives a lower limit on planetary mass. Combining it with a transit gives a better mass estimate.",
+          "note": "Not every orbit produces a transit. Repeated observations and additional checks distinguish planets from starspots or unnoticed binary stars."
+        },
+        "fr": {
+          "title": "Comment trouver une planète que l’on ne voit pas ?",
+          "explanation": "Les planètes autour d’autres étoiles sont appelées exoplanètes. Elles peuvent se révéler grâce à leur étoile. Si elle passe devant le disque stellaire vu de la Terre, la luminosité mesurée baisse un peu. C’est un transit. L’étoile et la planète tournent aussi autour d’un centre de masse commun. Les mouvements de l’étoile vers nous ou à l’opposé déplacent ses raies spectrales. Cette méthode des vitesses radiales donne une masse minimale. Associée au transit, elle permet de mieux déterminer la masse.",
+          "note": "Toutes les orbites ne produisent pas de transit. Des mesures répétées et des vérifications distinguent les planètes des taches stellaires ou des étoiles binaires cachées."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Exoplanet Facts",
+          "url": "https://science.nasa.gov/exoplanets/facts/"
+        },
+        {
+          "label": "NASA · Discovering Worlds Around Other Stars",
+          "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/discover-worlds-around-other-stars/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "habitable-zone",
+      "kind": "planet",
+      "related": [
+        "exoplanet-detection",
+        "earth-life",
+        "drake-equation"
+      ],
+      "texts": {
+        "de": {
+          "title": "Ist ein Planet in der bewohnbaren Zone wirklich bewohnbar?",
+          "explanation": "Die bewohnbare Zone bezeichnet Abstände von einem Stern, in denen auf einer geeigneten Planetenoberfläche flüssiges Wasser möglich wäre. Dazu braucht es auch eine passende Atmosphäre. Bei leuchtkräftigen Sternen liegt die Zone weiter außen, bei lichtschwachen weiter innen. Ob ein bestimmter Planet lebensfreundlich ist, hängt zusätzlich von seiner Atmosphäre, seinem Wasservorrat und seiner Entwicklung ab.",
+          "note": "Die Zone ist kein Nachweis von Leben und keine Garantie für Wasser. Unterirdische Ozeane können auch außerhalb dieser Zone existieren, etwa in Eismonden."
+        },
+        "en": {
+          "title": "Is a planet in the habitable zone really habitable?",
+          "explanation": "The habitable zone describes distances from a star where liquid water could exist on a suitable planetary surface. A suitable atmosphere is also needed. Around luminous stars the zone lies farther out, while around faint stars it lies closer in. Whether a particular planet offers conditions for life also depends on its atmosphere, water supply and history.",
+          "note": "The zone is neither evidence of life nor a guarantee of water. Subsurface oceans can exist outside it, for example inside icy moons."
+        },
+        "fr": {
+          "title": "Une planète en zone habitable est-elle vraiment habitable ?",
+          "explanation": "La zone habitable désigne les distances à une étoile auxquelles de l’eau liquide pourrait exister sur une surface planétaire adaptée. Une atmosphère appropriée est également nécessaire. Autour d’une étoile lumineuse, cette zone est plus éloignée. Autour d’une étoile faible, elle est plus proche. Les conditions favorables à la vie dépendent aussi de l’atmosphère, des réserves d’eau et de l’histoire de la planète.",
+          "note": "Cette zone ne prouve ni la présence de vie ni celle d’eau. Des océans souterrains peuvent exister en dehors, notamment dans des lunes glacées."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · What Is the Habitable Zone?",
+          "url": "https://science.nasa.gov/resource/what-is-the-habitable-zone/"
+        },
+        {
+          "label": "NASA · Beginnings: Life on Our World and Others",
+          "url": "https://science.nasa.gov/universe/search-for-life/beginnings-life-on-our-world-and-others/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "tides",
+      "kind": "solar_system",
+      "related": [
+        "moon-tidal-locking",
+        "gravitational-constant",
+        "earth-sun-distance"
+      ],
+      "texts": {
+        "de": {
+          "title": "Warum gibt es oft zweimal am Tag Hochwasser?",
+          "explanation": "Der Mond zieht die mondnahe Erdseite stärker an als den Erdmittelpunkt und die ferne Seite schwächer. Dieser Unterschied erzeugt im einfachen Modell zwei Gezeitenberge entlang der Erde-Mond-Linie. Die Erde dreht sich relativ zu dieser Linie ungefähr in 24 Stunden und 50 Minuten einmal herum. Daher treten an vielen Küsten zwei Hochwasser pro Mondtag auf. Auch die Sonne trägt zu den Gezeiten bei.",
+          "note": "Die realen Ozeane folgen dem einfachen Modell nur eingeschränkt. Küsten, Meerestiefe und Strömungen verändern Zeiten und Höhen. Manche Orte haben nur ein Hochwasser pro Mondtag."
+        },
+        "en": {
+          "title": "Why do many places have two high tides a day?",
+          "explanation": "The Moon pulls more strongly on Earth’s near side than on its centre, and less strongly on the far side. In a simple model, this difference produces two tidal bulges along the Earth–Moon line. Earth rotates relative to this line about once every 24 hours and 50 minutes. Many coasts therefore have two high tides per lunar day. The Sun also contributes to tides.",
+          "note": "Real oceans only partly follow this simple model. Coasts, water depth and currents alter timing and height. Some places have only one high tide per lunar day."
+        },
+        "fr": {
+          "title": "Pourquoi y a-t-il souvent deux marées hautes par jour ?",
+          "explanation": "La Lune attire plus fortement la face proche de la Terre que son centre, et moins fortement la face éloignée. Dans un modèle simple, cette différence produit deux renflements selon l’axe Terre–Lune. La Terre tourne par rapport à cet axe en environ 24 heures et 50 minutes. Beaucoup de côtes connaissent donc deux marées hautes par jour lunaire. Le Soleil contribue également aux marées.",
+          "note": "Les océans réels ne suivent que partiellement ce modèle. Les côtes, la profondeur et les courants modifient horaires et hauteurs. Certains lieux n’ont qu’une marée haute par jour lunaire."
+        }
+      },
+      "sources": [
+        {
+          "label": "NOAA · How Frequent Are Tides?",
+          "url": "https://oceanservice.noaa.gov/facts/tidefrequency.html"
+        },
+        {
+          "label": "NOAA · How Many High Tides Per Day?",
+          "url": "https://oceanservice.noaa.gov/facts/high-tide.html"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "moon-tidal-locking",
+      "kind": "solar_system",
+      "related": [
+        "moon-libration",
+        "tides",
+        "moon-craters"
+      ],
+      "texts": {
+        "de": {
+          "title": "Warum zeigt uns der Mond immer dieselbe Seite?",
+          "explanation": "Der Mond dreht sich tatsächlich um seine eigene Achse. Für eine Drehung braucht er genauso lange wie für einen Umlauf um die Erde, bezogen auf die fernen Sterne rund 27,3 Tage. So bleibt uns ungefähr dieselbe Hälfte zugewandt. Gezeitenreibung bremste seine frühere Rotation bis zu dieser gebundenen Rotation. Ein Gedankenexperiment hilft: Gehe um einen Tisch und schaue dabei immer zur Mitte. Auch du drehst dich einmal.",
+          "note": "Durch die Libration sehen wir im Laufe der Zeit etwas mehr als die Hälfte. Die Rückseite ist nicht dauerhaft dunkel. Auch sie erlebt Tag und Nacht."
+        },
+        "en": {
+          "title": "Why does the Moon always show us the same side?",
+          "explanation": "The Moon really does rotate on its axis. One rotation takes as long as one orbit around Earth, about 27.3 days relative to distant stars. Roughly the same half therefore keeps facing us. Tidal friction slowed its earlier rotation until it reached this synchronous state. Try a thought experiment: walk around a table while always facing its centre. You also turn around once.",
+          "note": "Libration lets us see slightly more than half over time. The far side is not permanently dark. It also experiences day and night."
+        },
+        "fr": {
+          "title": "Pourquoi la Lune nous montre-t-elle toujours la même face ?",
+          "explanation": "La Lune tourne bien sur elle-même. Une rotation dure autant qu’une révolution autour de la Terre, environ 27,3 jours par rapport aux étoiles lointaines. Elle nous présente donc à peu près la même moitié. Les frottements dus aux marées ont ralenti son ancienne rotation jusqu’à cet état synchrone. Imagine que tu marches autour d’une table en regardant toujours son centre. Toi aussi, tu tournes une fois sur toi-même.",
+          "note": "La libration permet de voir un peu plus de la moitié au fil du temps. La face cachée n’est pas toujours sombre. Elle connaît aussi le jour et la nuit."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Tidal Locking",
+          "url": "https://science.nasa.gov/moon/tidal-locking/"
+        },
+        {
+          "label": "NASA · Moon Facts",
+          "url": "https://science.nasa.gov/moon/facts/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "star-formation",
+      "kind": "star",
+      "related": [
+        "stellar-fusion",
+        "brown-dwarfs",
+        "star-clusters"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wie wird aus einer Gaswolke ein Stern?",
+          "explanation": "In einer kalten Gas- und Staubwolke kann ein dichter Bereich unter seiner eigenen Schwerkraft zusammenfallen. Im Zentrum sammelt sich Materie zu einem Protostern. Beim Zusammenziehen wird Gravitationsenergie frei und das Innere wird heißer. Oft entsteht eine Scheibe aus einströmendem Material. Erreicht der Kern genügend Temperatur und Druck für anhaltende Wasserstofffusion, beginnt die lange Hauptreihenphase des Sterns.",
+          "note": "Nicht jede Verdichtung wird ein Stern. Bei zu geringer Masse kommt keine dauerhafte Wasserstofffusion zustande. Ein Brauner Zwerg kann zurückbleiben."
+        },
+        "en": {
+          "title": "How does a gas cloud become a star?",
+          "explanation": "Inside a cold cloud of gas and dust, a dense region can collapse under its own gravity. Matter collects at the centre to form a protostar. Contraction releases gravitational energy and heats the interior. Infalling material often forms a disc. If the core reaches sufficient temperature and pressure for sustained hydrogen fusion, the star begins its long main-sequence phase.",
+          "note": "Not every dense clump becomes a star. With too little mass, sustained hydrogen fusion never starts. A brown dwarf may result instead."
+        },
+        "fr": {
+          "title": "Comment un nuage de gaz devient-il une étoile ?",
+          "explanation": "Dans un nuage froid de gaz et de poussière, une région dense peut s’effondrer sous sa propre gravité. La matière s’accumule au centre et forme une protoétoile. La contraction libère de l’énergie gravitationnelle et chauffe l’intérieur. La matière entrante forme souvent un disque. Si le cœur atteint une température et une pression suffisantes pour entretenir la fusion de l’hydrogène, l’étoile commence sa longue phase de séquence principale.",
+          "note": "Toutes les concentrations de gaz ne deviennent pas des étoiles. Une masse trop faible ne permet pas une fusion durable de l’hydrogène. Une naine brune peut alors se former."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · A Star Is Born",
+          "url": "https://science.nasa.gov/exoplanets/resources/life-and-death/chapter-1/"
+        },
+        {
+          "label": "NASA Webb · Star Lifecycle",
+          "url": "https://science.nasa.gov/mission/webb/star-lifecycle/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "planetary-nebulae",
+      "kind": "star",
+      "related": [
+        "white-dwarf",
+        "star-formation",
+        "supernovae"
+      ],
+      "texts": {
+        "de": {
+          "title": "Was haben planetarische Nebel mit Planeten zu tun?",
+          "explanation": "Der Name stammt vom Aussehen in frühen Teleskopen. Manche Nebel erinnerten an kleine Planetenscheibchen. Tatsächlich sehen wir abgestoßenes Gas eines alternden Sterns. Sein freigelegter heißer Kern sendet ultraviolette Strahlung aus, die das Gas ionisiert und zum Leuchten bringt. Der Kern entwickelt sich zum Weißen Zwerg. Die Hülle dehnt sich aus und verblasst schließlich.",
+          "note": "Ein planetarischer Nebel ist kein entstehendes Planetensystem und kein Supernovaüberrest. Er gehört zu einem anderen Entwicklungsweg eines Sterns."
+        },
+        "en": {
+          "title": "What do planetary nebulae have to do with planets?",
+          "explanation": "Their name comes from their appearance in early telescopes. Some looked like tiny planetary discs. In reality, we see gas shed by an ageing star. Its exposed hot core emits ultraviolet radiation that ionises the gas and makes it glow. The core evolves into a white dwarf. The envelope expands and eventually fades.",
+          "note": "A planetary nebula is neither a forming planetary system nor a supernova remnant. It belongs to a different path of stellar evolution."
+        },
+        "fr": {
+          "title": "Quel rapport entre nébuleuses planétaires et planètes ?",
+          "explanation": "Le nom vient de leur aspect dans les premiers télescopes. Certaines évoquaient de petits disques planétaires. En réalité, nous voyons du gaz expulsé par une étoile vieillissante. Son cœur chaud mis à nu émet un rayonnement ultraviolet qui ionise le gaz et le fait briller. Le cœur évolue vers une naine blanche. L’enveloppe se dilate puis finit par s’estomper.",
+          "note": "Une nébuleuse planétaire n’est ni un système planétaire en formation ni un reste de supernova. Elle appartient à une autre voie d’évolution stellaire."
+        }
+      },
+      "sources": [
+        {
+          "label": "ESA · The Colourful Demise of a Sun-like Star",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/The_colourful_demise_of_a_Sun-like_star"
+        },
+        {
+          "label": "ESA · A Cosmic Trick of the Eye",
+          "url": "https://www.esa.int/ESA_Multimedia/Images/2016/04/A_cosmic_trick_of_the_eye"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "star-clusters",
+      "kind": "star",
+      "related": [
+        "star-formation",
+        "star-colors",
+        "binary-stars"
+      ],
+      "texts": {
+        "de": {
+          "title": "Warum stehen manche Sterne so dicht zusammen?",
+          "explanation": "Ein Sternhaufen ist eine echte räumliche Gruppe von Sternen, die durch ihre Schwerkraft zusammengehalten wird. Offene Haufen wie die Plejaden sind locker aufgebaut und enthalten oft junge Sterne. Kugelsternhaufen sind viel dichter und bestehen in der Milchstraße überwiegend aus sehr alten Sternen. Offene Haufen können mit der Zeit Mitglieder verlieren und sich auflösen.",
+          "note": "Ein Sternbild ist etwas anderes. Seine scheinbare Figur verbindet Sterne, die sehr unterschiedlich weit von uns entfernt sein können. Kugelsternhaufen können mehrere Sternpopulationen enthalten."
+        },
+        "en": {
+          "title": "Why are some stars crowded together?",
+          "explanation": "A star cluster is a real group of stars in space, held together by gravity. Open clusters such as the Pleiades are loosely arranged and often contain young stars. Globular clusters are much denser and, in the Milky Way, consist mostly of very old stars. Open clusters can lose members and disperse over time.",
+          "note": "A constellation is different. Its apparent pattern connects stars that may lie at very different distances. Globular clusters can contain several stellar populations."
+        },
+        "fr": {
+          "title": "Pourquoi certaines étoiles sont-elles si serrées ?",
+          "explanation": "Un amas stellaire est un véritable groupe d’étoiles dans l’espace, lié par la gravité. Les amas ouverts comme les Pléiades sont peu serrés et contiennent souvent de jeunes étoiles. Les amas globulaires sont beaucoup plus denses et, dans la Voie lactée, rassemblent surtout de très vieilles étoiles. Les amas ouverts peuvent perdre des membres et se disperser avec le temps.",
+          "note": "Une constellation est différente. Son dessin apparent relie des étoiles parfois situées à des distances très diverses. Un amas globulaire peut contenir plusieurs populations stellaires."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Star Clusters",
+          "url": "https://science.nasa.gov/universe/star-clusters-inside-the-universes-stellar-collections/"
+        },
+        {
+          "label": "NASA Hubble · Star Clusters",
+          "url": "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "auroras",
+      "kind": "solar_system",
+      "related": [
+        "eruptive-prominence",
+        "heliopause-boundary",
+        "stellar-absorption"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wie bringt die Sonne unseren Himmel zum Leuchten?",
+          "explanation": "Der Sonnenwind überträgt Energie auf die Magnetosphäre der Erde. Dort beschleunigte geladene Teilchen gelangen entlang des Magnetfelds in die obere Atmosphäre, besonders in den Polarregionen. Zusammenstöße regen Sauerstoff und Stickstoff an. Wenn diese Energie wieder abgeben, entsteht Polarlicht. Sauerstoff kann grün oder rot leuchten, Stickstoff trägt unter anderem blaue und rosafarbene Anteile bei.",
+          "note": "Die Farbe hängt auch von Höhe und Teilchenenergie ab. Polarlicht entsteht in der Erdatmosphäre. Es ist kein auf Wolken reflektiertes Sonnenlicht."
+        },
+        "en": {
+          "title": "How does the Sun make our night sky glow?",
+          "explanation": "The solar wind transfers energy to Earth’s magnetosphere. Charged particles accelerated there travel along the magnetic field into the upper atmosphere, especially near the poles. Collisions excite oxygen and nitrogen. When they release this energy, auroras appear. Oxygen can glow green or red, while nitrogen contributes blue and pink shades among others.",
+          "note": "Colour also depends on altitude and particle energy. Auroras form in Earth’s atmosphere. They are not sunlight reflected from clouds."
+        },
+        "fr": {
+          "title": "Comment le Soleil fait-il briller notre ciel nocturne ?",
+          "explanation": "Le vent solaire transfère de l’énergie à la magnétosphère terrestre. Des particules chargées qui y sont accélérées suivent le champ magnétique vers la haute atmosphère, surtout près des pôles. Les collisions excitent l’oxygène et l’azote. Quand ils restituent cette énergie, une aurore apparaît. L’oxygène peut émettre du vert ou du rouge, tandis que l’azote contribue notamment au bleu et au rose.",
+          "note": "La couleur dépend aussi de l’altitude et de l’énergie des particules. Les aurores naissent dans l’atmosphère terrestre. Ce ne sont pas des reflets du Soleil sur les nuages."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Auroras",
+          "url": "https://science.nasa.gov/sun/auroras/"
+        },
+        {
+          "label": "NASA · The Atmosphere After Dark",
+          "url": "https://science.nasa.gov/sun/the-atmosphere-after-dark/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "planetary-rings",
+      "kind": "solar_system",
+      "related": [
+        "saturn-density",
+        "tides",
+        "asteroid-belt"
+      ],
+      "texts": {
+        "de": {
+          "title": "Warum hat Saturn Ringe und die Erde keine?",
+          "explanation": "Saturns helle Ringe bestehen überwiegend aus unzähligen Eispartikeln. Jedes Teilchen umläuft den Planeten auf seiner eigenen Bahn. Nahe am Planeten können Gezeitenkräfte verhindern, dass lose Teilchen zu einem großen Mond zusammenwachsen. Für einen Ring muss aber auch Material vorhanden sein und erhalten bleiben. Jupiter, Uranus und Neptun besitzen ebenfalls Ringe. Die Erde hat heute kein vergleichbares natürliches Ringsystem.",
+          "note": "Die Roche-Grenze hängt vom Planeten und vom Material des Begleiters ab. Sie ist keine feste Grenze für jeden Körper und erzeugt allein noch keinen Ring."
+        },
+        "en": {
+          "title": "Why does Saturn have rings while Earth does not?",
+          "explanation": "Saturn’s bright rings consist mainly of countless icy particles. Each particle follows its own orbit around the planet. Close to a planet, tidal forces can prevent loose particles from assembling into a large moon. A ring also needs a supply of material that can persist. Jupiter, Uranus and Neptune have rings too. Earth has no comparable natural ring system today.",
+          "note": "The Roche limit depends on the planet and the companion’s material. It is not a fixed boundary for every object and does not create a ring by itself."
+        },
+        "fr": {
+          "title": "Pourquoi Saturne a-t-elle des anneaux et pas la Terre ?",
+          "explanation": "Les anneaux brillants de Saturne se composent surtout d’innombrables particules de glace. Chaque particule suit sa propre orbite. Près d’une planète, les forces de marée peuvent empêcher des particules peu liées de s’assembler en une grande lune. Mais un anneau exige aussi une réserve de matière qui puisse subsister. Jupiter, Uranus et Neptune ont également des anneaux. La Terre n’a pas de système naturel comparable aujourd’hui.",
+          "note": "La limite de Roche dépend de la planète et du matériau du compagnon. Elle n’est pas identique pour tous les corps et ne crée pas à elle seule un anneau."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA Cassini · Rings FAQ",
+          "url": "https://science.nasa.gov/mission/cassini/faq/"
+        },
+        {
+          "label": "NASA · Saturn Facts",
+          "url": "https://science.nasa.gov/saturn/facts/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "solar-eclipses",
+      "kind": "solar_system",
+      "related": [
+        "moon-apparent-size",
+        "red-lunar-eclipse",
+        "coronagraph"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wie kann der kleine Mond die große Sonne verdecken?",
+          "explanation": "Die Sonne ist im Durchmesser rund 400-mal größer als der Mond, aber auch ungefähr 400-mal weiter entfernt. Deshalb erscheinen beide ähnlich groß. Bei passender Ausrichtung an Neumond kann der Mond die Sonne vollständig bedecken. Ist seine scheinbare Scheibe kleiner, bleibt ein heller Ring sichtbar. Da die Mondbahn gegen die Erdbahnebene geneigt ist, gibt es nicht bei jedem Neumond eine Finsternis.",
+          "note": "Ob eine Finsternis total, ringförmig oder partiell erscheint, hängt auch vom Beobachtungsort ab. Die scheinbaren Größen ändern sich mit den Abständen."
+        },
+        "en": {
+          "title": "How can the small Moon cover the enormous Sun?",
+          "explanation": "The Sun is about 400 times wider than the Moon, but also roughly 400 times farther away. They therefore look similar in size. With the right alignment at new moon, the Moon can cover the Sun completely. If its apparent disc is smaller, a bright ring remains visible. Because the lunar orbit is tilted relative to Earth’s orbital plane, eclipses do not happen at every new moon.",
+          "note": "Whether an eclipse appears total, annular or partial also depends on the observer’s location. Apparent sizes change as the distances vary."
+        },
+        "fr": {
+          "title": "Comment la petite Lune peut-elle cacher l’immense Soleil ?",
+          "explanation": "Le diamètre du Soleil est environ 400 fois celui de la Lune, mais il se trouve aussi à peu près 400 fois plus loin. Leurs tailles apparentes sont donc voisines. Lors d’un bon alignement à la nouvelle lune, la Lune peut masquer tout le Soleil. Si son disque apparent est plus petit, un anneau lumineux reste visible. L’orbite lunaire étant inclinée sur le plan orbital terrestre, il n’y a pas d’éclipse à chaque nouvelle lune.",
+          "note": "L’aspect total, annulaire ou partiel dépend aussi du lieu d’observation. Les tailles apparentes changent avec les distances."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Eclipses and the Moon",
+          "url": "https://science.nasa.gov/moon/eclipses/"
+        },
+        {
+          "label": "NASA · Why Do Eclipses Happen?",
+          "url": "https://science.nasa.gov/eclipses/geometry/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "quasars",
+      "kind": "extreme",
+      "related": [
+        "black-holes",
+        "gravitational-lensing",
+        "blazars"
+      ],
+      "texts": {
+        "de": {
+          "title": "Was ist ein Quasar und warum leuchtet er so hell?",
+          "explanation": "Im Teleskop sehen viele Quasare wie einzelne Sterne aus. Tatsächlich ist ein Quasar der außergewöhnlich leuchtkräftige Kern einer Galaxie. Dort sammelt sich Gas in einer rotierenden Scheibe um ein supermassereiches Schwarzes Loch. Während das Gas nach innen wandert, wird ein Teil seiner Bewegungsenergie in Wärme umgewandelt. Die heiße Scheibe kann mehr Licht aussenden als alle Sterne der Galaxie zusammen.",
+          "note": "Manche Quasare erzeugen außerdem schmale Teilchenströme, sogenannte Jets. Zeigt ein starker Jet fast genau auf uns, sehen wir zugleich einen Blazar."
+        },
+        "en": {
+          "title": "What is a quasar and why is it so bright?",
+          "explanation": "Many quasars look like single stars through a telescope. A quasar is actually the exceptionally luminous core of a galaxy. Gas gathers in a rotating disc around a supermassive black hole. As the gas spirals inwards, some of its kinetic energy turns into heat. The hot disc can outshine all the stars in the galaxy combined.",
+          "note": "Some quasars also launch narrow streams of particles called jets. If a powerful jet points almost straight at us, the quasar is also a blazar."
+        },
+        "fr": {
+          "title": "Qu’est-ce qu’un quasar et pourquoi brille-t-il autant ?",
+          "explanation": "Au télescope, bien des quasars ressemblent à des étoiles isolées. Un quasar est en réalité le noyau exceptionnellement lumineux d’une galaxie. Du gaz forme un disque en rotation autour d’un trou noir supermassif. En spiralant vers le centre, le gaz transforme une partie de son énergie cinétique en chaleur. Le disque chaud peut briller plus que toutes les étoiles de la galaxie réunies.",
+          "note": "Certains quasars émettent aussi de fins faisceaux de particules appelés jets. Si un jet puissant pointe presque droit vers nous, le quasar est aussi un blazar."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Hubble Quasars",
+          "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-quasars/"
+        },
+        {
+          "label": "NASA · Active Galactic Nuclei",
+          "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-are-active-galactic-nuclei/"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "magnetars",
+      "kind": "extreme",
+      "related": [
+        "neutron-stars-pulsars",
+        "supernovae"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wie magnetisch kann ein Stern sein?",
+          "explanation": "Nach einer Supernova kann der winzige, extrem dichte Kern eines massereichen Sterns übrig bleiben. Besitzt dieser Neutronenstern ein außergewöhnlich starkes Magnetfeld, nennen wir ihn Magnetar. Veränderungen des Feldes können die Sternkruste unter Spannung setzen und heftige Ausbrüche von Röntgen- und Gammastrahlung auslösen.",
+          "note": "Manche Magnetare zeigen auch regelmäßige Strahlungspulse. Die Begriffe Magnetar und Pulsar beschreiben unterschiedliche Eigenschaften eines Neutronensterns."
+        },
+        "en": {
+          "title": "How magnetic can a star be?",
+          "explanation": "A supernova can leave behind the tiny, extremely dense core of a massive star. When this neutron star has an exceptionally strong magnetic field, we call it a magnetar. Changes in the field can strain the star’s crust and trigger powerful outbursts of X-rays and gamma rays.",
+          "note": "Some magnetars also show regular radiation pulses. Magnetar and pulsar describe different properties of a neutron star."
+        },
+        "fr": {
+          "title": "Jusqu’où peut aller le magnétisme d’une étoile ?",
+          "explanation": "Après une supernova, il peut rester le cœur minuscule et extrêmement dense d’une étoile massive. Lorsque cette étoile à neutrons possède un champ magnétique exceptionnellement intense, on l’appelle magnétar. Des changements du champ peuvent mettre sa croûte sous tension et déclencher de puissantes bouffées de rayons X et gamma.",
+          "note": "Certains magnétars présentent aussi des pulsations régulières. Magnétar et pulsar décrivent des propriétés différentes d’une étoile à neutrons."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Magnetar hot spots",
+          "url": "https://science.nasa.gov/svs/nasas-nicer-tracks-a-magnetars-hot-spots-3/"
+        },
+        {
+          "label": "Chandra · Neutron stars",
+          "url": "https://chandra.si.edu/xray_sources/neutron_stars.html"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "brown-dwarfs",
+      "kind": "star",
+      "related": [
+        "stellar-fusion",
+        "rogue-planets",
+        "stellar-temperature"
+      ],
+      "texts": {
+        "de": {
+          "title": "Wann reicht es für einen Stern?",
+          "explanation": "Eine Gaswolke zieht sich zusammen und wird im Inneren heiß. Doch bei einem Braunen Zwerg reicht die Masse nicht aus, um dauerhaft gewöhnlichen Wasserstoff zu Helium zu verschmelzen. Er strahlt gespeicherte Wärme ab und kühlt mit der Zeit aus. Im Infrarot lässt sich sein Leuchten besonders gut untersuchen.",
+          "note": "Ausreichend massereiche Braune Zwerge können vorübergehend Deuterium, schweren Wasserstoff, fusionieren. Die Abgrenzung zu Riesenplaneten hängt auch von ihrer Entstehung ab."
+        },
+        "en": {
+          "title": "What does it take to become a star?",
+          "explanation": "A gas cloud contracts and heats up inside. But a brown dwarf has too little mass to sustain the fusion of ordinary hydrogen into helium. It radiates stored heat and cools over time. Infrared observations are particularly useful for studying its glow.",
+          "note": "Brown dwarfs with enough mass can briefly fuse deuterium, a heavy form of hydrogen. Their distinction from giant planets also involves how they formed."
+        },
+        "fr": {
+          "title": "Que faut-il pour devenir une étoile ?",
+          "explanation": "Un nuage de gaz se contracte et chauffe en son centre. Mais une naine brune n’a pas assez de masse pour entretenir durablement la fusion de l’hydrogène ordinaire en hélium. Elle rayonne sa chaleur accumulée et refroidit avec le temps. L’infrarouge permet particulièrement bien d’étudier cette lueur.",
+          "note": "Les naines brunes assez massives peuvent fusionner temporairement du deutérium, une forme lourde d’hydrogène. Leur distinction avec les planètes géantes dépend aussi de leur formation."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Aging brown dwarfs",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-finds-that-aging-brown-dwarfs-grow-lonely/"
+        },
+        {
+          "label": "Canadian Space Agency · Brown dwarfs",
+          "url": "https://www.asc-csa.gc.ca/eng/astronomy/beyond-our-solar-system/brown-dwarfs.asp"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
+    {
+      "id": "rogue-planets",
+      "kind": "planet",
+      "related": [
+        "brown-dwarfs",
+        "gravitational-lensing",
+        "jupiter-size"
+      ],
+      "texts": {
+        "de": {
+          "title": "Kann ein Planet ohne eigene Sonne existieren?",
+          "explanation": "Ein vagabundierender Planet zieht durch die Galaxie, ohne einen Stern zu umkreisen. Manche wurden durch die Schwerkraft anderer Körper aus ihrem Planetensystem geschleudert. Verraten kann sie ein kurzer Helligkeitsanstieg eines fernen Sterns. Zieht ein solcher Planet aus unserer Sicht davor vorbei, bündelt seine Schwerkraft dessen Licht. Das heißt Gravitationsmikrolinseneffekt.",
+          "note": "Ein kurzer Mikrolinseneffekt allein beweist noch nicht, dass der Planet frei fliegt. Ein weit entfernter Begleitstern kann unentdeckt bleiben."
+        },
+        "en": {
+          "title": "Can a planet exist without a sun of its own?",
+          "explanation": "A rogue planet travels through the galaxy without orbiting a star. Some were flung out of their planetary systems by gravitational interactions with other bodies. A brief brightening of a distant star can reveal one. When such a planet passes in front of the star from our viewpoint, its gravity magnifies the star’s light. This is gravitational microlensing.",
+          "note": "A short microlensing event alone does not prove that the planet is free-floating. A widely separated host star may remain undetected."
+        },
+        "fr": {
+          "title": "Une planète peut-elle vivre sans son propre soleil ?",
+          "explanation": "Une planète errante traverse la galaxie sans tourner autour d’une étoile. Certaines ont été éjectées de leur système par les interactions gravitationnelles avec d’autres corps. Un bref éclaircissement d’une étoile lointaine peut les révéler. Quand une telle planète passe devant l’étoile de notre point de vue, sa gravité amplifie la lumière de celle-ci. C’est l’effet de microlentille gravitationnelle.",
+          "note": "Un bref événement de microlentille ne prouve pas à lui seul que la planète est isolée. Une étoile hôte très éloignée peut passer inaperçue."
+        }
+      },
+      "sources": [
+        {
+          "label": "NASA · Roman microlensing",
+          "url": "https://science.nasa.gov/mission/roman-space-telescope/microlensing/"
+        },
+        {
+          "label": "NASA NTRS · Free-floating or wide-orbit planets",
+          "url": "https://ntrs.nasa.gov/citations/20210012890"
+        }
+      ],
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      }
+    },
     {
       "id":"gravitational-constant", "kind":"physics", "reviewedOn":"2026-12-25",
       "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":60},
@@ -293,7 +1366,7 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "compass",
-      "related": ["polaris-north","arcturus-spica"],
+      "related": ["polaris-north","dipper-polaris"],
       "kind": "mnemonic",
       "reviewedOn": "2026-12-25",
       "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":60},
@@ -398,32 +1471,53 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "star-colors",
-      "related": ["stellar-temperature","spectral-classes","betelgeuse-supergiant"],
+      "related": [
+        "stellar-temperature",
+        "spectral-classes",
+        "betelgeuse-supergiant"
+      ],
       "kind": "mnemonic",
-      "reviewedOn": "2026-12-25",
-      "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":60},
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 60
+      },
       "texts": {
         "de": {
           "title": "Die Eigenfarbe verrät die Temperatur",
-          "explanation": "Bei Sternen gibt die Eigenfarbe einen Hinweis auf die Oberflächentemperatur. Ein großer roter Stern kann insgesamt mehr Licht abstrahlen als ein kleiner blauer. Staub zwischen uns und dem Stern kann sein Licht röter erscheinen lassen."
+          "explanation": "Vergleiche zwei gegenüberliegende Ecken des Orion. Rigel leuchtet blauweiß, Beteigeuze rötlich. Je heißer die Oberfläche eines Sterns ist, desto größer ist der Anteil blauen Lichts im Vergleich zum roten. Staub auf dem Lichtweg kann einen Stern röter erscheinen lassen."
         },
         "en": {
           "title": "Intrinsic colour reveals temperature",
-          "explanation": "A large red star can emit more light overall than a small blue one, even though its surface is cooler. A star’s intrinsic colour gives a clue to its surface temperature. Dust along the way can make its light look redder.",
+          "explanation": "Compare opposite corners of Orion. Rigel looks blue-white and Betelgeuse reddish. The hotter a star’s surface, the more blue light it emits relative to red light. Dust along the way can make a star look redder.",
           "subtitle": "Blue stars have hotter surfaces than red stars."
         },
         "fr": {
           "title": "La couleur intrinsèque révèle la température",
-          "explanation": "Une grande étoile rouge peut émettre plus de lumière au total qu’une petite étoile bleue, même si sa surface est plus froide. La couleur intrinsèque renseigne sur la température de surface. La poussière traversée peut rougir la lumière reçue.",
+          "explanation": "Compare deux coins opposés d’Orion. Rigel paraît blanc bleuté et Bételgeuse rougeâtre. Plus la surface est chaude, plus l’étoile émet de lumière bleue par rapport à la lumière rouge. La poussière peut rougir la lumière qui nous parvient.",
           "subtitle": "Les étoiles bleues ont des surfaces plus chaudes que les rouges."
         }
       },
       "sources": [
         {
+          "label": "NASA · Rigel and Betelgeuse",
+          "url": "https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/"
+        },
+        {
           "label": "NASA · Stars",
           "url": "https://science.nasa.gov/exoplanets/stars/"
         },
-        {"label":"NASA · Interstellar reddening","url":"https://science.nasa.gov/missions/hubble/hubble-captures-a-cluster-in-the-heart-of-the-milky-way/"}
+        {
+          "label": "NASA · Interstellar reddening",
+          "url": "https://science.nasa.gov/missions/hubble/hubble-captures-a-cluster-in-the-heart-of-the-milky-way/"
+        }
       ],
       "original": {
         "language": "de",
@@ -500,38 +1594,51 @@ window.PLANETENUHR_MNEMONICS = {
       "ownWording": true
     },
     {
-      "id": "arcturus-spica",
-      "related": ["regulus-leo","polaris-north"],
+      "id": "dipper-polaris",
+      "related": [
+        "regulus-leo",
+        "polaris-north"
+      ],
       "kind": "mnemonic",
-      "reviewedOn": "2026-12-25",
-      "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":60},
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 60
+      },
       "texts": {
         "de": {
-          "title": "Ein Wegweiser am Frühlingshimmel",
-          "explanation": "Suche an einem Frühlingsabend auf der Nordhalbkugel die drei Sterne der Wagendeichsel. Folge ihrem Bogen über das Ende hinaus bis zum orangefarbenen Arktur im Bärenhüter. Ziehe den Bogen weiter bis zur bläulich weißen Spica in der Jungfrau.",
-          "subtitle": "Im Bogen zu Arktur, dann weiter zu Spica."
+          "title": "Wie finde ich den Polarstern mit dem Großen Wagen?",
+          "explanation": "Suche die sieben Sterne des Großen Wagens. Drei bilden die Deichsel, vier den Kasten. Nimm die Kante gegenüber der Deichsel. Gehe vom Kastenboden bei Merak zum Rand bei Dubhe. Verlängere diese Linie ab Dubhe um etwa fünf solcher Abstände. Dort findest du den Polarstern am Ende der Deichsel des Kleinen Wagens.",
+          "note": "Auf der Nordhalbkugel liegt der Nordpunkt am Horizont ungefähr senkrecht unter dem Polarstern."
         },
         "en": {
-          "title": "A spring sky signpost",
-          "explanation": "On a spring evening in the Northern Hemisphere, find the three stars in the Big Dipper’s handle. Follow their arc beyond the tip to orange Arcturus in Boötes. Continue the arc to blue-white Spica in Virgo."
+          "title": "How do I find Polaris with the Big Dipper?",
+          "explanation": "Find the seven stars of the Big Dipper. Three form the handle and four form the bowl. On the side opposite the handle, start at Merak at the bottom and trace a line to Dubhe at the rim. Continue past Dubhe for about five times that distance. Look for Polaris at the tip of the Little Dipper’s handle.",
+          "note": "In the Northern Hemisphere, the point on the horizon directly below Polaris is close to true north."
         },
         "fr": {
-          "title": "Un repère du ciel de printemps",
-          "explanation": "Un soir de printemps dans l’hémisphère Nord, repère les trois étoiles du manche de la Grande Casserole. Prolonge la courbe jusqu’à Arcturus, l’étoile orangée du Bouvier. Poursuis ensuite vers Spica, l’étoile blanc bleuté de la Vierge.",
-          "subtitle": "En arc vers Arcturus, puis filer vers Spica."
+          "title": "Comment trouver la Polaire avec la Grande Casserole ?",
+          "explanation": "Repère les sept étoiles de la Grande Casserole. Trois dessinent le manche et quatre la cuve. Du côté opposé au manche, pars de Merak, au fond, et rejoins Dubhe, sur le bord. Prolonge cette ligne au-delà de Dubhe d’environ cinq fois la distance entre ces deux étoiles. Tu trouveras la Polaire au bout du manche de la Petite Casserole.",
+          "note": "Dans l’hémisphère Nord, le point de l’horizon à la verticale de la Polaire indique approximativement le nord."
         }
       },
       "sources": [
-        {"label":"NASA HEASARC · Bright Star Catalog","url":"https://heasarc.gsfc.nasa.gov/W3Browse/all/bsc5p.html"},
         {
-          "label": "University of Arkansas at Little Rock · Arcturus & Spica",
-          "url": "https://ualr.edu/tv/2018/04/26/may-2018-feature-arc-to-arcturus/"
+          "label": "LPI · Polaris",
+          "url": "https://www.lpi.usra.edu/education/skytellers/polaris/"
+        },
+        {
+          "label": "NASA · Polaris",
+          "url": "https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/"
         }
-      ],
-      "original": {
-        "language": "en",
-        "text": "Arc to Arcturus, speed on to Spica."
-      }
+      ]
     },
     {
       "id": "galilean-moons",
@@ -957,7 +2064,7 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "regulus-leo",
-      "related": ["arcturus-spica","sirius-brightness"],
+      "related": ["dipper-polaris","sirius-brightness"],
       "kind": "star",
       "reviewedOn": "2026-12-25",
       "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":36},
@@ -1046,7 +2153,7 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "polaris-north",
-      "related": ["compass","arcturus-spica"],
+      "related": ["compass","dipper-polaris"],
       "kind": "star",
       "reviewedOn": "2026-12-25",
       "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":36},
@@ -1103,30 +2210,50 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "stellar-temperature",
-      "related": ["spectral-classes","stellar-absorption","star-colors"],
+      "related": [
+        "star-colors",
+        "spectral-classes",
+        "sirius-brightness"
+      ],
       "kind": "star",
-      "reviewedOn": "2026-12-25",
-      "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":36},
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      },
       "texts": {
         "de": {
-          "title": "Die Eigenfarbe eines Sterns verrät seine Oberflächentemperatur.",
-          "explanation": "Vergleiche die Sterne an zwei gegenüberliegenden Ecken des Orion. Rigel leuchtet bläulich weiß, Beteigeuze rötlich. Rigels Oberfläche ist um mehrere Tausend Grad heißer. Wie viel Energie ein Stern insgesamt abstrahlt, hängt auch von seiner Größe ab. Staub kann sein Licht röter erscheinen lassen."
+          "title": "Wie kann ein kühlerer Stern mehr Energie abstrahlen?",
+          "explanation": "Die Leuchtkraft gibt an, wie viel Energie ein Stern pro Sekunde abstrahlt. Vergleiche zwei Modellsterne. Stern B hat den achtfachen Radius von A und damit die 64-fache Oberfläche. Seine Temperatur in Kelvin ist halb so hoch. Jeder Quadratmeter strahlt deshalb nur ein Sechzehntel so viel Energie pro Sekunde ab. Insgesamt hat B die vierfache Leuchtkraft von A.",
+          "note": "Wie hell ein Stern von der Erde aus erscheint, hängt auch von seiner Entfernung ab."
         },
         "en": {
-          "title": "A star’s intrinsic colour reveals its surface temperature.",
-          "explanation": "Compare two stars at opposite corners of Orion. Rigel looks blue-white and Betelgeuse reddish. Rigel’s surface is thousands of degrees hotter. A star’s total energy output also depends on its size. Dust can make its light appear redder."
+          "title": "How can a cooler star radiate more energy?",
+          "explanation": "Luminosity is the energy a star radiates per second. Compare two model stars. Star B has eight times the radius of A and therefore 64 times the surface area. Its temperature in kelvin is half as high. Each square metre therefore radiates only one sixteenth as much energy per second. Altogether B has four times the luminosity of A.",
+          "note": "How bright a star looks from Earth also depends on its distance."
         },
         "fr": {
-          "title": "La couleur intrinsèque d’une étoile révèle sa température de surface.",
-          "explanation": "Compare deux étoiles situées aux coins opposés d’Orion. Rigel paraît blanc bleuté et Bételgeuse rougeâtre. La surface de Rigel est plus chaude de plusieurs milliers de degrés. La luminosité totale dépend aussi de la taille de l’étoile. La poussière peut rougir sa lumière."
+          "title": "Comment une étoile plus froide peut-elle rayonner davantage ?",
+          "explanation": "La luminosité est l’énergie qu’une étoile rayonne par seconde. Comparons deux étoiles fictives. Le rayon de B vaut huit fois celui de A. Sa surface est donc 64 fois plus grande. Sa température en kelvins est deux fois plus basse. Chaque mètre carré rayonne ainsi seize fois moins d’énergie par seconde. Au total, B est quatre fois plus lumineuse que A.",
+          "note": "L’éclat apparent d’une étoile vue de la Terre dépend aussi de sa distance."
         }
       },
-      "sources": [{"label":"NASA · Rigel and Betelgeuse","url":"https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/"},
+      "sources": [
+        {
+          "label": "University of Nebraska–Lincoln · Luminosity",
+          "url": "https://astro.unl.edu/naap/hr/hr_background2.html"
+        },
         {
           "label": "NASA · Stars",
           "url": "https://science.nasa.gov/exoplanets/stars/"
-        },
-        {"label":"NASA · Interstellar reddening","url":"https://science.nasa.gov/missions/hubble/hubble-captures-a-cluster-in-the-heart-of-the-milky-way/"}
+        }
       ]
     },
     {
@@ -1212,7 +2339,7 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "neutron-stars-pulsars",
-      "related": ["supernovae","black-holes","gravitational-waves"],
+      "related": ["supernovae","magnetars","gravitational-waves"],
       "kind": "extreme",
       "reviewedOn": "2026-12-25",
       "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":36},
@@ -1237,7 +2364,7 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "black-holes",
-      "related": ["neutron-stars-pulsars","gravitational-waves","supernovae"],
+      "related": ["neutron-stars-pulsars","quasars","supernovae"],
       "kind": "extreme",
       "reviewedOn": "2026-12-25",
       "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":36},
@@ -1431,17 +2558,51 @@ window.PLANETENUHR_MNEMONICS = {
     },
     {
       "id": "mars-retrograde",
-      "related": ["mars-rust","planet-order-de","mercury-year"],
+      "related": [
+        "mars-rust",
+        "planet-order-de",
+        "mercury-year"
+      ],
       "kind": "planet",
-      "reviewedOn": "2026-12-25",
-      "review":{"science":"2026-12-25","graphics":"2026-12-25","sources":"2026-12-25","language":{"de":"2026-12-25","en":"2026-12-25","fr":"2026-12-25"},"reviewIntervalMonths":36},
+      "reviewedOn": "2026-12-26",
+      "review": {
+        "science": "2026-12-26",
+        "graphics": "2026-12-26",
+        "sources": "2026-12-26",
+        "language": {
+          "de": "2026-12-26",
+          "en": "2026-12-26",
+          "fr": "2026-12-26"
+        },
+        "reviewIntervalMonths": 36
+      },
       "texts": {
-        "de": {"title":"Warum Mars scheinbar rückwärts läuft","explanation":"Beobachte Mars über mehrere Wochen und vergleiche seine Position mit nahen Sternen. Meist wandert er nach Osten. Wenn die schnellere Erde ihn auf der inneren Bahn überholt, verschiebt sich unsere Blickrichtung. Mars scheint dann nach Westen zu laufen, obwohl er die Sonne weiter im gleichen Sinn umkreist."},
-        "en": {"title":"Why Mars seems to move backward","explanation":"Track Mars against nearby stars over several weeks. It usually drifts east. When faster-moving Earth overtakes Mars on the inside orbit, our line of sight shifts. Mars then appears to move west even as it continues around the Sun in the same direction."},
-        "fr": {"title":"Pourquoi Mars semble reculer","explanation":"Suis la position de Mars par rapport aux étoiles voisines pendant plusieurs semaines. Elle se déplace généralement vers l’est. Quand la Terre, plus rapide sur son orbite intérieure, dépasse Mars, notre ligne de visée change. Mars semble alors repartir vers l’ouest tout en continuant sa course autour du Soleil dans le même sens."}
+        "de": {
+          "title": "Warum Mars scheinbar rückwärts läuft",
+          "explanation": "Beobachte Mars über mehrere Wochen und vergleiche seine Position mit nahen Sternen. Meist wandert er nach Osten. Wenn die schnellere Erde ihn auf der inneren Bahn überholt, verschiebt sich unsere Blickrichtung. Mars scheint dann nach Westen zu laufen, obwohl er die Sonne weiter im gleichen Sinn umkreist.",
+          "note": "Um die Opposition, wenn Mars am Himmel der Sonne gegenübersteht, kann seine Spur eine Schleife zeichnen. Sie heißt Oppositionsschleife. Der westwärts gerichtete Abschnitt heißt rückläufig oder retrograd."
+        },
+        "en": {
+          "title": "Why Mars seems to move backward",
+          "explanation": "Track Mars against nearby stars over several weeks. It usually drifts east. When faster-moving Earth overtakes Mars on the inside orbit, our line of sight shifts. Mars then appears to move west even as it continues around the Sun in the same direction.",
+          "note": "Around opposition, when Mars appears opposite the Sun in the sky, its path can form a retrograde loop. The westward part of the loop is called retrograde motion."
+        },
+        "fr": {
+          "title": "Pourquoi Mars semble reculer",
+          "explanation": "Suis la position de Mars par rapport aux étoiles voisines pendant plusieurs semaines. Elle se déplace généralement vers l’est. Quand la Terre, plus rapide sur son orbite intérieure, dépasse Mars, notre ligne de visée change. Mars semble alors repartir vers l’ouest tout en continuant sa course autour du Soleil dans le même sens.",
+          "note": "Autour de l’opposition, quand Mars se trouve à l’opposé du Soleil dans le ciel, sa trajectoire peut dessiner une boucle de rétrogradation. Le mouvement vers l’ouest est dit rétrograde."
+        }
       },
       "sources": [
-        {"label":"NASA · Mars Fact Sheet","url":"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"},{"label":"NASA · Retrograde Mars","url":"https://science.nasa.gov/image-article/apod-2010-june-13-retrograde-mars/"}]
+        {
+          "label": "Ohio State University · The Wanderers",
+          "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast161/Unit2/wanderers.html"
+        },
+        {
+          "label": "NASA · Retrograde Mars",
+          "url": "https://science.nasa.gov/image-article/apod-2010-june-13-retrograde-mars/"
+        }
+      ]
     },
     {
       "id": "stellar-absorption",

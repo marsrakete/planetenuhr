@@ -355,8 +355,9 @@ window.PLANETENUHR_CARD_HELP = {
       },
       retrograde: {
         intro: [
-          "This card tracks whether a planet is currently in direct or retrograde apparent motion as seen from Earth.",
-          "Retrograde here means a temporary westward drift against the star background caused by changing viewing geometry."
+          "This card shows which way a planet appears to move against the background stars as seen from Earth. Eastward motion is direct. Westward motion is retrograde.",
+          "Mars usually moves eastward. As Earth overtakes it, Mars appears to pause, move westward, pause again and then resume moving eastward. Mars keeps orbiting the Sun in the same direction.",
+          "Around opposition, when Mars appears opposite the Sun in the sky, its path over several months can form a retrograde loop or a flattened zigzag. Only the westward part between the two turning points is retrograde."
         ],
         formulas: [
           { expr: "&Delta;&lambda; / day = signed( &lambda;<sub>geo</sub>(t+1d) - &lambda;<sub>geo</sub>(t-1d) ) / 2", note: "Approximate daily apparent motion from geocentric longitude." }
@@ -928,8 +929,9 @@ window.PLANETENUHR_CARD_HELP = {
       },
       retrograde: {
         intro: [
-          "Diese Kachel verfolgt, ob ein Planet aus Sicht der Erde gerade direkte oder retrograde scheinbare Bewegung zeigt.",
-          "Retrograd bedeutet hier eine temporäre westwärtige Drift vor dem Sternhintergrund durch Veränderungen der Beobachtungsgeometrie."
+          "Die Kachel zeigt, in welche Richtung sich ein Planet von der Erde aus gesehen vor den Sternen bewegt. Die Bewegung nach Osten heißt direkt, die nach Westen rückläufig oder retrograd.",
+          "Mars wandert meist nach Osten. Wenn die Erde ihn überholt, scheint er kurz stillzustehen, nach Westen zu wandern und erneut stillzustehen. Dann zieht er wieder nach Osten. Seine Umlaufrichtung um die Sonne bleibt dabei gleich.",
+          "Zur Opposition steht Mars am Himmel der Sonne gegenüber. Zeichnest du seine Spur über die Monate rund um diesen Zeitpunkt auf, kann eine Oppositionsschleife oder eine flache Zickzacklinie entstehen. Retrograd ist nur der Abschnitt nach Westen zwischen den beiden Umkehrpunkten."
         ],
         formulas: [
           { expr: "&Delta;&lambda; / Tag = signed( &lambda;<sub>geo</sub>(t+1d) - &lambda;<sub>geo</sub>(t-1d) ) / 2", note: "Genäherte tägliche Scheinbewegung aus der geozentrischen Länge." }
@@ -1499,8 +1501,9 @@ window.PLANETENUHR_CARD_HELP = {
       },
       retrograde: {
         intro: [
-          "Cette carte suit si une planete est actuellement en mouvement apparent direct ou retrograde vue depuis la Terre.",
-          "Ici, retrograde signifie une derive temporaire vers l'ouest sur le fond d'etoiles, due a la geometrie d'observation."
+          "Cette carte montre dans quel sens une planète semble se déplacer par rapport aux étoiles, vue de la Terre. Le mouvement vers l’est est direct. Celui vers l’ouest est rétrograde.",
+          "Mars se déplace généralement vers l’est. Quand la Terre la dépasse, Mars semble s’arrêter, repartir vers l’ouest, puis s’arrêter de nouveau avant de reprendre sa course vers l’est. Elle continue à tourner autour du Soleil dans le même sens.",
+          "À l’opposition, Mars se trouve à l’opposé du Soleil dans le ciel. Si tu traces sa trajectoire pendant les mois qui entourent cette date, tu peux voir une boucle de rétrogradation ou un zigzag aplati. Seul le trajet vers l’ouest entre les deux points de rebroussement est rétrograde."
         ],
         formulas: [
           { expr: "&Delta;&lambda; / jour = signed( &lambda;<sub>geo</sub>(t+1d) - &lambda;<sub>geo</sub>(t-1d) ) / 2", note: "Mouvement apparent quotidien approxime a partir de la longitude geocentrique." }

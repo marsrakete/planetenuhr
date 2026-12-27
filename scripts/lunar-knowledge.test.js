@@ -59,7 +59,7 @@ test('six Apollo sites retain measured coordinates and all lunar articles regist
   const count=entries.entries.length;
   lunar.register(data,realm.window.PLANETENUHR_LUNAR_TEXTS,entries,graphics);
   assert.equal(entries.entries.length,count);
-  assert.equal(count,80);
+  assert.equal(count,100);
   for(const kind of ['craters','apollo','robots']){
     let id='moon-'+kind;
     if(kind==='apollo')id='moon-apollo-sites';

@@ -43,6 +43,7 @@ window.PLANETENUHR_PLANETARY_SYSTEMS_CARD = (() => {
           }
           orbit.style.setProperty('--planet-orbit-size', moonData.orbitSize + 'px');
           orbit.style.setProperty('--planet-orbit-duration', moonData.periodSeconds + 's');
+          orbit.dataset.moon = moonData.key;
           label.dataset.moon = moonData.key;
           label.textContent = moonData.key;
           system.insertBefore(orbitFragment, planetName);

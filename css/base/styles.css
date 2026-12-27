@@ -474,6 +474,13 @@
     .moon.europa{ background:#d7d7d7; }
     .moon.ganymede{ background:#a7b0b5; }
     .moon.callisto{ background:#8b8b8b; }
+    /* Opaque illustrative surface tones for the smaller Jovian moons. */
+    .moon[data-moon="amalthea"]{ background:#bd7058; }
+    .moon[data-moon="himalia"]{ background:#a69880; }
+    .moon[data-moon="elara"]{ background:#958775; }
+    .moon[data-moon="pasiphae"]{ background:#a7a29a; }
+    .moon[data-moon="sinope"]{ background:#b18575; }
+    .moon[data-moon="lysithea"]{ background:#b6ae9c; }
 
     .moon-label{
       position:absolute;
@@ -3789,6 +3796,32 @@
       background:#f5f5f5;
       box-shadow:0 0 4px rgba(0,0,0,.4);
     }
+    /* Individual, opaque illustrative tones inherited from each moon's orbit. */
+    [data-planetary-orbit][data-moon] .planet-moon{ background:var(--moon-color, #c5bdb0); }
+    [data-planetary-orbit][data-moon="phobos"]{ --moon-color:#ad8974; }
+    [data-planetary-orbit][data-moon="deimos"]{ --moon-color:#bea58e; }
+    [data-planetary-orbit][data-moon="mimas"]{ --moon-color:#c5c6c1; }
+    [data-planetary-orbit][data-moon="enceladus"]{ --moon-color:#edf2ed; }
+    [data-planetary-orbit][data-moon="tethys"]{ --moon-color:#d9ddd5; }
+    [data-planetary-orbit][data-moon="dione"]{ --moon-color:#c6c8bc; }
+    [data-planetary-orbit][data-moon="rhea"]{ --moon-color:#c9c4b8; }
+    [data-planetary-orbit][data-moon="titan"]{ --moon-color:#d9aa55; }
+    [data-planetary-orbit][data-moon="hyperion"]{ --moon-color:#ba9c77; }
+    [data-planetary-orbit][data-moon="iapetus"]{ --moon-color:#ada38b; }
+    [data-planetary-orbit][data-moon="phoebe"]{ --moon-color:#827e77; }
+    [data-planetary-orbit][data-moon="miranda"]{ --moon-color:#c9c5bb; }
+    [data-planetary-orbit][data-moon="ariel"]{ --moon-color:#d5d3c8; }
+    [data-planetary-orbit][data-moon="umbriel"]{ --moon-color:#8b8782; }
+    [data-planetary-orbit][data-moon="titania"]{ --moon-color:#b9aaa0; }
+    [data-planetary-orbit][data-moon="oberon"]{ --moon-color:#a89487; }
+    [data-planetary-orbit][data-moon="naiad"]{ --moon-color:#aaa49a; }
+    [data-planetary-orbit][data-moon="thalassa"]{ --moon-color:#b4aea2; }
+    [data-planetary-orbit][data-moon="despina"]{ --moon-color:#a49c90; }
+    [data-planetary-orbit][data-moon="galatea"]{ --moon-color:#b5aa9a; }
+    [data-planetary-orbit][data-moon="larissa"]{ --moon-color:#9d9487; }
+    [data-planetary-orbit][data-moon="proteus"]{ --moon-color:#9b9890; }
+    [data-planetary-orbit][data-moon="triton"]{ --moon-color:#d9bdb5; }
+    [data-planetary-orbit][data-moon="nereid"]{ --moon-color:#b8b0a1; }
     .planet-name{
       position:absolute;
       bottom:0;

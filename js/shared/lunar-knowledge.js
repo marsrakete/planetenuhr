@@ -158,7 +158,7 @@ window.PLANETENUHR_LUNAR = (() => {
    * @param {object[]} texts Three-language article records.
    * @param {object} knowledge Existing article collection.
    * @param {object} graphics Existing scene collection.
-   * @returns {void} Appends each entry once and creates its scene.
+   * @returns {void} Registers each entry once, creates its scene and applies the shared reading order.
    */
   function register(data,texts,knowledge,graphics){
     for(const [i,record] of texts.entries()){
@@ -183,6 +183,13 @@ window.PLANETENUHR_LUNAR = (() => {
       else scene=data.concepts[record.id];
       graphics.scenes[record.id]=scene;
     }
+    // All articles are now present, so the common reading sequence can be applied.
+    const positions = new Map(knowledge.readingOrder.map((id,index) => [id,index]));
+    if (positions.size !== knowledge.entries.length || positions.size !== knowledge.readingOrder.length ||
+        knowledge.entries.some(entry => !positions.has(entry.id))) {
+      throw new Error('Knowledge reading order must contain every article exactly once');
+    }
+    knowledge.entries.sort((a,b) => positions.get(a.id) - positions.get(b.id));
   }
   return {project,register};
 })();
