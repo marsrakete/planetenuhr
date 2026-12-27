@@ -3164,10 +3164,14 @@ async function checkDashboardTopics(browser,origin){
     const topicsBox = await topics.boundingBox();
     assert.ok(topicsBox.y >= headerBox.y + headerBox.height && topicsBox.y < headerBox.y + headerBox.height + 24);
     assert.ok(await topics.evaluate(bar => bar.scrollWidth > bar.clientWidth && getComputedStyle(bar).overflowX === 'auto'));
-    assert.ok(await topics.getByRole('button',{pressed:true}).evaluate(button => {
+    await page.waitForFunction(() => {
+      const button = document.querySelector('#dashboardTopics button[aria-pressed="true"]');
+      if (!button) return false;
       const style = getComputedStyle(button);
-      return style.backgroundColor === 'rgb(36, 90, 224)' && style.color === 'rgb(255, 255, 255)' && button.getBoundingClientRect().height >= 44;
-    }));
+      return style.backgroundColor === 'rgb(36, 90, 224)' &&
+        style.color === 'rgb(255, 255, 255)' &&
+        button.getBoundingClientRect().height >= 44;
+    });
     if (process.env.PLANETENUHR_TEST_SCREENSHOTS) {
       fs.mkdirSync(process.env.PLANETENUHR_TEST_SCREENSHOTS,{recursive:true});
       await page.screenshot({path:path.join(process.env.PLANETENUHR_TEST_SCREENSHOTS,'mobile-topics-overview-' + browser.browserType().name() + '.png')});
