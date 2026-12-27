@@ -139,8 +139,6 @@ window.PLANETENUHR_DASHBOARD_I18N = (() => {
       if (labelStepWeek) labelStepWeek.textContent = t.date_step_week;
       const labelStepDay = document.getElementById('labelStepDay');
       if (labelStepDay) labelStepDay.textContent = t.date_step_day;
-      document.getElementById('titleJupiter').textContent    = t.title_jupiter;
-      document.getElementById('jupiterLegend').textContent   = t.legend_jupiter;
       const titleRetrograde = document.getElementById('titleRetrograde');
       if (titleRetrograde) titleRetrograde.textContent = t.title_retrograde || 'Retrograde phases';
       const retrogradeLegend = document.getElementById('retrogradeLegend');
@@ -162,8 +160,7 @@ window.PLANETENUHR_DASHBOARD_I18N = (() => {
       document.getElementById('titleMoon').textContent       = t.title_moon;
       const titleEclipseGeometry = document.getElementById('titleEclipseGeometry');
       if (titleEclipseGeometry) titleEclipseGeometry.textContent = t.title_eclipse_geometry;
-      document.getElementById('titleOtherPlanets').textContent = t.title_other_planets;
-      document.getElementById('otherPlanetsLegend').textContent = t.legend_other_planets;
+      document.getElementById('titlePlanetsOverview').textContent = t.title_planets_overview;
       document.getElementById('titleSkyCalendar').textContent = t.title_sky_calendar;
       cardSizes.resizableDashboardCards().forEach(card => {
         cardSizes.updateCardSizeControlState(card);

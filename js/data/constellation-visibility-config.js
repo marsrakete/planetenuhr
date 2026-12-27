@@ -1,12 +1,11 @@
 window.PLANETENUHR_CONSTELLATION_VISIBILITY = {
   sourceNote: {
-    de: "Monatsbereiche nach der bereitgestellten Übersicht für Mitteleuropa. Die Position zeigt den ungefähren geometrischen Mittelpunkt; Helligkeit, Dämmerung und Hindernisse werden nicht bewertet.",
-    en: "Month ranges follow the supplied Central Europe reference. Position is the approximate geometric center; brightness, twilight and obstructions are not evaluated.",
-    fr: "Les périodes mensuelles suivent la référence fournie pour l'Europe centrale. La position indique le centre géométrique approximatif; luminosité, crépuscule et obstacles ne sont pas évalués."
+    de: "Die Monate zeigen, wann der Mittelpunkt des Sternbilds in Mitteleuropa gegen 22 Uhr Normalzeit beziehungsweise 23 Uhr Sommerzeit am höchsten steht. Zu anderen Uhrzeiten kann es ebenfalls sichtbar sein. Richtung und Höhe werden für den gewählten Ort und Zeitpunkt berechnet; Helligkeit, Dämmerung und Hindernisse werden nicht bewertet.",
+    en: "Months show when the constellation's center is highest in the Central European evening sky, around 22:00 standard time or 23:00 daylight time. It may also be visible at other times. Direction and altitude use the selected place and time; brightness, twilight and obstructions are not evaluated.",
+    fr: "Les mois indiquent quand le centre de la constellation est le plus haut dans le ciel du soir en Europe centrale, vers 22 h en heure standard ou 23 h en heure d’été. Elle peut aussi être visible à d’autres heures. Direction et hauteur dépendent du lieu et de l’heure choisis ; luminosité, crépuscule et obstacles ne sont pas évalués."
   },
   // Approximate J2000 centers use the midpoint of each constellation's RA and declination extents.
-  // Values and month ranges are deliberately kept separate: the former drive a selected-place bearing,
-  // while the latter reproduce the supplied Central Europe observing guide.
+  // Evening best-viewing months are derived from right ascension in the card controller.
   constellations: [
     { key:"aquila", names:{de:"Adler",en:"Aquila",fr:"Aigle"}, startMonth:6, endMonth:11, raHours:19.667, decDeg:3.411 },
     { key:"andromeda", names:{de:"Andromeda",en:"Andromeda",fr:"Andromède"}, startMonth:7, endMonth:2, raHours:0.808, decDeg:37.432, figureKey:"Andromeda" },
@@ -19,7 +18,7 @@ window.PLANETENUHR_CONSTELLATION_VISIBILITY = {
     { key:"pisces", names:{de:"Fische",en:"Pisces",fr:"Poissons"}, startMonth:8, endMonth:1, raHours:0.483, decDeg:13.687 },
     { key:"auriga", names:{de:"Fuhrmann",en:"Auriga",fr:"Cocher"}, startMonth:9, endMonth:5, raHours:6.074, decDeg:42.028, figureKey:"Auriga" },
     { key:"camelopardalis", names:{de:"Giraffe",en:"Camelopardalis",fr:"Girafe"}, yearRound:true, raHours:8.856, decDeg:69.381 },
-    { key:"ursa_major", names:{de:"Großer Bär",en:"Ursa Major",fr:"Grande Ourse"}, yearRound:true, raHours:11.313, decDeg:50.721 },
+    { key:"ursa_major", names:{de:"Großer Bär",en:"Ursa Major",fr:"Grande Ourse"}, startMonth:11, endMonth:4, raHours:11.313, decDeg:50.721 },
     { key:"canis_major", names:{de:"Großer Hund",en:"Canis Major",fr:"Grand Chien"}, startMonth:12, endMonth:3, raHours:6.829, decDeg:-22.140 },
     { key:"coma_berenices", names:{de:"Haar der Berenike",en:"Coma Berenices",fr:"Chevelure de Bérénice"}, startMonth:1, endMonth:8, raHours:12.788, decDeg:23.306 },
     { key:"lepus", names:{de:"Hase",en:"Lepus",fr:"Lièvre"}, startMonth:11, endMonth:3, raHours:5.566, decDeg:-19.046 },
@@ -40,7 +39,7 @@ window.PLANETENUHR_CONSTELLATION_VISIBILITY = {
     { key:"perseus", names:{de:"Perseus",en:"Perseus",fr:"Persée"}, startMonth:8, endMonth:4, raHours:3.175, decDeg:45.013 },
     { key:"sagitta", names:{de:"Pfeil",en:"Sagitta",fr:"Flèche"}, startMonth:5, endMonth:11, raHours:19.651, decDeg:18.861 },
     { key:"corvus", names:{de:"Rabe",en:"Corvus",fr:"Corbeau"}, startMonth:3, endMonth:6, raHours:12.442, decDeg:-18.437 },
-    { key:"bootes", names:{de:"Rinderhirte",en:"Boötes",fr:"Bouvier"}, startMonth:2, endMonth:9, raHours:14.711, decDeg:31.203, figureKey:"Bootes" },
+    { key:"bootes", names:{de:"Bärenhüter",en:"Boötes",fr:"Bouvier"}, startMonth:2, endMonth:9, raHours:14.711, decDeg:31.203, figureKey:"Bootes" },
     { key:"scutum", names:{de:"Schild",en:"Scutum",fr:"Écu"}, startMonth:6, endMonth:10, raHours:18.673, decDeg:-9.889 },
     { key:"serpens_caput", names:{de:"Kopf der Schlange",en:"Serpens Caput",fr:"Tête du Serpent"}, startMonth:4, endMonth:9, raHours:15.775, decDeg:10.970 },
     { key:"serpens_cauda", names:{de:"Schwanz der Schlange",en:"Serpens Cauda",fr:"Queue du Serpent"}, startMonth:5, endMonth:9, raHours:18.127, decDeg:-4.862 },

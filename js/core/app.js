@@ -128,12 +128,8 @@ async function initializeDashboard(){
       locations, getLocationOptionLabel:locationOptionLabel
     });
     const planetarySystemsController = window.PLANETENUHR_PLANETARY_SYSTEMS_CARD.create({
-      document, systems:window.PLANETENUHR_PLANETARY_SYSTEMS,
-      artwork:window.PLANETENUHR_BODY_VISUALS
-    });
-    const jupiterController = window.PLANETENUHR_JUPITER_CARD.create({
-      document, moons:window.PLANETENUHR_JUPITER_MOONS,
-      artwork:window.PLANETENUHR_BODY_VISUALS
+      document, planets:window.PLANETENUHR_PLANETARY_SYSTEMS,
+      artwork:window.PLANETENUHR_BODY_VISUALS, getTranslations:() => t
     });
     const solarSystemController = window.PLANETENUHR_SOLAR_SYSTEM.create({
       document, planets:window.PLANETENUHR_PLANET_ELEMENTS,
@@ -1280,7 +1276,6 @@ async function initializeDashboard(){
       getMilkyWayCard:() => milkyWayCard
     });
     planetarySystemsController.render();
-    jupiterController.render();
     dashboardI18n.apply();
     dateLocationControls.syncDateMobilePanelForViewport();
     helpController.initCardHelp();

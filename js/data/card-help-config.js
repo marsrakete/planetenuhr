@@ -409,7 +409,7 @@ window.PLANETENUHR_CARD_HELP = {
       },
       constellation_visibility: {
         intro: [
-          "The month ranges reproduce the supplied Central Europe guide. The month view adds the bearing and altitude of each constellation's approximate center for the selected place.",
+          "The listed months show when the approximate center is highest in the Central European evening sky, near 22:00 standard time or 23:00 daylight time. A constellation can still be visible at other times, including in the morning.",
           "Select a constellation name to open its detail view. Stellarium Modern line sketches are included for all 49 constellations in this guide."
         ],
         formulas: [
@@ -418,7 +418,7 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "The displayed direction is calculated for the selected date at 22:00 local standard time or 23:00 local daylight time, using the selected app location. It does not follow the global hour slider.",
-          "The month ranges are a historical reference for Central Europe, not a visibility promise for every selected location. The calculated altitude shows whether the approximate center is above the geometric horizon at the selected place and reference time.",
+          "The month windows are a Central European evening reference, not a visibility promise for every selected location. The calculated altitude uses the selected place, date and evening reference time and shows whether the approximate center is above the geometric horizon.",
           "Altitudes above the horizon also include the familiar hand and finger comparison as an easy-to-read estimate.",
           "Each direction points to an approximate geometric center of the constellation, not to every star in its figure. Coordinates are J2000 center estimates based on the midpoint of the constellation's right-ascension and declination extents, precessed to the selected date. Atmospheric refraction, star brightness, twilight, weather, terrain and buildings are not modeled.",
           "All 49 constellations in this guide have a Stellarium Modern line sketch. Their center coordinates remain approximate and are used only for the direction calculation."
@@ -539,6 +539,23 @@ window.PLANETENUHR_CARD_HELP = {
           { label: "NASA: Saturn moons", url: "https://science.nasa.gov/saturn/moons/" },
           { label: "NASA: Uranus moons", url: "https://science.nasa.gov/uranus/moons/" },
           { label: "NASA: Neptune moons", url: "https://science.nasa.gov/neptune/moons/" }
+        ]
+      },
+      planets_overview: {
+        intro: [
+          "Diese Kachel verbindet die acht Planetenfakten mit einer schematischen Ansicht der bekannten ausgewählten Monde.",
+          "Wähle einen Planeten über die Reiter, um Entdeckung, mittleren Durchmesser, Typ, Umlaufbahn, Besonderheit und bestätigte Mondzahl zu sehen."
+        ],
+        details: [
+          "Die Planetenbilder und Mondbahnen sind schematisch. Bahnradien, Planetengrößen und Mondgrößen sind nicht untereinander maßstäblich.",
+          "Merkur bis Saturn sind seit der Antike bekannt. Uranus wurde 1781 von William Herschel als Planet erkannt; Neptun wurde 1846 nach Vorhersagen aus Bahnstörungen beobachtet.",
+          "Die Durchmesser sind mittlere Durchmesser. Die Mondzahlen nennen bestätigte Monde und können sich mit neuen Beobachtungen ändern."
+        ],
+        links: [
+          { label: "NASA: Planetary Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" },
+          { label: "NASA: Planets overview", url: "https://science.nasa.gov/solar-system/planets/" },
+          { label: "JPL: Planetary discovery circumstances", url: "https://ssd.jpl.nasa.gov/planets/discovery.html" },
+          { label: "JPL: Planetary satellites", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
         ]
       },
       sky_calendar: {
@@ -983,7 +1000,7 @@ window.PLANETENUHR_CARD_HELP = {
       },
       constellation_visibility: {
         intro: [
-          "Die Monatsbereiche übernehmen die bereitgestellte Übersicht für Mitteleuropa. Die Monatsansicht ergänzt für den gewählten App-Ort die Blickrichtung und Höhe des ungefähren Mittelpunktes.",
+          "Die Monate zeigen, wann der ungefähre Mittelpunkt in Mitteleuropa gegen 22 Uhr Normalzeit beziehungsweise 23 Uhr Sommerzeit am höchsten am Abendhimmel steht. Auch außerhalb dieser Monate kann das Sternbild zu anderen Uhrzeiten, etwa am Morgen, sichtbar sein.",
           "Ein Klick auf einen Sternbildnamen öffnet Details. Für alle 49 Sternbilder der Übersicht ist eine Stellarium-Modern-Linienskizze hinterlegt."
         ],
         formulas: [
@@ -992,7 +1009,7 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "Die Blickrichtung wird für das gewählte Datum um 22:00 Uhr Ortszeit (Normalzeit) beziehungsweise 23:00 Uhr Ortszeit (Sommerzeit) und am gewählten App-Ort berechnet. Sie folgt nicht dem globalen Uhrzeitregler.",
-          "Die Monatsbereiche sind eine Orientierungsvorlage für Mitteleuropa und keine Sichtbarkeitsgarantie für jeden gewählten Ort. Die berechnete Höhe zeigt, ob der ungefähre Mittelpunkt am Ort und zur Bezugszeit über dem geometrischen Horizont steht.",
+          "Die Monatsfenster sind eine Abendhimmel-Orientierung für Mitteleuropa und keine Sichtbarkeitsgarantie für jeden gewählten Ort. Die Höhe wird für Ort, Datum und Abend-Bezugszeit berechnet und zeigt, ob der ungefähre Mittelpunkt über dem geometrischen Horizont steht.",
           "Höhen über dem Horizont erhalten zusätzlich den gewohnten Hand-/Fingervergleich als leicht verständliche Schätzung.",
           "Die Richtung zeigt auf einen ungefähren geometrischen Mittelpunkt des Sternbilds, nicht auf jeden Stern seiner Figur. Die J2000-Mittelpunktkoordinaten sind Näherungen aus den Mittelpunkten der Rektaszensions- und Deklinationsausdehnung und werden auf das gewählte Datum präzediert. Refraktion, Sternhelligkeit, Dämmerung, Wetter, Gelände und Gebäude werden nicht berücksichtigt.",
           "Für alle 49 Sternbilder der Übersicht gibt es eine Stellarium-Modern-Linienskizze. Die Mittelpunktskoordinaten bleiben Näherungen und dienen nur zur Berechnung der Blickrichtung."
@@ -1555,7 +1572,7 @@ window.PLANETENUHR_CARD_HELP = {
       },
       constellation_visibility: {
         intro: [
-          "Les périodes reprennent le guide fourni pour l'Europe centrale. La vue mensuelle ajoute la direction et la hauteur du centre approximatif de chaque constellation pour le lieu sélectionné.",
+          "Les mois indiquent quand le centre approximatif est le plus haut dans le ciel du soir en Europe centrale, vers 22 h en heure standard ou 23 h en heure d’été. La constellation peut aussi être visible à d’autres heures, par exemple le matin.",
           "Sélectionnez un nom pour ouvrir les détails. Les tracés Stellarium Modern sont inclus pour les 49 constellations du guide."
         ],
         formulas: [
@@ -1564,7 +1581,7 @@ window.PLANETENUHR_CARD_HELP = {
         ],
         details: [
           "La direction est calculée pour la date choisie à 22 h en heure standard locale ou à 23 h en heure d'été locale, au lieu sélectionné dans l'application. Elle ne suit pas le curseur horaire global.",
-          "Les périodes mensuelles sont une référence pour l'Europe centrale, pas une garantie de visibilité pour tous les lieux. La hauteur calculée indique si le centre approximatif dépasse l'horizon géométrique au lieu et à l'heure choisis.",
+          "Ces périodes du soir sont indicatives pour l'Europe centrale, pas une garantie pour chaque lieu. La hauteur est calculée selon le lieu, la date et l'heure de référence et indique si le centre approximatif dépasse l'horizon géométrique.",
           "Les hauteurs au-dessus de l'horizon incluent aussi l'estimation habituelle en doigts ou en main, pour faciliter la lecture.",
           "La direction vise le centre géométrique approximatif de la constellation, pas toutes les étoiles de sa figure. Les coordonnées J2000 sont estimées au milieu des étendues en ascension droite et en déclinaison, puis précessées à la date choisie. Réfraction, éclat des étoiles, crépuscule, météo, relief et bâtiments ne sont pas modélisés.",
           "Les 49 constellations du guide disposent d'un tracé Stellarium Modern. Les coordonnées de leur centre restent approximatives et servent uniquement au calcul de la direction."

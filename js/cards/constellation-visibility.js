@@ -67,19 +67,42 @@ window.PLANETENUHR_CONSTELLATION_VISIBILITY_CARD = (() => {
       });
     }
 
-    /** Checks whether the configured source month range includes the requested month.
-     * @param {object} item Visibility entry with start and end months or yearRound.
+    /** Finds the month when a constellation is highest near 22:00 in the Central European evening sky.
+     * The month-center solar right ascension table approximates local sidereal time at that hour.
+     * @param {object} item Visibility entry with approximate right ascension.
+     * @returns {number} Best observing month from 1 through 12.
+     */
+    function bestEveningMonth(item){
+      const solarRightAscensionByMonth = [19.5,21.5,23.7,1.8,3.7,5.7,7.6,9.6,11.6,13.5,15.5,17.5];
+      const targetSolarRightAscension = (item.raHours - 9.5 + 24) % 24;
+      let bestMonth = 1;
+      let smallestDifference = Infinity;
+      for (let index = 0; index < solarRightAscensionByMonth.length; index += 1) {
+        let difference = Math.abs(solarRightAscensionByMonth[index] - targetSolarRightAscension);
+        if (difference > 12) {
+          difference = 24 - difference;
+        }
+        if (difference < smallestDifference) {
+          smallestDifference = difference;
+          bestMonth = index + 1;
+        }
+      }
+      return bestMonth;
+    }
+
+    /** Checks whether the requested month is within the best evening-viewing window.
+     * @param {object} item Visibility entry with right ascension or yearRound.
      * @param {number} month Calendar month from 1 through 12.
-     * @returns {boolean} True when the source reference lists the constellation for that month.
+     * @returns {boolean} True for year-round constellations or the best month and its neighbors.
      */
     function isVisibleInReferenceMonth(item, month){
       if (item.yearRound) {
         return true;
       }
-      if (item.startMonth <= item.endMonth) {
-        return month >= item.startMonth && month <= item.endMonth;
-      }
-      return month >= item.startMonth || month <= item.endMonth;
+      const bestMonth = bestEveningMonth(item);
+      const previousMonth = (bestMonth + 10) % 12 + 1;
+      const nextMonth = bestMonth % 12 + 1;
+      return month === previousMonth || month === bestMonth || month === nextMonth;
     }
 
     /** Formats the source month range in the current language.
@@ -93,8 +116,11 @@ window.PLANETENUHR_CONSTELLATION_VISIBILITY_CARD = (() => {
         return translations.constellation_visibility_year_round;
       }
       const formatter = new Intl.DateTimeFormat(language, {month:'short', timeZone:'UTC'});
-      const start = formatter.format(new Date(Date.UTC(2020, item.startMonth - 1, 1))).replace('.', '');
-      const end = formatter.format(new Date(Date.UTC(2020, item.endMonth - 1, 1))).replace('.', '');
+      const bestMonth = bestEveningMonth(item);
+      const startMonth = (bestMonth + 10) % 12 + 1;
+      const endMonth = bestMonth % 12 + 1;
+      const start = formatter.format(new Date(Date.UTC(2020, startMonth - 1, 1))).replace('.', '');
+      const end = formatter.format(new Date(Date.UTC(2020, endMonth - 1, 1))).replace('.', '');
       return start + '–' + end;
     }
 
@@ -377,6 +403,15 @@ window.PLANETENUHR_CONSTELLATION_VISIBILITY_CARD = (() => {
         context.language,
         figure?.highlight
       );
+      const descriptionFacts = document.querySelectorAll('#constellationVisibilityDetailDescription [data-constellation-description-facts] dt');
+      for (const term of descriptionFacts) {
+        if (term.textContent === 'Abendhimmel in Mitteleuropa'
+          || term.textContent === 'Evening sky in Central Europe'
+          || term.textContent === 'Ciel du soir en Europe centrale') {
+          term.textContent = translations.constellation_visibility_reference_range;
+          term.nextElementSibling.textContent = monthRangeLabel(item, context.language, translations);
+        }
+      }
       detailDialog.showModal();
       const content = detailDialog.querySelector('.constellation-detail-layout');
       if (content) {

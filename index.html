@@ -1451,24 +1451,29 @@
     </div>
 
     <div class="dashboard-stack">
-    <div class="display-container jupiter-card" data-help-key="jupiter">
-      <div class="group-title" id="titleJupiter">Jupiter System</div>
-      <div class="jupiter-wrap">
-        <div class="jupiter-system" id="jupiterSystem">
-          <svg class="jupiter-system-planet" viewBox="-24 -24 48 48" aria-hidden="true" focusable="false">
-            <g data-jupiter-artwork></g>
-          </svg>
-          <template id="jupiterOrbitTemplate">
-            <div class="orbit" data-jupiter-orbit>
-              <div class="moon" data-jupiter-moon></div>
-              <div class="moon-label" data-jupiter-label></div>
+    <div class="display-container planets-overview-card wide-card" data-help-key="planets_overview">
+      <div class="group-title" id="titlePlanetsOverview">Planets of the Solar System</div>
+      <div class="planet-tabs" id="planetTabs" role="tablist" aria-label="Planets"></div>
+      <div class="planet-overview-content" id="planetOverviewContent"></div>
+      <template id="planetOverviewTemplate">
+        <section class="planet-overview-panel" data-planet-panel role="tabpanel">
+          <div class="planet-overview-graphic">
+            <div class="planet-system" data-planet-system>
+              <svg class="planet-system-planet" viewBox="-13 -13 26 26" aria-hidden="true" focusable="false">
+                <g data-system-planet></g>
+              </svg>
+              <div class="planet-name" data-system-name></div>
             </div>
-          </template>
+          </div>
+          <dl class="planet-facts" data-planet-facts></dl>
+        </section>
+      </template>
+      <template id="planetMoonOrbitTemplate">
+        <div class="planet-orbit" data-planetary-orbit>
+          <div class="planet-moon"></div>
+          <div class="planet-moon-label" data-planetary-moon-label></div>
         </div>
-      </div>
-      <div class="legend-small" id="jupiterLegend">
-        Top 10 moons (illustrative; sped up)
-      </div>
+      </template>
     </div>
 
 
@@ -1606,30 +1611,6 @@
     </div>
 
     <div class="dashboard-stack system-stack">
-    <div class="display-container system-card wide-card" data-help-key="planet_systems">
-      <div class="group-title" id="titleOtherPlanets">Planet systems</div>
-      <div class="planet-systems-wrap">
-        <div class="planet-systems" id="planetSystems"></div>
-        <template id="planetSystemTemplate">
-          <div class="planet-system" data-planet-system>
-            <svg class="planet-system-planet" viewBox="-13 -13 26 26" aria-hidden="true" focusable="false">
-              <g data-system-planet></g>
-            </svg>
-            <div class="planet-name" data-system-name></div>
-          </div>
-        </template>
-        <template id="planetMoonOrbitTemplate">
-          <div class="planet-orbit" data-planetary-orbit>
-            <div class="planet-moon"></div>
-            <div class="planet-moon-label" data-planetary-moon-label></div>
-          </div>
-        </template>
-      </div>
-      <div class="legend-small" id="otherPlanetsLegend">
-        Selected major moons; total confirmed counts shown in the legend
-      </div>
-    </div>
-
     <div id="skyCalendarCard" class="display-container sky-calendar-card wide-card" data-help-key="sky_calendar">
       <div class="group-title" id="titleSkyCalendar">Sky calendar</div>
       <div class="calendar-view-toggle" id="calendarViewToggle" aria-label="Calendar view mode">
@@ -1840,7 +1821,7 @@
   <script src="js/data/constellation-illustrations-config.js?v=1.75.176"></script>
   <script src="js/data/constellation-illustrations-config.js?v=1.75.176"></script>
   <script src="js/data/constellation-descriptions.js?v=1.75.176"></script>
-  <script src="js/data/constellation-visibility-config.js?v=1.75.176"></script>
+  <script src="js/data/constellation-visibility-config.js?v=1.75.177"></script>
   <script src="js/data/bsky-feed-config.js?v=1.75.176"></script>
   <script src="js/data/external-content-config.js?v=1.75.176"></script>
   <script src="js/data/extended-calendar-config.js?v=1.75.176"></script>
@@ -1932,7 +1913,7 @@
   <script src="js/cards/meteor-streams.js?v=1.75.176"></script>
   <script src="js/cards/constellation-month.js?v=1.75.176"></script>
   <script src="js/cards/constellation-year.js?v=1.75.176"></script>
-  <script src="js/cards/constellation-visibility.js?v=1.75.176"></script>
+  <script src="js/cards/constellation-visibility.js?v=1.75.178"></script>
   <script src="js/cards/seasons.js?v=1.75.176"></script>
   <script src="js/models/retrograde-model.js?v=1.75.176"></script>
   <script src="js/cards/retrograde.js?v=1.75.176"></script>
@@ -1967,8 +1948,6 @@
   <script src="js/cards/polaris-card.js?v=1.75.176"></script>
   <script src="js/cards/eclipse-geometry.js?v=1.75.176"></script>
   <script src="js/cards/moon-nodes-card.js?v=1.75.176"></script>
-  <script src="js/data/jupiter-moons-config.js?v=1.75.176"></script>
-  <script src="js/cards/jupiter-card.js?v=1.75.176"></script>
   <script src="js/data/planetary-systems-config.js?v=1.75.176"></script>
   <script src="js/cards/planetary-systems-card.js?v=1.75.176"></script>
   <script src="js/core/dashboard-i18n.js?v=1.75.176"></script>
