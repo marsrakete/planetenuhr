@@ -1438,10 +1438,10 @@ async function checkMobileCardLinks(browser, origin){
     const card = page.locator('#skyCalendarCard');
     const copy = card.getByRole('button', {name:'Link zu dieser Kachel kopieren'});
     const help = card.getByRole('button', {name:'Mehr Info',exact:true});
-    await activateMobileControl(browser, help);
+    await help.click();
     await help.and(card.locator('[aria-expanded="true"]')).waitFor({timeout:5000});
     const beforeCopy = page.url();
-    await activateMobileControl(browser, copy);
+    await copy.click();
     const status = card.locator('.card-link-status');
     await status.filter({hasText:'Link kopiert'}).waitFor({state:'visible'});
     assert.equal(await help.getAttribute('aria-expanded'), 'false');
