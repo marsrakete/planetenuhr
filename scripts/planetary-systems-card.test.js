@@ -37,7 +37,7 @@ function createFixture(){
     return {children:[system],querySelector(selector){return selectors.get(selector) || null;}};
   }}};
   const orbitTemplate = {content:{cloneNode(){
-    const orbit = {style:{values:{},setProperty(name,value){this.values[name]=value;}}};
+    const orbit = {dataset:{},style:{values:{},setProperty(name,value){this.values[name]=value;}}};
     const label = {dataset:{},textContent:''};
     const selectors = new Map([
       ['[data-planetary-orbit]',orbit],
@@ -73,6 +73,8 @@ test('four planetary systems preserve their configured moons, orbit sizes and pe
   ]);
   const mars = fixture.target.children[0];
   assert.equal(mars.children.filter(node => node.style).length,2);
+  assert.equal(mars.children[1].dataset.moon,'phobos');
+  assert.equal(mars.children[2].dataset.moon,'deimos');
   assert.equal(mars.children[1].style.values['--planet-orbit-size'],'70px');
   assert.equal(mars.children[1].style.values['--planet-orbit-duration'],'5s');
   controller.render();
